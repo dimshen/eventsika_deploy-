@@ -1,0 +1,310 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block titre %}Accueil | EventSika{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/home-panorama.css' %}?v=1">
+<script src="{% static 'js/home-panorama.js' %}?v=1" defer></script>
+
+
+
+
+<!-- ==========================================
+     EVENTSIKA - HERO CARROUSEL
+========================================== -->
+{% include "components/home_panorama.html" %}
+
+
+<!-- =====================================================
+
+     COMMENT ÇA MARCHE
+
+===================================================== -->
+
+<section class="section how-section" id="features">
+
+    <div class="container">
+
+        <div class="center-header">
+
+            <span class="section-label">SIMPLE ET RAPIDE</span>
+
+            <h2>Comment ça marche ?</h2>
+
+            <p>
+
+                Créez et gérez votre événement en seulement
+
+                quelques étapes.
+
+            </p>
+
+        </div>
+
+        <div class="steps">
+
+    <div class="step">
+        <div class="step-number">01</div>
+
+        <div class="step-icon">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+            <span class="step-progress" aria-hidden="true"></span>
+        </div>
+
+        <h3>Créez un compte</h3>
+        <p>
+            Inscrivez-vous gratuitement en tant que
+            participant ou organisateur.
+        </p>
+    </div>
+
+    <div class="step-line" aria-hidden="true"></div>
+
+    <div class="step">
+        <div class="step-number">02</div>
+
+        <div class="step-icon">
+            <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+            <span class="step-progress" aria-hidden="true"></span>
+        </div>
+
+        <h3>Créez votre événement</h3>
+        <p>
+            Ajoutez le lieu, la date, les billets
+            et toutes les informations.
+        </p>
+    </div>
+
+    <div class="step-line" aria-hidden="true"></div>
+
+    <div class="step">
+        <div class="step-number">03</div>
+
+        <div class="step-icon">
+            <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+            <span class="step-progress" aria-hidden="true"></span>
+        </div>
+
+        <h3>Publiez et promouvez</h3>
+        <p>
+            Partagez votre événement et atteignez
+            facilement votre public.
+        </p>
+    </div>
+
+    <div class="step-line" aria-hidden="true"></div>
+
+    <div class="step">
+        <div class="step-number">04</div>
+
+        <div class="step-icon">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <span class="step-progress" aria-hidden="true"></span>
+        </div>
+
+        <h3>Gérez et analysez</h3>
+        <p>
+            Suivez vos ventes, vos participants
+            et vos performances.
+        </p>
+    </div>
+
+</div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- =====================================================
+
+     CATÉGORIES
+
+===================================================== -->
+
+<section class="popular-categories">
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="categories-header">
+
+            <div>
+                <span class="section-label">
+                    EXPLOREZ
+                </span>
+
+                <h2>Catégories populaires</h2>
+            </div>
+
+            <a
+                href="{% url 'events:list_events' %}"
+                class="all-categories-link"
+            >
+                Toutes les catégories
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- CATÉGORIES DYNAMIQUES -->
+
+        <div class="categories-grid">
+
+            {% for category in categories %}
+
+                <a
+                    href="{% url 'events:list_events' %}?category={{ category.id }}"
+                    class="category-card"
+                >
+
+                    <!-- ICÔNE -->
+
+                    <div class="category-icon">
+
+                        <i class="fa-solid {{ category.icon|default:'fa-calendar' }}"></i>
+
+                    </div>
+
+
+                    <!-- NOM -->
+
+                    <h3>
+                        {{ category.name }}
+                    </h3>
+
+
+                    <!-- NOMBRE D'ÉVÉNEMENTS -->
+
+                    <p>
+                        {{ category.total_events }}
+                        événement{{ category.total_events|pluralize }}
+                    </p>
+
+                </a>
+
+            {% empty %}
+
+                <div class="categories-empty">
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    <p>
+                        Aucune catégorie disponible.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+
+     À PROPOS & CONTACT
+
+===================================================== -->
+
+<section class="home-info-section">
+
+    <div class="container">
+
+        <div class="home-info-heading">
+
+            <span>EVENTSIKA</span>
+
+            <h2>
+
+                Découvrez notre plateforme
+
+                <strong>et contactez-nous.</strong>
+
+            </h2>
+
+            <p>
+
+                Découvrez nos solutions pour simplifier
+
+                l'organisation de vos événements et notre
+
+                équipe reste à votre écoute.
+
+            </p>
+
+        </div>
+
+        <div class="home-info-grid">
+
+            <div class="home-info-card">
+
+                <div class="home-info-icon">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                </div>
+
+                <h3>À propos d'EventSika</h3>
+
+                <p>
+
+                    EventSika est une plateforme moderne conçue
+
+                    pour créer, gérer et promouvoir vos événements
+
+                    simplement et efficacement.
+
+                </p> <a href="{% url 'events:about' %}" class="home-info-btn">
+
+                    En savoir plus
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+            <div class="home-info-card">
+
+                <div class="home-info-icon">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+                <h3>Contactez-nous</h3>
+
+                <p>
+
+                    Une question, une suggestion ou besoin
+
+                    d'accompagnement ? Notre équipe est disponible
+
+                    pour vous répondre.
+
+                </p> <a href="{% url 'events:contact' %}" class="home-info-btn">
+
+                    Nous contacter
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+{% endblock %}
