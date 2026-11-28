@@ -1,0 +1,104 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block title %}Avis des participants | EventSika{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link
+        rel="stylesheet"
+        href="{% static 'css/organizer-reports.css' %}?v=1"
+    >
+{% endblock %}
+
+{% block dashboard_content %}
+<section class="es-reports" aria-labelledby="reviewsTitle">
+
+    <div class="dashboard-welcome">
+        <div>
+            <span class="dashboard-welcome-label">SATISFACTION</span>
+            <h2 id="reviewsTitle">Avis des participants</h2>
+            <p>Consultez les retours sur vos événements.</p>
+        </div>
+
+        <a
+            href="{% url 'events:organizer_comments' %}"
+            class="dashboard-create-event"
+        >
+            <i class="fa-regular fa-comments" aria-hidden="true"></i>
+            Valider les commentaires
+        </a>
+    </div>
+
+    <div class="es-report-stats">
+        <article class="dashboard-stat-card">
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Avis reçus</span>
+                <strong class="dashboard-stat-value">{{ stats.total }}</strong>
+            </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">En attente</span>
+                <strong class="dashboard-stat-value">{{ stats.pending }}</strong>
+            </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Satisfaction</span>
+                <strong class="dashboard-stat-value">
+                    {% if satisfaction != None %}
+                        {{ satisfaction }} %
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+                <small>Calculée sur les avis approuvés</small>
+            </div>
+        </article>
+    </div>
+
+    <div class="es-report-reviews">
+        {% for review in page_obj %}
+            <article class="dashboard-panel">
+                <div class="es-report-review-heading">
+                    <div>
+                        <h3>{{ review.event.name }}</h3>
+                        <p>
+                            {{ review.user.username }}
+                            · {{ review.created_at|date:"d/m/Y H:i" }}
+                        </p>
+                    </div>
+
+                    <span class="es-report-status">
+                        {{ review.get_status_display }}
+                    </span>
+                </div>
+
+                <p class="es-report-rating">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    {{ review.get_rating_display }}
+                </p>
+
+                {% if review.comment %}
+                    <div class="es-report-comment">
+                        {{ review.comment|linebreaksbr }}
+                    </div>
+                {% else %}
+                    <p>Aucun commentaire écrit.</p>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="dashboard-panel">
+                <h3>Aucun avis pour le moment</h3>
+                <p>Les retours de vos participants apparaîtront ici.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include "components/report_pagination.html" %}
+
+</section>
+{% endblock %}

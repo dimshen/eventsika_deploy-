@@ -1,0 +1,315 @@
+{% extends "layouts/base.html" %}
+{% load static humanize %}
+
+{% block titre %}Mes réservations — EventSika{% endblock %}
+
+{% block content %}
+<main class="my-reservations-page">
+
+    <section class="reservations-header">
+        <div class="container">
+            <span class="reservations-label">MON ESPACE</span>
+            <h1>Mes réservations</h1>
+            <p>
+                Retrouvez vos réservations et suivez
+                vos demandes de remboursement.
+            </p>
+        </div>
+    </section>
+
+    <section class="reservations-content">
+        <div class="container">
+
+            <div class="reservations-toolbar">
+                <div>
+                    <h2>Historique des réservations</h2>
+                    <p>{{ reservations|length }} réservation(s)</p>
+                </div>
+
+                <a
+                    href="{% url 'events:list_events' %}"
+                    class="reservations-explore-btn"
+                >
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    Explorer les événements
+                </a>
+            </div>
+
+            {% if reservations %}
+                <div class="reservations-list">
+                    {% for reservation in reservations %}
+                        <article class="reservation-card">
+
+                            <div class="reservation-event-image">
+                                {% if reservation.ticket.event.image %}
+                                    <img
+                                        src="{{ reservation.ticket.event.image.url }}"
+                                        alt="{{ reservation.ticket.event.name }}"
+                                        loading="lazy"
+                                    >
+                                {% else %}
+                                    <div class="reservation-image-placeholder">
+                                        <i
+                                            class="fa-solid fa-calendar-days"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="reservation-details">
+                                <div class="reservation-top">
+                                    <span class="reservation-reference">
+                                        Réservation #{{ reservation.pk }}
+                                    </span>
+
+                                    {% if reservation.status == "confirmed" %}
+                                        <span class="reservation-status confirmed">
+                                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                            Confirmée
+                                        </span>
+                                    {% elif reservation.status == "cancelled" %}
+                                        <span class="reservation-status cancelled">
+                                            <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                                            Annulée
+                                        </span>
+                                    {% else %}
+                                        <span class="reservation-status pending">
+                                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                                            En attente
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <h3>{{ reservation.ticket.event.name }}</h3>
+
+                                <div class="reservation-meta">
+                                    <span>
+                                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                                        {{ reservation.ticket.event.date|date:"d/m/Y" }}
+                                        à
+                                        {{ reservation.ticket.event.start_time|time:"H:i" }}
+                                    </span>
+
+                                    {% if reservation.ticket.event.location %}
+                                        <span>
+                                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                            {{ reservation.ticket.event.location }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="reservation-bottom">
+                                    <div class="reservation-ticket-info">
+                                        <p class="reservation-ticket-number">
+                                            Billet N° {{ reservation.ticket.number }}
+                                        </p>
+
+                                        <p class="reservation-ticket-category">
+                                            {% if reservation.ticket.category == "premium" %}
+                                                <i class="fa-solid fa-crown" aria-hidden="true"></i>
+                                            {% elif reservation.ticket.category == "vip" %}
+                                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                            {% else %}
+                                                <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+                                            {% endif %}
+
+                                            {{ reservation.quantity }}
+                                            billet{{ reservation.quantity|pluralize }}
+                                            en
+                                            <strong>
+                                                {{ reservation.ticket.get_category_display }}
+                                            </strong>
+                                        </p>
+                                    </div>
+
+                                    <div class="reservation-price">
+                                        <small>Montant total de la réservation</small>
+                                        <strong>
+                                            {{ reservation.amount|floatformat:0|intcomma }} Ar
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="reservation-actions">
+                                    <a
+                                        href="{% url 'events:detail' reservation.ticket.event.pk %}"
+                                        class="reservation-view-event"
+                                    >
+                                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                                        Voir l’événement
+                                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+
+                                    {% if reservation.status == "pending" %}
+                                        {% with payment=reservation.latest_payment %}
+                                            {% if payment.status == "pending" %}
+                                                <span class="reservation-payment-review">
+                                                    <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                                                    Paiement en cours de vérification
+                                                </span>
+
+                                            {% elif payment.status == "confirmed" %}
+                                                <span class="reservation-payment-review">
+                                                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                                    Paiement validé, réservation en attente de confirmation
+                                                </span>
+
+                                            {% else %}
+                                                <a
+                                                    href="{% url 'events:payment_checkout' reservation.pk %}"
+                                                    class="reservation-continue-payment"
+                                                >
+                                                    <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                                                    Continuer le paiement
+                                                </a>
+                                            {% endif %}
+                                        {% endwith %}
+                                    {% endif %}
+
+                                    {% if reservation.status == "confirmed" %}
+                                        <a
+                                            href="{% url 'events:electronic_ticket' reservation.pk %}"
+                                            class="reservation-view-event"
+                                        >
+                                            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                                            Voir mon billet QR Code
+                                        </a>
+                                    {% endif %}
+                                </div>
+
+                                {% if reservation.status == "cancelled" %}
+                                    <div class="reservation-refund">
+                                        <h4>
+                                            <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+                                            Suivi de l’annulation
+                                        </h4>
+
+                                        {% if reservation.cancelled_at %}
+                                            <p>
+                                                Annulée le
+                                                {{ reservation.cancelled_at|date:"d/m/Y à H:i" }}.
+                                            </p>
+                                        {% endif %}
+
+                                        {% if reservation.refund_status == "pending" %}
+                                            <p>
+                                                Montant à rembourser :
+                                                <strong>
+                                                    {{ reservation.refund_amount|floatformat:0|intcomma }} Ar
+                                                </strong>
+                                            </p>
+                                            <p>
+                                                Le remboursement est en attente
+                                                de traitement par l’organisateur.
+                                            </p>
+
+                                        {% elif reservation.refund_status == "completed" %}
+                                            <p>
+                                                Remboursement déclaré effectué :
+                                                <strong>
+                                                    {{ reservation.refund_amount|floatformat:0|intcomma }} Ar
+                                                </strong>
+                                            </p>
+
+                                            {% if reservation.refunded_at %}
+                                                <p>
+                                                    Date :
+                                                    {{ reservation.refunded_at|date:"d/m/Y à H:i" }}.
+                                                </p>
+                                            {% endif %}
+
+                                            {% if reservation.refund_reference %}
+                                                <p>
+                                                    Référence :
+                                                    {{ reservation.refund_reference }}
+                                                </p>
+                                            {% endif %}
+
+                                        {% else %}
+                                            <p>
+                                                Aucun remboursement enregistré
+                                                pour cette réservation.
+                                            </p>
+                                        {% endif %}
+                                    </div>
+
+                                {% elif user.role == "participant" %}
+                                    <details class="reservation-cancellation">
+                                        <summary>
+                                            <i class="fa-solid fa-ban" aria-hidden="true"></i>
+                                            Demander l’annulation
+                                        </summary>
+
+                                        <div class="reservation-cancellation-content">
+                                            <p>
+                                                Vous pouvez annuler au plus tard
+                                                <strong>cinq jours avant la date et
+                                                l’heure de début de l’événement</strong>.
+                                            </p>
+
+                                            <p>
+                                                L’organisateur remboursera
+                                                <strong>50 % du montant effectivement
+                                                payé et confirmé</strong>.
+                                                Les 50 % restants ne seront pas remboursés.
+                                                Sans paiement confirmé, aucun
+                                                remboursement n’est dû.
+                                            </p>
+
+                                            <form
+                                                method="post"
+                                                action="{% url 'events:participant_reservation_cancel' reservation.pk %}"
+                                            >
+                                                {% csrf_token %}
+
+                                                <label class="reservation-cancellation-consent">
+                                                    <input
+                                                        type="checkbox"
+                                                        name="accept_cancellation"
+                                                        value="yes"
+                                                        required
+                                                    >
+                                                    <span>
+                                                        J’accepte ces conditions et
+                                                        souhaite annuler cette réservation.
+                                                    </span>
+                                                </label>
+
+                                                <button
+                                                    type="submit"
+                                                    class="reservation-cancel-button"
+                                                >
+                                                    Confirmer l’annulation
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </details>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+                <div class="reservations-empty">
+                    <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+                    <h3>Aucune réservation</h3>
+                    <p>
+                        Vous n’avez pas encore réservé
+                        de billets pour un événement.
+                    </p>
+
+                    <a
+                        href="{% url 'events:list_events' %}"
+                        class="reservations-explore-btn"
+                    >
+                        Découvrir les événements
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+</main>
+{% endblock %}

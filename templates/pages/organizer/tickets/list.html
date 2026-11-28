@@ -1,0 +1,139 @@
+{% extends "layouts/dashboard.html" %}
+
+{% load humanize %}
+{% load l10n %}
+
+{% block title %}
+Gestion des billets — EventSika
+{% endblock %}
+
+{% block dashboard_content %}
+
+<section class="organizer-tickets">
+
+    <div class="organizer-events-heading">
+
+        <div>
+            <span class="dashboard-welcome-label">
+                GESTION DES BILLETS
+            </span>
+
+            <h2>Mes billets</h2>
+
+            <p>
+                Créez et gérez les billets de vos événements.
+            </p>
+        </div>
+
+
+        <!-- ACTIONS DE GESTION DES BILLETS -->
+        <div class="organizer-ticket-actions">
+
+            <!-- SCANNER UN BILLET -->
+            <a href="{% url 'events:validate_ticket' %}" class="dashboard-scan-ticket">
+                <i class="fa-solid fa-qrcode"></i>
+                Scanner un billet
+            </a>
+
+            <!-- CRÉER UN BILLET -->
+            <a href="{% url 'events:organizer_ticket_create' %}" class="dashboard-create-event">
+                <i class="fa-solid fa-plus"></i>
+                Nouveau billet
+            </a>
+
+        </div>
+
+
+    </div>
+
+    <div class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+
+            <div>
+                <span class="dashboard-panel-label">
+                    BILLETS
+                </span>
+
+                <h3>
+                    Liste des billets
+                </h3>
+            </div>
+
+        </div>
+
+        <div class="tickets-table-wrapper">
+
+            <table class="tickets-table">
+
+                <thead>
+                    <tr>
+                        <th>Événement</th>
+                        <th>Billet</th>
+                        <th>Prix</th>
+                        <th>Quantité</th>
+                        <th>Vendus</th>
+                        <th>Restants</th>
+                        <th>Categories</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ticket in tickets %}
+
+                    <tr>
+                        <td>
+                            <strong>
+                                {{ ticket.event.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            N° {{ ticket.number }}
+                        </td>
+
+                        <td>
+                            {{ ticket.price|floatformat:0|intcomma }} Ar
+                        </td>
+
+                        <td>
+                            {{ ticket.quantity }}
+                        </td>
+
+                        <td>
+                            {{ ticket.quantity_sold }}
+                        </td>
+
+                        <td>
+                            <span class="ticket-remaining">
+                                {{ ticket.remaining }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ ticket.get_category_display }}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="tickets-empty">
+                            Aucun billet créé pour le moment.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

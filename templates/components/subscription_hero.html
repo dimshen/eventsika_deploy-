@@ -1,0 +1,127 @@
+{% if featured_events %}
+<section
+    class="hero hero-carousel"
+    id="heroCarousel"
+    aria-label="Événements à la une"
+>
+    <div class="hero-slides">
+
+        {% for event in featured_events %}
+        <article
+            class="hero-slide{% if forloop.first %} is-active{% endif %}"
+            data-tier="{{ event.carousel_tier }}"
+            data-event-id="{{ event.pk }}"
+            data-subscription-end="{{ event.carousel_ends_at|date:'c' }}"
+            aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+            {% if not forloop.first %}inert{% endif %}
+        >
+            <!-- IMAGE -->
+            {% if event.image %}
+                <img
+                    class="hero-slide-image"
+                    src="{{ event.image.url }}"
+                    alt=""
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                >
+            {% else %}
+                <div class="hero-slide-image hero-no-image"></div>
+            {% endif %}
+
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <!-- CONTENU -->
+            <div class="container hero-container">
+                <div class="hero-content">
+
+                    {% if event.category %}
+                        <span class="hero-event-category">
+                            {{ event.category.name }}
+                        </span>
+                    {% endif %}
+
+                    <h2 class="hero-featured-title">
+                        {{ event.name }}
+                    </h2>
+
+                    <div class="hero-event-info">
+                        <span>
+                            <i
+                                class="fa-solid fa-calendar-days"
+                                aria-hidden="true"
+                            ></i>
+                            {{ event.date|date:"d M Y" }}
+                        </span>
+
+                        {% if event.start_time %}
+                            <span>
+                                <i
+                                    class="fa-solid fa-clock"
+                                    aria-hidden="true"
+                                ></i>
+                                {{ event.start_time|time:"H:i" }}
+                            </span>
+                        {% endif %}
+
+                        <span>
+                            <i
+                                class="fa-solid fa-user-tie"
+                                aria-hidden="true"
+                            ></i>
+                            {{ event.organizer.username }}
+                        </span>
+
+                        {% if event.location %}
+                            <span>
+                                <i
+                                    class="fa-solid fa-location-dot"
+                                    aria-hidden="true"
+                                ></i>
+                                {{ event.location }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    {% if event.description %}
+                        <p class="hero-description">
+                            {{ event.description|striptags|truncatewords:25 }}
+                        </p>
+                    {% endif %}
+
+                    <!-- LIEN SUR TOUTE LA CARTE -->
+                    <a
+                        class="hero-card-link"
+                        href="{% url 'events:detail' event.pk %}"
+                        aria-label="Voir les détails de {{ event.name }}"
+                    >
+                        <span class="hero-card-link-label">
+                            Découvrir cet événement
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+
+    </div>
+
+    {% if featured_events|length > 1 %}
+        <!-- NAVIGATION -->
+        <button
+            class="hero-arrow hero-prev"
+            type="button"
+            aria-label="Événement précédent"
+        >
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <button
+            class="hero-arrow hero-next"
+            type="button"
+            aria-label="Événement suivant"
+        >
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+    {% endif %}
+</section>
+{% endif %}

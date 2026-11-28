@@ -1,0 +1,145 @@
+
+{% extends "layouts/base.html" %}
+{% load humanize %}
+
+{% block titre %}Mes favoris | EventSika{% endblock titre %}
+
+{% block content %}
+
+<main class="favorites-page">
+
+    <div class="container">
+
+        <div class="favorites-header">
+            <span class="favorites-label">
+                <i class="fa-solid fa-heart"></i>
+                MES FAVORIS
+            </span>
+
+            <h1>Mes événements favoris</h1>
+
+            <p>
+                Retrouvez les événements que vous avez
+                enregistrés pour les consulter plus tard.
+            </p>
+        </div>
+
+        <div class="favorites-grid">
+
+            {% for favorite in favorites %}
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    {% if favorite.event.image %}
+                        <img
+                            src="{{ favorite.event.image.url }}"
+                            alt="{{ favorite.event.name }}"
+                        >
+                    {% else %}
+                        <div class="no-image">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="date-badge">
+                        <strong>
+                            {{ favorite.event.date|date:"d" }}
+                        </strong>
+                        <span>
+                            {{ favorite.event.date|date:"M"|upper }}
+                        </span>
+                    </div>
+
+                    <form
+                        method="POST"
+                        action="{% url 'events:toggle_favorite' favorite.event.id %}"
+                        class="favorite-form"
+                    >
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="next"
+                            value="{% url 'events:my_favorites' %}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="favorite is-favorite"
+                            aria-label="Retirer des favoris"
+                            title="Retirer des favoris"
+                        >
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </form>
+
+                </div>
+
+                <div class="event-content">
+
+                    <h3>{{ favorite.event.name }}</h3>
+
+                    <div class="event-info">
+                        <div>
+                            <i class="fa-solid fa-calendar"></i>
+                            {{ favorite.event.date|date:"d M Y" }}
+                        </div>
+                    </div>
+
+                    {% if favorite.event.location %}
+                    <div class="event-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>{{ favorite.event.location }}</span>
+                    </div>
+                    {% endif %}
+
+                    <p class="favorite-description">
+                        {{ favorite.event.description|striptags|truncatewords:20 }}
+                    </p>
+
+                    <a
+                        href="{% url 'events:detail' favorite.event.id %}"
+                        class="details-button"
+                    >
+                        Voir les détails
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="favorites-empty">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <h2>Aucun favori pour le moment</h2>
+
+                <p>
+                    Explorez les événements et cliquez sur
+                    le cœur pour les retrouver ici.
+                </p>
+
+                <a
+                    href="{% url 'events:list_events' %}"
+                    class="btn btn-primary"
+                >
+                    Découvrir les événements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock content %}

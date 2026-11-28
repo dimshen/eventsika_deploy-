@@ -1,0 +1,230 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+{{ event.name }} — EventSika
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<section class="organizer-event-detail">
+
+    <!-- RETOUR -->
+
+    <a
+        href="{% url 'events:organizer_events' %}"
+        class="event-form-back"
+    >
+        <i class="fa-solid fa-arrow-left"></i>
+        Mes événements
+    </a>
+
+
+    <!-- HEADER -->
+
+    <div class="organizer-events-heading">
+
+        <div>
+
+            <span class="dashboard-welcome-label">
+                DÉTAIL DE L'ÉVÉNEMENT
+            </span>
+
+            <h2>
+                {{ event.name }}
+            </h2>
+
+            <p>
+                Consultez les informations de votre événement.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'events:organizer_event_edit' event.id %}"
+            class="dashboard-create-event"
+        >
+            <i class="fa-solid fa-pen-to-square"></i>
+            Modifier
+        </a>
+
+    </div>
+
+
+    <!-- IMAGE -->
+
+    {% if event.image %}
+
+        <div class="organizer-detail-cover">
+
+            <img
+                src="{{ event.image.url }}"
+                alt="{{ event.name }}"
+            >
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- INFORMATIONS -->
+
+    <div class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+
+            <div>
+
+                <span class="dashboard-panel-label">
+                    INFORMATIONS
+                </span>
+
+                <h3>
+                    Informations générales
+                </h3>
+
+            </div>
+
+            <span class="dashboard-event-status {{ event.status }}">
+                {{ event.get_status_display }}
+            </span>
+
+        </div>
+
+
+        <div class="organizer-detail-grid">
+
+
+            <div class="organizer-detail-item">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <div>
+                    <span>Catégorie</span>
+
+                    <strong>
+                        {{ event.category.name }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="organizer-detail-item">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <div>
+                    <span>Date</span>
+
+                    <strong>
+                        {{ event.date|date:"d/m/Y" }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="organizer-detail-item">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <div>
+                    <span>Heure</span>
+
+                    <strong>
+                        {{ event.start_time|time:"H:i" }}
+
+                        {% if event.end_time %}
+                            - {{ event.end_time|time:"H:i" }}
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="organizer-detail-item">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <span>Lieu</span>
+
+                    <strong>
+                        {{ event.location }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DESCRIPTION -->
+
+    <div class="dashboard-panel organizer-detail-description">
+
+        <div class="dashboard-panel-header">
+
+            <div>
+
+                <span class="dashboard-panel-label">
+                    DESCRIPTION
+                </span>
+
+                <h3>
+                    À propos de l'événement
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        {% if event.description %}
+
+            <p>
+                {{ event.description|linebreaksbr }}
+            </p>
+
+        {% else %}
+
+            <p class="organizer-detail-empty">
+                Aucune description.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ACTIONS -->
+
+    <div class="organizer-detail-actions">
+
+        <a
+            href="{% url 'events:organizer_event_edit' event.id %}"
+            class="dashboard-create-event"
+        >
+            <i class="fa-solid fa-pen-to-square"></i>
+            Modifier
+        </a>
+
+
+        <a
+            href="{% url 'events:organizer_event_delete' event.id %}"
+            class="organizer-detail-delete"
+        >
+            <i class="fa-solid fa-trash-can"></i>
+            Supprimer
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

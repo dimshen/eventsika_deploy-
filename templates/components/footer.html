@@ -1,0 +1,167 @@
+
+{% load static %}
+
+<!-- ==========================================
+     FOOTER EVENTSIKA
+========================================== -->
+
+<footer class="site-footer">
+
+    <div class="container footer-container">
+
+        <!-- ==============================
+             PRÉSENTATION EVENTSIKA
+        ============================== -->
+        <div class="footer-brand">
+
+            <a
+                href="{% url 'events:home' %}"
+                class="footer-logo"
+                aria-label="EventSika - Accueil"
+            >
+                <img
+                    src="{% static 'images/jpg/Calendar.png' %}"
+                    alt=""
+                    width="43"
+                    height="43"
+                    loading="lazy"
+                >
+
+                <span>
+                    Event<span>Sika</span>
+                </span>
+            </a>
+
+            <p>
+                La plateforme moderne pour créer,
+                organiser, promouvoir et découvrir
+                des événements inoubliables.
+            </p>
+
+        </div>
+
+        <!-- ==============================
+             NAVIGATION
+        ============================== -->
+        <div class="footer-column">
+
+            <h3>Navigation</h3>
+
+            <a href="{% url 'events:home' %}">
+                Accueil
+            </a>
+
+            <a href="{% url 'events:list_events' %}">
+                Événements
+            </a>
+
+            <a href="{% url 'events:organizer' %}">
+                Organisateurs
+            </a>
+
+            <a href="{% url 'events:features' %}">
+                Fonctionnalités
+            </a>
+
+        </div>
+
+        <!-- ==============================
+             INFORMATIONS
+        ============================== -->
+        <div class="footer-column">
+
+            <h3>Informations</h3>
+
+            <a href="{% url 'events:about' %}">
+                À propos
+            </a>
+
+            <a href="{% url 'events:contact' %}">
+                Contact
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'events:my_reservations' %}">
+                    Mes réservations
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <!-- ==============================
+             ESPACE UTILISATEUR
+        ============================== -->
+        <div class="footer-column">
+
+            <h3>Votre espace</h3>
+
+            {% if user.is_authenticated %}
+
+                <!-- NOTIFICATIONS -->
+                <a href="{% url 'events:notifications' %}">
+                    <i
+                        class="fa-regular fa-bell"
+                        aria-hidden="true"
+                    ></i>
+                    Mes notifications
+                </a>
+
+                <!-- DASHBOARD ORGANISATEUR -->
+                {% if user.role == 'organizer' or user.role == 'admin' %}
+
+                    <a href="{% url 'events:organizer_dashboard' %}">
+                        <i
+                            class="fa-solid fa-gauge-high"
+                            aria-hidden="true"
+                        ></i>
+                        Tableau de bord
+                    </a>
+
+                {% endif %}
+
+            {% else %}
+
+                <!-- CONNEXION -->
+                <a href="{% url 'events:login' %}">
+                    <i
+                        class="fa-solid fa-right-to-bracket"
+                        aria-hidden="true"
+                    ></i>
+                    Connexion
+                </a>
+
+                <!-- INSCRIPTION -->
+                <a href="{% url 'events:register' %}">
+                    <i
+                        class="fa-solid fa-user-plus"
+                        aria-hidden="true"
+                    ></i>
+                    Inscription
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- ==============================
+         COPYRIGHT
+    ============================== -->
+    <div class="container footer-bottom">
+
+        <p>
+            &copy; {% now "Y" %} EventSika.
+            Tous droits réservés.
+        </p>
+
+        <p>
+            Conçu pour connecter les personnes
+            autour des événements.
+        </p>
+
+    </div>
+
+</footer>

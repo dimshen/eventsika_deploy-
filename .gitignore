@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+
+# Django
+*.log
+local_settings.py
+media/
+staticfiles/
+
+# Environnement / secrets
+.env
+.env.*
+!.env.example
+
+
+
+.secret_key
+.env
+staticfiles/

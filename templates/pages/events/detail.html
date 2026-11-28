@@ -1,0 +1,428 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block titre %}
+{{ event.name }} — EventSika
+{% endblock %}
+
+
+{% block content %}
+
+<main class="public-event-detail">
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="event-detail-hero">
+
+        {% if event.image %}
+
+        <div class="event-detail-background">
+            <img src="{{ event.image.url }}" alt="{{ event.name }}">
+        </div>
+
+        {% endif %}
+
+
+        <div class="event-detail-overlay"></div>
+
+
+        <div class="container event-detail-hero-content">
+
+            <a href="{% url 'events:list_events' %}" class="event-detail-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Tous les événements
+            </a>
+
+
+            <div class="event-detail-category">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                {{ event.category.name }}
+
+            </div>
+
+
+            <h1>
+                {{ event.name }}
+            </h1>
+
+
+            <div class="event-detail-meta">
+
+                <span>
+                    <i class="fa-regular fa-calendar"></i>
+                    {{ event.date|date:"d/m/Y" }}
+                </span>
+
+                <span>
+                    <i class="fa-regular fa-clock"></i>
+
+                    {{ event.start_time|time:"H:i" }}
+
+                    {% if event.end_time %}
+                    - {{ event.end_time|time:"H:i" }}
+                    {% endif %}
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ event.location }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTENU
+    ========================== -->
+
+    <section class="event-detail-content">
+
+        <div class="container event-detail-layout">
+
+
+            <!-- COLONNE GAUCHE -->
+
+            <div class="event-detail-main">
+
+
+                <!-- IMAGE -->
+
+                {% if event.image %}
+
+                <div class="event-detail-image">
+
+                    <img src="{{ event.image.url }}" alt="{{ event.name }}">
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="event-detail-section">
+
+                    <span class="event-detail-label">
+                        À PROPOS
+                    </span>
+
+                    <h2>
+                        À propos de cet événement
+                    </h2>
+
+
+                    {% if event.description %}
+
+                    <div class="event-detail-description">
+                        {{ event.description|linebreaks }}
+                    </div>
+
+                    {% else %}
+
+                    <p>
+                        Aucune description disponible.
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- VIDEO -->
+
+                {% if event.video %}
+
+                <div class="event-detail-section">
+
+                    <span class="event-detail-label">
+                        VIDÉO
+                    </span>
+
+                    <h2>
+                        Découvrez l'événement
+                    </h2>
+
+
+                    <video class="event-detail-video" controls>
+                        <source src="{{ event.video.url }}">
+                    </video>
+
+                </div>
+
+                {% endif %}
+
+                {% include "pages/events/comments.html" %}
+
+            </div>
+
+
+            <!-- COLONNE DROITE -->
+
+            <aside class="event-detail-sidebar">
+
+
+                <!-- INFORMATIONS -->
+
+                <div class="event-detail-card">
+
+                    <h3>
+                        Informations
+                    </h3>
+
+
+                    <div class="event-info-item">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <div>
+
+                            <span>Date</span>
+
+                            <strong>
+                                {{ event.date|date:"d F Y" }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="event-info-item">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        <div>
+
+                            <span>Horaire</span>
+
+                            <strong>
+                                {{ event.start_time|time:"H:i" }}
+
+                                {% if event.end_time %}
+                                - {{ event.end_time|time:"H:i" }}
+                                {% endif %}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="event-info-item">
+
+                        <i class="fa-solid fa-user-tie"></i>
+
+                        <div>
+
+                            <span>Organisé par</span>
+
+                            <strong>
+                                {% if event.organizer.get_full_name %}
+                                {{ event.organizer.get_full_name }}
+                                {% elif event.organizer.first_name %}
+                                {{ event.organizer.first_name }}
+                                {% else %}
+                                {{ event.organizer.username }}
+                                {% endif %}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="event-info-item">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+
+                            <span>Lieu</span>
+
+                            <strong>
+                                {{ event.location }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BILLETS -->
+                <div class="event-detail-card event-ticket-card">
+
+                    <span class="event-detail-label">BILLETS</span>
+                    <h3>Choisissez votre expérience</h3>
+
+                    {% if event.is_finished %}
+
+                    <div class="event-no-ticket event-booking-closed" role="status">
+                        <i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i>
+                        <h4>Événement terminé</h4>
+                        <p>Cet événement est terminé. Les réservations sont fermées.</p>
+                    </div>
+
+                    {% elif tickets %}
+
+                    {% if user.is_authenticated %}
+
+                    <form method="POST" action="{% url 'events:reserve_ticket' event.id %}" class="reservation-form" id="ticket-reservation-form">
+                        {% csrf_token %}
+
+                        <!-- Le choix des cartes alimente ce champ -->
+                        <div class="ticket-hidden-field">
+                            {{ reservation_form.ticket }}
+                        </div>
+
+                        <div class="ticket-options">
+
+                            {% for ticket in tickets %}
+
+                            <label class="ticket-option ticket-{{ ticket.category }}" data-ticket-id="{{ ticket.id }}" data-price="{{ ticket.price }}" data-remaining="{{ ticket.remaining }}">
+                                <input type="radio" name="ticket_visual" value="{{ ticket.id }}" {% if ticket.remaining == 0 %}disabled{% endif %}>
+
+                                <div class="ticket-option-content">
+
+                                    <div class="ticket-option-top">
+                                        <span class="ticket-category-name">
+                                            {% if ticket.category == "premium" %}
+                                            <i class="fa-solid fa-crown"></i>
+                                            {% elif ticket.category == "vip" %}
+                                            <i class="fa-solid fa-star"></i>
+                                            {% else %}
+                                            <i class="fa-solid fa-ticket"></i>
+                                            {% endif %}
+
+                                            {{ ticket.get_category_display }}
+                                        </span>
+
+                                        <span class="ticket-check">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </span>
+                                    </div>
+
+                                    <div class="ticket-price">
+                                        {{ ticket.price|floatformat:0|intcomma }}
+                                        <small>Ar</small>
+                                    </div>
+
+                                    <p class="ticket-number">
+                                        Billet N° {{ ticket.number }}
+                                    </p>
+
+                                    {% if ticket.description %}
+                                    <p class="ticket-description">
+                                        {{ ticket.description }}
+                                    </p>
+                                    {% endif %}
+
+                                    <div class="ticket-availability">
+                                        <i class="fa-solid fa-users"></i>
+
+                                        {% if ticket.remaining > 0 %}
+                                        {{ ticket.remaining }}
+                                        place(s) disponible(s)
+                                        {% else %}
+                                        Épuisé
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+                            </label>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="ticket-form-group">
+                            <label for="{{ reservation_form.quantity.id_for_label }}">
+                                Nombre de places
+                            </label>
+
+                            {{ reservation_form.quantity }}
+                        </div>
+
+                        <div class="ticket-order-summary">
+                            <span>Montant total</span>
+                            <strong id="ticket-total">0 Ar</strong>
+                        </div>
+
+                        <button type="submit" class="dashboard-create-event" id="ticket-submit" disabled>
+                            <i class="fa-solid fa-ticket"></i>
+                            Réserver maintenant
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <div class="ticket-options">
+
+                        {% for ticket in tickets %}
+                        <div class="ticket-option ticket-{{ ticket.category }}">
+
+                            <div class="ticket-option-content">
+                                <strong>
+                                    {{ ticket.get_category_display }}
+                                </strong>
+
+                                <div class="ticket-price">
+                                    {{ ticket.price|floatformat:0|intcomma }} Ar
+                                </div>
+
+                                <p>{{ ticket.description }}</p>
+
+                                <small>
+                                    {{ ticket.remaining }} place(s) disponible(s)
+                                </small>
+                            </div>
+
+                        </div>
+                        {% endfor %}
+
+                    </div>
+
+                    <p>Connectez-vous pour réserver vos billets.</p>
+
+                    <a href="{% url 'events:login' %}" class="ticket-login-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Se connecter</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    {% endif %}
+
+                    {% else %}
+
+                    <div class="event-no-ticket">
+                        <i class="fa-solid fa-ticket"></i>
+                        <p>Aucun billet disponible pour le moment.</p>
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+            </aside>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% if not event.is_finished and tickets and user.is_authenticated %}
+<script src="{% static 'js/ticket_reservation.js' %}" defer></script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,168 @@
+
+{% load humanize %}
+
+<article class="event-card">
+
+    <!-- IMAGE -->
+    <div class="event-image">
+
+        {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.name }}" loading="lazy">
+        {% else %}
+            <div class="no-image">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+        {% endif %}
+
+        <!-- DATE -->
+        <div class="date-badge">
+            <strong>{{ event.date|date:"d" }}</strong>
+            <span>{{ event.date|date:"M"|upper }}</span>
+        </div>
+
+        <!-- FAVORIS -->
+        <form
+            method="POST"
+            action="{% url 'events:toggle_favorite' event.id %}"
+            class="favorite-form"
+        >
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ request.get_full_path }}"
+            >
+
+            {% if event.id in favorite_event_ids %}
+                <button
+                    type="submit"
+                    class="favorite is-favorite"
+                    title="Retirer des favoris"
+                    aria-label="Retirer des favoris"
+                >
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+            {% else %}
+                <button
+                    type="submit"
+                    class="favorite"
+                    title="Ajouter aux favoris"
+                    aria-label="Ajouter aux favoris"
+                >
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            {% endif %}
+        </form>
+
+        <!-- CATÉGORIE -->
+        {% if event.category %}
+            <span class="image-category">
+                {{ event.category.name }}
+            </span>
+        {% endif %}
+
+    </div>
+
+    <!-- CONTENU -->
+    <div class="event-content">
+
+        <div class="event-title-row">
+
+            <h3>{{ event.name }}</h3>
+
+            <span class="status{% if event.is_finished %} status-finished{% endif %}">
+                {% if event.is_finished %}
+                    Terminé
+                {% elif event.status == "published" %}
+                    Disponible
+                {% elif event.status == "draft" %}
+                    Brouillon
+                {% elif event.status == "archived" %}
+                    Archivé
+                {% else %}
+                    {{ event.get_status_display }}
+                {% endif %}
+            </span>
+
+        </div>
+
+        <!-- ORGANISATEUR -->
+        <div class="event-info">
+            <div>
+                <i class="fa-solid fa-user-tie"></i>
+                <strong>
+                    Organisé par {{ event.organizer.username }}
+                </strong>
+            </div>
+        </div>
+
+        <!-- DATE ET HEURE -->
+        <div class="event-info">
+
+            <div>
+                <i class="fa-solid fa-calendar"></i>
+                {{ event.date|date:"d M Y" }}
+            </div>
+
+            {% if event.start_time %}
+                <div>
+                    <i class="fa-regular fa-clock"></i>
+                    {{ event.start_time|time:"H:i" }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- LIEU -->
+        {% if event.location %}
+            <div class="event-location">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>{{ event.location }}</span>
+            </div>
+        {% endif %}
+
+        <!-- PRIX ET PLACES -->
+        <div class="event-footer">
+
+            <div class="price">
+                <small>À partir de</small>
+
+                <strong>
+                    {% with ticket=event.tickets.first %}
+                        {% if ticket %}
+                            {{ ticket.price|floatformat:0|intcomma }} Ar
+                        {% else %}
+                            Gratuit
+                        {% endif %}
+                    {% endwith %}
+                </strong>
+            </div>
+
+            <div class="participants">
+                <i class="fa-solid fa-ticket"></i>
+
+                {% with ticket=event.tickets.first %}
+                    {% if ticket %}
+                        {{ ticket.quantity }} places
+                    {% else %}
+                        Aucune place
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+        </div>
+
+        <!-- DÉTAILS -->
+        <a href="{% url 'events:detail' event.id %}"
+   class="details-button">
+
+    <span>Voir l'événement</span>
+
+    <i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+    </div>
+
+</article>

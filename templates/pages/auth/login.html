@@ -1,0 +1,168 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EventSika | {% if page == "register" %}Inscription{% else %}Connexion{% endif %}</title>
+    <script>
+        (() => {
+            let theme = "dark";
+
+            try {
+                const saved =
+                    localStorage.getItem("eventsika-theme") ||
+                    localStorage.getItem("theme");
+
+                theme = saved === "light" ? "light" : "dark";
+            } catch {
+                // Le thème sombre reste disponible sans stockage.
+            }
+
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+        })();
+    </script>
+    <link rel="icon" href="{% static 'images/jpg/Calendar.png' %}">
+    <link rel="stylesheet" href="{% static 'css/login-discovery.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/theme-organic.css' %}?v=1">
+</head>
+<body class="es-login es-organic">
+    <div class="es-login-orb es-login-orb-first" aria-hidden="true"></div>
+    <div class="es-login-orb es-login-orb-last" aria-hidden="true"></div>
+    <header class="es-login-topbar">
+        <a class="es-login-brand" href="{% url 'events:home' %}" aria-label="EventSika — Accueil">
+            <img src="{% static 'images/jpg/Calendar.png' %}" alt="" width="34" height="34">
+            <span>Event<strong>Sika</strong></span>
+        </a>
+        <div class="es-login-tools">
+            <a href="{% url 'events:home' %}" class="es-login-back">← <span>Retour au site</span></a>
+            <button type="button" class="es-login-theme" aria-label="Changer le thème" aria-pressed="false">☀</button>
+        </div>
+    </header>
+    <main class="es-login-main">
+        <div class="es-login-intro">
+            <div class="es-login-emblem"><img src="{% static 'images/jpg/Calendar.png' %}" alt="" width="78" height="78"></div>
+            <span class="es-login-eyebrow">VOTRE PROCHAIN MOMENT COMMENCE ICI</span>
+            <h1>{% if page == "register" %}Rejoignez EventSika.{% else %}Heureux de vous revoir.{% endif %}</h1>
+            <p>{% if page == "register" %}Créez votre compte et découvrez<br class="es-login-break"> vos prochains événements.{% else %}Connectez-vous à EventSika pour retrouver<br class="es-login-break"> vos événements et vos réservations.{% endif %}</p>
+        </div>
+        <section class="es-login-card" aria-label="{% if page == 'register' %}Création de compte{% else %}Connexion à votre compte{% endif %}">
+            {% if messages %}
+                <div class="es-login-messages" role="status">
+                    {% for message in messages %}
+                        <p class="es-login-message es-login-message-{{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <form method="post" action="{% if page == 'register' %}{% url 'events:register' %}{% else %}{% url 'events:login' %}{% endif %}" class="es-login-form" novalidate>
+                {% csrf_token %}
+                <div class="es-login-field">
+                    <label for="loginEmail">Adresse e-mail</label>
+                    <div class="es-login-input">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                        <input id="loginEmail" name="{% if page == 'register' %}email{% else %}username{% endif %}" type="email" value="{% if page == 'register' %}{{ request.POST.email|default:'' }}{% else %}{{ request.POST.username|default:'' }}{% endif %}" placeholder="vous@exemple.com" autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="es-login-field">
+                    <div class="es-login-label-row">
+                        <label for="loginPassword">Mot de passe</label>
+                        {% url 'events:password_reset' as password_reset_url %}
+                        {% if page != 'register' and password_reset_url %}<a href="{{ password_reset_url }}">Mot de passe oublié ?</a>{% endif %}
+                    </div>
+                    <div class="es-login-input">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                        <input id="loginPassword" name="password" type="password" placeholder="Votre mot de passe" autocomplete="{% if page == 'register' %}new-password{% else %}current-password{% endif %}" required>
+                        <button type="button" class="es-login-password" aria-label="Afficher le mot de passe" aria-controls="loginPassword" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                {% if page == "register" %}
+                <div class="es-login-field">
+                    <label for="registerPasswordConfirm">Confirmez le mot de passe</label>
+                    <div class="es-login-input">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                        <input id="registerPasswordConfirm" name="password_confirm" type="password" placeholder="Répétez votre mot de passe" autocomplete="new-password" required>
+                        <button type="button" class="es-login-password" aria-label="Afficher la confirmation du mot de passe" aria-controls="registerPasswordConfirm" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+                <button type="submit" class="es-login-submit">{% if page == "register" %}Créer mon compte{% else %}Se connecter{% endif %} <span aria-hidden="true">→</span></button>
+            </form>
+            {% if page == "register" %}
+            <div class="es-login-divider"><span>DÉJÀ UN COMPTE ?</span></div>
+            <a class="es-login-register" href="{% url 'events:login' %}">Se connecter <span aria-hidden="true">↗</span></a>
+            {% else %}
+            <div class="es-login-divider"><span>NOUVEAU SUR EVENTSIKA ?</span></div>
+            <a class="es-login-register" href="{% url 'events:register' %}">Créer un compte <span aria-hidden="true">↗</span></a>
+            {% endif %}
+        </section>
+        <p class="es-login-footer">© {% now "Y" %} EventSika · Vos événements, vos émotions.</p>
+    </main>
+    <!-- Erreurs renvoyées par Python -->
+    {% if form.errors %}
+        <div id="loginErrors" hidden>
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ field.label }} : {{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+<!-- Solution de secours si JavaScript est désactivé -->
+<noscript>
+    {{ form.errors }}
+</noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("loginErrors");
+
+            if (!container) return;
+
+            const errors = [...container.querySelectorAll("p")]
+                .map(element => element.textContent.trim())
+                .filter(Boolean);
+
+            if (!errors.length) return;
+
+            if (typeof Swal === "undefined") {
+                container.hidden = false;
+                container.setAttribute("role", "alert");
+                return;
+            }
+
+            const light =
+                document.documentElement.dataset.theme === "light";
+
+            Swal.fire({
+                icon: "error",
+                title: "Connexion impossible",
+                text: errors.join("\n"),
+                confirmButtonText: "Compris",
+                confirmButtonColor: "#7c3aed",
+                background: light ? "#fbf7ff" : "#202640",
+                color: light ? "#241d3a" : "#f7f3ff",
+                customClass: {
+                    popup: "es-validation-popup"
+                }
+            }).then(() => {
+                document.querySelector(
+                    ".es-login [aria-invalid='true']"
+                )?.focus();
+            });
+        });
+    </script>
+    <script src="{% static 'js/auth.js' %}?v=5" defer></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+/* EventSika — Revenus et avis */
+
+.es-reports {
+    --report-text: #f7f3ff;
+    --report-muted: #c1c5db;
+    --report-border: #ffffff1f;
+    --report-accent: #c4adff;
+    color: var(--report-text);
+}
+
+html[data-theme="light"] .es-reports {
+    --report-text: #241d3a;
+    --report-muted: #59516c;
+    --report-border: #6b3bb22b;
+    --report-accent: #6b3bb2;
+}
+
+.es-reports .dashboard-welcome {
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.es-reports .dashboard-welcome p,
+.es-reports small {
+    color: var(--report-muted);
+}
+
+.es-report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.es-reports .dashboard-stat-card,
+.es-reports .dashboard-panel {
+    min-width: 0;
+    padding: 24px;
+}
+
+.es-reports .dashboard-stat-content {
+    min-width: 0;
+}
+
+.es-reports .dashboard-stat-value {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.es-report-table-wrap {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.es-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.es-report-table th,
+.es-report-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--report-border);
+    vertical-align: top;
+}
+
+.es-report-table th {
+    color: var(--report-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.es-report-table td {
+    color: var(--report-text);
+    overflow-wrap: anywhere;
+}
+
+.es-report-amount {
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.es-report-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border: 1px solid var(--report-border);
+    border-radius: 999px;
+    color: var(--report-accent);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.es-report-reviews {
+    display: grid;
+    gap: 20px;
+}
+
+.es-report-review-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.es-report-review-heading h3 {
+    margin: 0 0 8px;
+}
+
+.es-report-review-heading p {
+    margin: 0;
+    color: var(--report-muted);
+    font-size: 14px;
+}
+
+.es-report-rating {
+    color: var(--report-accent);
+    font-weight: 600;
+}
+
+.es-report-comment {
+    padding-top: 14px;
+    border-top: 1px solid var(--report-border);
+    color: var(--report-text);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.es-report-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+    color: var(--report-muted);
+}
+
+.es-report-pagination a {
+    padding: 10px 16px;
+    border: 1px solid var(--report-border);
+    border-radius: 12px;
+    color: var(--report-accent);
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .es-reports .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .es-reports .dashboard-panel,
+    .es-reports .dashboard-stat-card {
+        padding: 18px;
+    }
+}

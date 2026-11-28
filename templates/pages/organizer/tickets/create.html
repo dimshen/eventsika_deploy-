@@ -1,0 +1,143 @@
+
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+Créer un billet — EventSika
+{% endblock %}
+
+{% block dashboard_content %}
+
+<section class="organizer-ticket-create">
+
+    <!-- RETOUR -->
+    <a
+        href="{% url 'events:organizer_tickets' %}"
+        class="event-form-back"
+    >
+        <i class="fa-solid fa-arrow-left"></i>
+        Retour aux billets
+    </a>
+
+    <!-- EN-TÊTE -->
+    <div class="organizer-events-heading">
+        <div>
+            <span class="dashboard-welcome-label">
+                GESTION DES BILLETS
+            </span>
+
+            <h2>Créer un nouveau billet</h2>
+
+            <p>
+                Configurez les billets pour votre événement.
+            </p>
+        </div>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div class="dashboard-panel ticket-form-panel">
+
+        <form method="POST" class="ticket-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="ticket-form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- ÉVÉNEMENT -->
+            <div class="ticket-form-group">
+                <label for="{{ form.event.id_for_label }}">
+                    Événement *
+                </label>
+
+                {{ form.event }}
+                {{ form.event.errors }}
+            </div>
+
+            <!-- NUMÉRO -->
+            <div class="ticket-form-group">
+                <label for="{{ form.number.id_for_label }}">
+                    Numéro du billet *
+                </label>
+
+                {{ form.number }}
+                {{ form.number.errors }}
+            </div>
+            
+            <!-- CATÉGORIE DU BILLET -->
+            <div class="dashboard-form-group">
+
+                <label for="{{ form.category.id_for_label }}">
+                    Catégorie du billet *
+                </label>
+
+                {{ form.category }}
+
+                {% if form.category.errors %}
+                    <div class="form-error">
+                        {{ form.category.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <!-- PRIX -->
+            <div class="ticket-form-group">
+                <label for="{{ form.price.id_for_label }}">
+                    Prix du billet (Ar) *
+                </label>
+
+                {{ form.price }}
+                {{ form.price.errors }}
+            </div>
+
+            <!-- QUANTITÉ -->
+            <div class="ticket-form-group">
+                <label for="{{ form.quantity.id_for_label }}">
+                    Quantité disponible *
+                </label>
+
+                {{ form.quantity }}
+                {{ form.quantity.errors }}
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="ticket-form-group">
+                <label for="{{ form.description.id_for_label }}">
+                    Description
+                </label>
+
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="ticket-form-actions">
+
+                <a
+                    href="{% url 'events:organizer_tickets' %}"
+                    class="ticket-form-cancel"
+                >
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Annuler
+                </a>
+
+                <button
+                    type="submit"
+                    class="dashboard-create-event"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Enregistrer le billet
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

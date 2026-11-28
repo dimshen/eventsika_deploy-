@@ -1,0 +1,110 @@
+{% extends "layouts/dashboard.html" %}
+{% load static %}
+
+{% block dashboard_content %}
+
+<section class="organizer-participants">
+
+    <div class="organizer-events-heading">
+        <div>
+            <span class="dashboard-welcome-label">
+                ESPACE ORGANISATEUR
+            </span>
+
+            <h2>Mes participants</h2>
+
+            <p>
+                Consultez les inscriptions à vos événements.
+            </p>
+        </div>
+    </div>
+
+    <!-- STATISTIQUES -->
+    <div class="organizer-events-summary">
+
+        <div class="organizer-summary-card">
+            <span>Participants uniques</span>
+            <strong>{{ total_participants }}</strong>
+        </div>
+
+        <div class="organizer-summary-card">
+            <span>Réservations reçues</span>
+            <strong>{{ total_reservations }}</strong>
+        </div>
+
+    </div>
+
+    <!-- TABLEAU -->
+    <div class="dashboard-panel">
+
+        <div class="participants-toolbar">
+            <h3>Liste des inscriptions</h3>
+
+            <form method="GET" class="participants-search">
+                <input type="search" name="search" value="{{ search }}" placeholder="Nom, email, événement..."
+                    aria-label="Rechercher un participant">
+
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Rechercher
+                </button>
+            </form>
+        </div>
+
+
+        <div class="organizer-events-table-wrapper">
+
+            <table class="organizer-events-table">
+
+                <thead>
+                    <tr>
+                        <th>Participant</th>
+                        <th>Identifiant</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for participant in participants %}
+
+                    <tr>
+                        <td>
+                            <strong>
+                                {{ participant.get_full_name|default:participant.username }}
+                            </strong>
+                        </td>
+
+                        <td>{{ participant.username }}</td>
+
+                        <td>{{ participant.email|default:"—" }}</td>
+
+                        <td>
+                            <a href="{% url 'events:organizer_participant_detail' participant.id %}"
+                                class="participant-view-button">
+                                <i class="fa-solid fa-eye"></i>
+                                Voir la fiche
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="participants-empty">
+                            Aucun participant trouvé.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

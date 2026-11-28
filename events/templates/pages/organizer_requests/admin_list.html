@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block titre %}Demandes organisateur | Administration EventSika{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/organizer-requests.css' %}?v=1">
+<section class="or-page" aria-labelledby="or-title">
+    <div class="or-heading"><span class="or-eyebrow">ADMINISTRATION</span><h1 id="or-title">Demandes organisateur</h1><p>{{ pending_count }} demande{{ pending_count|pluralize }} en attente.</p><a class="or-link" href="{% url 'events:admin_organizers' %}">← Gestion des organisateurs</a></div>
+    <form method="get" class="or-card or-filter"><label for="or-status">Afficher</label><select id="or-status" name="status"><option value="pending" {% if status == 'pending' %}selected{% endif %}>En attente</option><option value="approved" {% if status == 'approved' %}selected{% endif %}>Acceptées</option><option value="rejected" {% if status == 'rejected' %}selected{% endif %}>Refusées</option><option value="" {% if status == '' %}selected{% endif %}>Toutes</option></select><button class="or-button" type="submit">Filtrer</button></form>
+    {% for application in page_obj %}
+    <article class="or-card">
+        <div class="or-row"><div><h2>{{ application.user.get_full_name|default:application.user.username }}</h2><p>{{ application.user.email }} · {{ application.created_at|date:"d/m/Y à H:i" }}</p></div><span class="or-status or-{{ application.status }}">{{ application.get_status_display }}</span></div>
+        <p class="or-text">{{ application.motivation }}</p>
+        <dl class="or-document-info"><dt>Téléphone</dt><dd>{{ application.phone|default:"Non renseigné" }}</dd><dt>STAT</dt><dd>{{ application.stat_number|default:"Non renseigné" }}</dd><dt>NIF</dt><dd>{{ application.nif_number|default:"Non renseigné" }}</dd><dt>RCS</dt><dd>{{ application.rcs_number|default:"Non renseigné" }}</dd></dl>
+        {% if application.documents_version == 1 %}
+        <div class="or-actions"><a class="or-button" href="{% url 'events:organizer_request_document' application.pk 'photo' %}" target="_blank" rel="noopener">Photo participant</a><a class="or-button" href="{% url 'events:organizer_request_document' application.pk 'stat' %}" target="_blank" rel="noopener">Voir STAT</a><a class="or-button" href="{% url 'events:organizer_request_document' application.pk 'nif' %}" target="_blank" rel="noopener">Voir NIF</a>{% if application.rcs_number %}<a class="or-button" href="{% url 'events:organizer_request_document' application.pk 'rcs' %}" target="_blank" rel="noopener">Voir RCS</a>{% endif %}</div>
+        {% else %}<p class="or-error">Ancien dossier incomplet : validation bloquée tant que les pièces ne sont pas transmises.</p>{% endif %}
+        {% if application.status == 'pending' %}
+        <form method="post" action="{% url 'events:admin_organizer_request_decide' application.pk %}">{% csrf_token %}<label for="or-comment-{{ application.pk }}">Réponse de l’administration</label><textarea id="or-comment-{{ application.pk }}" name="admin_comment" rows="3" maxlength="2000" placeholder="Motif obligatoire en cas de refus"></textarea><div class="or-actions"><button class="or-button" name="action" value="approve" type="submit">Accepter la demande</button><button class="or-button or-danger" name="action" value="reject" type="submit">Refuser la demande</button></div></form>
+        {% else %}<div class="or-comment"><p>Décision du {{ application.reviewed_at|date:"d/m/Y à H:i" }} · {{ application.reviewed_by.username|default:"Compte administrateur supprimé" }}</p>{% if application.admin_comment %}<p class="or-text">{{ application.admin_comment }}</p>{% endif %}</div>{% endif %}
+    </article>
+    {% empty %}<div class="or-card"><h2>Aucune demande à afficher</h2><p>Les nouvelles demandes des participants apparaîtront ici.</p></div>{% endfor %}
+    {% if page_obj.has_other_pages %}<nav class="or-pagination" aria-label="Pagination des demandes">{% if page_obj.has_previous %}<a href="?status={{ status|urlencode }}&amp;page={{ page_obj.previous_page_number }}">← Précédent</a>{% endif %}<span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?status={{ status|urlencode }}&amp;page={{ page_obj.next_page_number }}">Suivant →</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}

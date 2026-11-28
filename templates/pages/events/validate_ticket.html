@@ -1,0 +1,165 @@
+
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block titre %}
+Contrôle des billets | EventSika
+{% endblock titre %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{% static 'css/scan_ticket.css' %}">
+
+<main class="scan-page">
+    <section class="scan-card">
+
+        <!-- EN-TÊTE -->
+        <div class="scan-heading">
+            <span class="scan-icon">
+                <i class="fa-solid fa-qrcode"></i>
+            </span>
+
+            <h1>Contrôle des billets</h1>
+
+            <p>
+                Scannez le QR Code d'un participant
+                pour vérifier et valider son entrée.
+            </p>
+        </div>
+
+        <!-- LECTEUR QR CODE -->
+        <div class="scan-camera">
+
+            <div id="qr-reader"></div>
+
+            <p id="scanner-status"
+               role="status"
+               aria-live="polite">
+                Cliquez sur « Activer la caméra ».
+            </p>
+
+        </div>
+
+        <!-- COMMANDES CAMÉRA -->
+        <div class="scan-actions">
+
+            <button
+                type="button"
+                id="start-scanner"
+                class="scan-btn">
+
+                <i class="fa-solid fa-camera"></i>
+                Activer la caméra
+
+            </button>
+
+            <button
+                type="button"
+                id="stop-scanner"
+                class="scan-btn scan-btn-outline"
+                disabled>
+
+                <i class="fa-solid fa-stop"></i>
+                Arrêter
+
+            </button>
+
+        </div>
+
+        <!-- FORMULAIRE -->
+        <form
+            method="POST"
+            action="{% url 'events:validate_ticket' %}"
+            id="scan-form"
+            class="scan-form">
+
+            {% csrf_token %}
+
+            <label for="ticket-code">
+                Code du billet
+            </label>
+
+            <input
+                type="text"
+                id="ticket-code"
+                name="code"
+                placeholder="Scannez ou saisissez le code UUID"
+                required
+                autocomplete="off"
+                spellcheck="false"
+                value="{{ request.POST.code|default:'' }}">
+
+            <button
+                type="submit"
+                class="scan-btn">
+
+                <i class="fa-solid fa-check-circle"></i>
+                Valider une entrée
+
+            </button>
+
+        </form>
+
+        <!-- ERREUR -->
+        {% if error %}
+        <div class="scan-message scan-error"
+             role="alert">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+
+            <span>{{ error }}</span>
+
+        </div>
+        {% endif %}
+
+        <!-- SUCCÈS -->
+        {% if success %}
+        <div class="scan-message scan-success"
+             role="status">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <div>
+                <strong>{{ success }}</strong>
+
+                <p>
+                    Réservation :
+                    #{{ reservation.id }}
+                </p>
+
+                <p>
+                    Événement :
+                    {{ reservation.ticket.event.name }}
+                </p>
+
+                <p>
+                    Participant :
+                    {{ reservation.user.username }}
+                </p>
+
+                <p>
+                    Places restantes :
+                    <strong>{{ remaining_entries }}</strong>
+                </p>
+
+            </div>
+
+        </div>
+        {% endif %}
+
+    </section>
+</main>
+
+<!-- BIBLIOTHÈQUE QR -->
+<script
+    src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js">
+</script>
+
+<!-- JAVASCRIPT EVENTS IKA -->
+<script
+    src="{% static 'js/ticket_scanner.js' %}"
+    defer>
+</script>
+
+{% endblock content %}

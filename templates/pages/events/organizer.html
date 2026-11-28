@@ -1,0 +1,700 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block titre %}Organisateurs | EventSika{% endblock titre %}
+
+{% block content %}
+
+<main class="organizer-page">
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="organizer-hero">
+
+        <div class="organizer-hero-glow glow-one"></div>
+        <div class="organizer-hero-glow glow-two"></div>
+
+        <div class="container organizer-hero-container">
+
+            <div class="organizer-hero-content">
+
+                <span class="organizer-badge">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Solution pour organisateurs
+                </span>
+
+                <h1>
+                    Organisez vos événements
+                    <span>comme un professionnel.</span>
+                </h1>
+
+                <p>
+                    EventSika vous donne tous les outils nécessaires pour
+                    créer, promouvoir et gérer vos événements depuis une
+                    seule plateforme.
+                </p>
+
+                <div class="organizer-hero-actions">
+
+                    <a href="{% url 'events:register' %}" class="organizer-btn primary">
+                        <i class="fa-solid fa-rocket"></i>
+                        Commencer maintenant
+                    </a>
+
+                    <a href="{% url 'events:list_events' %}" class="organizer-btn secondary">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Voir les événements
+                    </a>
+
+                </div>
+
+                <div class="organizer-trust">
+
+                    <div class="trust-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Création rapide
+                    </div>
+
+                    <div class="trust-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Gestion centralisée
+                    </div>
+
+                    <div class="trust-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Suivi en temps réel
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INTRODUCTION
+    ====================================================== -->
+
+    <section class="organizer-intro">
+
+        <div class="container">
+
+            <div class="organizer-section-heading">
+
+                <span class="organizer-section-badge">
+                    Pourquoi EventSika ?
+                </span>
+
+                <h2>
+                    Tout ce dont vous avez besoin
+                    <span>au même endroit.</span>
+                </h2>
+
+                <p>
+                    Que vous organisiez une conférence, une formation,
+                    un concert, une cérémonie ou une exposition,
+                    EventSika simplifie chaque étape de votre événement.
+                </p>
+
+            </div>
+
+
+            <div class="organizer-benefits">
+
+                <!-- CARD 1 -->
+
+                <article class="organizer-benefit-card">
+
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                    </div>
+
+                    <span class="benefit-number">01</span>
+
+                    <h3>
+                        Créez facilement
+                    </h3>
+
+                    <p>
+                        Créez votre événement en quelques étapes et
+                        présentez toutes les informations importantes
+                        à vos participants.
+                    </p>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+
+                <article class="organizer-benefit-card featured">
+
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+
+                    <span class="benefit-number">02</span>
+
+                    <h3>
+                        Faites connaître votre événement
+                    </h3>
+
+                    <p>
+                        Présentez vos événements sur une plateforme
+                        moderne et facilitez leur découverte par
+                        votre public.
+                    </p>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+
+                <article class="organizer-benefit-card">
+
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+
+                    <span class="benefit-number">03</span>
+
+                    <h3>
+                        Gérez vos billets
+                    </h3>
+
+                    <p>
+                        Configurez vos billets, leurs prix et leurs
+                        quantités afin de mieux contrôler les réservations.
+                    </p>
+
+                </article>
+
+
+                <!-- CARD 4 -->
+
+                <article class="organizer-benefit-card">
+
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <span class="benefit-number">04</span>
+
+                    <h3>
+                        Suivez vos résultats
+                    </h3>
+
+                    <p>
+                        Consultez les réservations, les ventes et les
+                        informations importantes concernant vos événements.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         HOW IT WORKS
+    ====================================================== -->
+
+    <section class="organizer-process">
+
+        <div class="container">
+
+            <div class="organizer-section-heading">
+
+                <span class="organizer-section-badge">
+                    Comment ça marche ?
+                </span>
+
+                <h2>
+                    De l'idée à l'événement
+                    <span>en quelques étapes.</span>
+                </h2>
+
+                <p>
+                    Une procédure simple pour vous permettre de vous
+                    concentrer sur l'essentiel : la réussite de votre événement.
+                </p>
+
+            </div>
+
+
+            <div class="process-grid">
+
+                <div class="process-line"></div>
+
+
+                <!-- STEP 1 -->
+
+                <div class="process-item">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+
+                    <h3>
+                        Créez
+                    </h3>
+
+                    <p>
+                        Ajoutez le nom, la description, la date,
+                        le lieu et les informations de votre événement.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="process-item">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+
+                    <h3>
+                        Configurez
+                    </h3>
+
+                    <p>
+                        Configurez vos catégories de billets,
+                        vos tarifs et vos paramètres.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="process-item">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+
+                    <h3>
+                        Promouvez
+                    </h3>
+
+                    <p>
+                        Partagez votre événement et permettez
+                        à votre public de le découvrir facilement.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="process-item">
+
+                    <div class="process-number">
+                        04
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+
+                    <h3>
+                        Analysez
+                    </h3>
+
+                    <p>
+                        Suivez les réservations et analysez les
+                        informations disponibles sur votre événement.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    <section class="organizer-dashboard">
+
+        <div class="container dashboard-grid">
+
+            <div class="dashboard-content">
+
+                <span class="organizer-section-badge">
+                    Votre espace organisateur
+                </span>
+
+                <h2>
+                    Gardez le contrôle
+                    <span>de vos événements.</span>
+                </h2>
+
+                <p>
+                    Retrouvez les informations essentielles de vos
+                    événements dans un espace organisé et facile à utiliser.
+                </p>
+
+
+                <div class="dashboard-features">
+
+                    <div class="dashboard-feature">
+                        <div class="dashboard-feature-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <h3>Gestion des événements</h3>
+                            <p>
+                                Créez, modifiez et consultez vos événements.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="dashboard-feature">
+                        <div class="dashboard-feature-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <h3>Participants</h3>
+                            <p>
+                                Consultez les informations liées aux réservations.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="dashboard-feature">
+                        <div class="dashboard-feature-icon">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+
+                        <div>
+                            <h3>Statistiques</h3>
+                            <p>
+                                Visualisez les données importantes de vos événements.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <a href="{% url 'events:register' %}" class="organizer-btn primary">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    Devenir organisateur
+                </a>
+
+            </div>
+
+
+            <!-- DASHBOARD MOCKUP -->
+
+            <div class="dashboard-visual">
+
+                <div class="dashboard-window">
+
+                    <div class="window-top">
+
+                        <div class="window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span class="window-title">
+                            EventSika Dashboard
+                        </span>
+
+                    </div>
+
+
+                    <div class="window-body">
+
+                        <div class="dashboard-welcome">
+                            <span>
+                                Tableau de bord
+                            </span>
+
+
+                            <strong>
+                                {% if user.is_authenticated %}
+                                Bonjour,
+                                {{ user.first_name|default:user.username }} 👋
+                                {% else %}
+                                Bienvenue sur EventSika 👋
+                                {% endif %}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="dashboard-mini-grid">
+
+                            <div class="mini-stat">
+                                <span>Événements</span>
+
+                                <strong>{{ events_count }}</strong>
+
+                                <small>
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    Publiés
+                                </small>
+                            </div>
+
+                            <div class="mini-stat">
+                                <span>Réservations</span>
+
+                                <strong>{{ reservations_count }}</strong>
+
+                                <small>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Confirmées
+                                </small>
+                            </div>
+
+                            <div class="mini-stat">
+                                <span>Billets</span>
+
+                                <strong>{{ tickets_available }}</strong>
+
+                                <small>
+                                    <i class="fa-solid fa-ticket"></i>
+                                    Places disponibles
+                                </small>
+                            </div>
+
+                            <div class="mini-stat">
+                                <span>Participants</span>
+
+                                <strong>{{ participants_count }}</strong>
+
+                                <small>
+                                    <i class="fa-solid fa-users"></i>
+                                    Places réservées
+                                </small>
+                            </div>
+
+                        </div>
+
+
+
+
+                        {% if next_event %}
+
+                        <div class="dashboard-event">
+
+                            <div class="event-preview-image">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+
+                            <div class="event-preview-content">
+
+                                <span>Prochain événement</span>
+
+                                <strong>
+                                    {{ next_event.name }}
+                                </strong>
+
+                                <small>
+                                    <i class="fa-regular fa-calendar"></i>
+                                    {{ next_event.date|date:"d F Y" }}
+
+                                    <i class="fa-regular fa-clock"></i>
+                                    {{ next_event.start_time|time:"H:i" }}
+                                </small>
+
+                            </div>
+
+                            <div class="event-status">
+                                Publié
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="dashboard-event">
+
+                            <div class="event-preview-image">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+
+                            <div class="event-preview-content">
+                                <strong>
+                                    Aucun événement à venir
+                                </strong>
+                                <small>
+                                    Découvrez prochainement nos événements.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         EVENT TYPES
+    ====================================================== -->
+
+    <section class="organizer-types">
+
+        <div class="container">
+
+            <div class="organizer-section-heading">
+
+                <span class="organizer-section-badge">
+                    Tous vos événements
+                </span>
+
+                <h2>
+                    Une plateforme adaptée
+                    <span>à vos projets.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="types-grid">
+
+                <div class="type-card">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <h3>Conférences</h3>
+                    <p>
+                        Gérez vos conférences et rencontres professionnelles.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <i class="fa-solid fa-music"></i>
+                    <h3>Concerts</h3>
+                    <p>
+                        Organisez vos événements musicaux et culturels.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Formations</h3>
+                    <p>
+                        Gérez vos formations, ateliers et sessions d'apprentissage.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <i class="fa-solid fa-champagne-glasses"></i>
+                    <h3>Cérémonies</h3>
+                    <p>
+                        Organisez vos cérémonies et événements privés.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <i class="fa-solid fa-palette"></i>
+                    <h3>Expositions</h3>
+                    <p>
+                        Présentez vos expositions et événements artistiques.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <i class="fa-solid fa-ellipsis"></i>
+                    <h3>Et bien plus</h3>
+                    <p>
+                        Adaptez EventSika à différents types d'événements.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CTA
+    ====================================================== -->
+
+    <section class="organizer-cta">
+
+        <div class="container">
+
+            <div class="organizer-cta-content">
+
+                <div class="cta-icon">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+
+                <h2>
+                    Prêt à organiser votre prochain événement ?
+                </h2>
+
+                <p>
+                    Créez votre compte et commencez à construire
+                    votre événement avec EventSika.
+                </p>
+
+                <div class="organizer-cta-actions">
+
+                    <a href="{% url 'events:register' %}" class="organizer-btn primary">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Créer mon compte
+                    </a>
+
+                    <a href="{% url 'events:contact' %}" class="organizer-btn secondary">
+                        <i class="fa-solid fa-envelope"></i>
+                        Nous contacter
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock content %}

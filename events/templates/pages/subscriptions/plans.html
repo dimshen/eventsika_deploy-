@@ -1,0 +1,42 @@
+{% extends "layouts/base.html" %}{% load static humanize %}
+{% block titre %}Abonnements | EventSika{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/subscriptions.css' %}?v=3">{% endblock %}
+{% block content %}
+<section class="sb-page">
+    <header class="sb-header"><span class="sb-eyebrow">ESPACE ORGANISATEUR</span><h1>Votre catégorie. Votre rythme.</h1><p>Standard, VIP ou Premium : choisissez le mode gratuit, mensuel ou annuel.</p></header>
+    <div class="sb-current"><div><h2>{% if active_subscription %}{{ active_subscription.get_tier_display }} · {{ active_subscription.get_plan_display }}{% else %}{{ request.user.get_organizer_tier_display }} · Gratuit{% endif %}</h2>
+        {% if active_subscription %}<p>Du {{ active_subscription.starts_at|date:"d/m/Y à H:i" }} au {{ active_subscription.ends_at|date:"d/m/Y à H:i" }}.</p><p>Créations illimitées ; événements dans la période abonnée.</p>{% else %}<p>{{ used }} création{{ used|pluralize }} en {{ year }} · {{ remaining }} création{{ remaining|pluralize }} gratuite{{ remaining|pluralize }} restante{{ remaining|pluralize }}.</p>{% endif %}</div><a class="sb-btn sb-secondary" href="{% url 'events:organizer_events' %}">Mes événements →</a></div>
+    {% if pending_payment %}<p class="sb-notice" role="status">Paiement {{ pending_payment.get_tier_display }} {{ pending_payment.get_plan_display }} en attente. Les avantages seront actifs après validation, à la date de début de la période.</p>{% endif %}
+    <div class="sb-plans">
+    {% for offer in offers %}
+        <article class="sb-card{% if offer.tier == 'premium' %} sb-featured{% endif %}">
+            <span class="sb-eyebrow">{{ offer.label|upper }}</span><h2>{{ offer.label }}</h2>
+            <div class="sb-mode"><h3>Gratuit</h3><p class="sb-price">0 <small>Ar</small></p><p>Deux créations par an. Aucun accès au carrousel.</p>
+                {% if not active_subscription %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="select_free"><input type="hidden" name="tier" value="{{ offer.tier }}"><button class="sb-btn sb-secondary" type="submit">Choisir {{ offer.label }} gratuit</button></form>{% endif %}
+            </div>
+            <div class="sb-mode"><h3>Mensuel</h3><p class="sb-price">{{ offer.monthly_price|floatformat:0|intcomma }} <small>Ar / mois</small></p>
+                {% if not pending_payment %}<a class="sb-btn" href="{% url 'events:subscription_checkout' 'monthly' %}?tier={{ offer.tier }}">Choisir le mensuel</a>{% endif %}
+            </div>
+            <div class="sb-mode"><h3>Annuel</h3><p class="sb-price">{{ offer.yearly_price|floatformat:0|intcomma }} <small>Ar / an</small></p>
+                {% if not pending_payment %}<a class="sb-btn" href="{% url 'events:subscription_checkout' 'yearly' %}?tier={{ offer.tier }}">Choisir l’annuel</a>{% endif %}
+            </div>
+            <ul><li>Payant : créations illimitées dans la période abonnée</li>
+                {% if offer.tier == 'standard' %}<li>Carrousel : chaque événement au maximum une fois par jour et par navigateur</li>{% elif offer.tier == 'vip' %}<li>Carrousel : visibilité régulière, moins fréquente que Premium</li>{% else %}<li>Carrousel : priorité au démarrage et visibilité renforcée</li>{% endif %}
+                <li>Activation après validation administrative</li>
+            </ul>
+        </article>
+    {% endfor %}
+    </div>
+    <p class="sb-notice">Le quota gratuit de deux créations est commun aux catégories : changer de catégorie ou supprimer un événement ne le réinitialise pas. Les périodes payantes courent de date à date. Un achat supplémentaire commence après la dernière période achetée, même en cas de changement de catégorie.</p>
+    <h2 class="sb-section-title">Historique des paiements</h2>
+    {% for payment in page_obj %}
+        <article class="sb-card"><div class="sb-row"><h3>{{ payment.get_tier_display }} · {{ payment.get_plan_display }} · {{ payment.amount|floatformat:0|intcomma }} Ar</h3><span class="sb-badge sb-{{ payment.status }}">{{ payment.get_status_display }}</span></div>
+            <p>{{ payment.created_at|date:"d/m/Y à H:i" }} · {{ payment.transaction_id }}</p>
+            {% if payment.status == 'approved' %}<p>{{ payment.subscription.starts_at|date:"d/m/Y" }} → {{ payment.subscription.ends_at|date:"d/m/Y" }}</p>{% endif %}
+            {% if payment.admin_comment %}<p>{{ payment.admin_comment }}</p>{% endif %}
+            <a href="{% url 'events:subscription_proof' payment.pk %}" target="_blank" rel="noopener">Voir le justificatif</a>
+        </article>
+    {% empty %}<p>Aucun paiement pour le moment.</p>{% endfor %}
+    {% include 'pages/subscriptions/pagination.html' %}
+</section>
+{% endblock %}

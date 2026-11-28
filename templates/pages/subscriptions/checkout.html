@@ -1,0 +1,7 @@
+{% extends "layouts/base.html" %}{% load static %}
+{% block titre %}Paiement abonnement | EventSika{% endblock %}
+{% block content %}<link rel="stylesheet" href="{% static 'css/subscriptions.css' %}?v=1">
+<section class="sb-page"><header class="sb-header"><span class="sb-eyebrow">ABONNEMENT {{ plan_label|upper }}</span><h1>Finaliser votre demande</h1><p class="sb-price">{{ price|floatformat:0 }} <small>Ar</small></p><p>Le justificatif sera vérifié par l’administrateur. Aucun débit automatique n’est effectué par ce formulaire.</p></header>
+<a href="{% url 'events:organizer_subscription' %}">← Retour aux formules</a>
+{% if instructions %}<div class="sb-card"><h2>Instructions de paiement</h2><p class="sb-text">{{ instructions }}</p></div><form method="post" enctype="multipart/form-data" class="sb-card sb-form">{% csrf_token %}{{ form.as_p }}<button class="sb-btn" type="submit">Envoyer mon justificatif</button></form>{% else %}<div class="sb-notice">Les coordonnées de paiement ne sont pas encore disponibles. Contactez l’administration avant d’effectuer un paiement.</div>{% endif %}
+</section>{% endblock %}

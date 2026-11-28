@@ -1,0 +1,104 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block titre %}Mon profil | EventSika{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}?v=1">
+
+<main class="es-profile-page">
+    <section class="es-profile-card" aria-labelledby="profileTitle">
+
+        <header class="es-profile-header">
+            {% if profile.photo %}
+                <img
+                    class="es-profile-avatar"
+                    src="{{ profile.photo.url }}"
+                    alt="Photo de profil"
+                    width="100"
+                    height="100"
+                >
+            {% else %}
+                <div class="es-profile-avatar es-profile-placeholder">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </div>
+            {% endif %}
+
+            <div>
+                <span class="es-profile-eyebrow">MON COMPTE</span>
+
+                <h1 id="profileTitle">
+                    {{ profile.get_full_name|default:profile.username }}
+                </h1>
+
+                <span class="es-profile-role">
+                    {{ profile.get_role_display }}
+                </span>
+            </div>
+        </header>
+
+        <dl class="es-profile-information">
+            <div>
+                <dt>Nom</dt>
+                <dd>{{ profile.last_name|default:"Non renseigné" }}</dd>
+            </div>
+
+            <div>
+                <dt>Prénom</dt>
+                <dd>{{ profile.first_name|default:"Non renseigné" }}</dd>
+            </div>
+
+            <div>
+                <dt>Nom d’utilisateur</dt>
+                <dd>{{ profile.username }}</dd>
+            </div>
+
+            <div>
+                <dt>Adresse e-mail</dt>
+                <dd>{{ profile.email }}</dd>
+            </div>
+
+            <div>
+                <dt>Numéro de téléphone</dt>
+                <dd>{{ profile.phone|default:"Non renseigné" }}</dd>
+            </div>
+
+            <div>
+                <dt>Date de naissance</dt>
+                <dd>
+                    {{ profile.birth_date|date:"d/m/Y"|default:"Non renseignée" }}
+                </dd>
+            </div>
+
+            <div>
+                <dt>Rôle</dt>
+                <dd>{{ profile.get_role_display }}</dd>
+            </div>
+
+            <div>
+                <dt>Date d’inscription</dt>
+                <dd>{{ profile.date_joined|date:"d/m/Y" }}</dd>
+            </div>
+        </dl>
+
+        <div class="es-profile-actions">
+            <a
+                href="{% url 'events:profile_edit' %}"
+                class="es-profile-button"
+            >
+                <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                Modifier mon profil
+            </a>
+
+            <a
+                href="{% url 'events:profile_password_change' %}"
+                class="es-profile-button es-profile-secondary"
+            >
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                Changer mon mot de passe
+            </a>
+        </div>
+
+    </section>
+</main>
+{% endblock %}

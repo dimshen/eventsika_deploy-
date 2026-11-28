@@ -1,0 +1,8 @@
+{% if form.non_field_errors %}
+    <div class="alert alert-error" role="alert">{{ form.non_field_errors }}</div>
+{% endif %}
+{% if subscription_summary.active_subscription %}
+    <p>Abonnement {{ subscription_summary.active_subscription.get_tier_display }} {{ subscription_summary.active_subscription.get_plan_display }} : la date et les horaires de l’événement doivent être compris entre le {{ subscription_summary.active_subscription.starts_at|date:"d/m/Y à H:i" }} et le {{ subscription_summary.active_subscription.ends_at|date:"d/m/Y à H:i" }}.</p>
+{% elif subscription_summary %}
+    <p>Formule gratuite : {{ subscription_summary.remaining }} création{{ subscription_summary.remaining|pluralize }} restante{{ subscription_summary.remaining|pluralize }} pour {{ subscription_summary.year }}.</p>
+{% endif %}

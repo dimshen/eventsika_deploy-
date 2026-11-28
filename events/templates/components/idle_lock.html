@@ -1,0 +1,28 @@
+{% load static %}
+{% if user.is_authenticated %}
+<div id="esIdleConfig"
+     data-status="{% url 'events:idle_status' %}"
+     data-activity="{% url 'events:idle_activity' %}"
+     data-lock="{% url 'events:idle_lock' %}"
+     data-unlock="{% url 'events:idle_unlock' %}"
+     data-login="{% url 'events:login' %}"></div>
+<style>
+.es-idle-dialog{box-sizing:border-box;width:min(420px,calc(100% - 32px));padding:30px;border:1px solid #746397;border-radius:24px;background:#171d33;color:#f5f3ff;box-shadow:0 24px 80px #0008;font:15px/1.6 system-ui,sans-serif}.es-idle-dialog::backdrop{background:#080d20c9;backdrop-filter:blur(8px)}.es-idle-dialog h2{margin:0 0 10px;color:inherit}.es-idle-dialog p{color:inherit}.es-idle-dialog label{display:block;margin-bottom:8px}.es-idle-dialog input{box-sizing:border-box;width:100%;padding:13px;border:1px solid #817193;border-radius:12px;background:#101528;color:#fff;font:inherit}.es-idle-dialog button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(110deg,#343c96,#7c3aed);color:white;font:inherit;cursor:pointer}.es-idle-dialog button:disabled{opacity:.6}.es-idle-error{color:#fda4af!important;min-height:24px}.es-idle-dialog :focus-visible{outline:3px solid #a78bfa;outline-offset:3px}html[data-theme="light"] .es-idle-dialog{background:#f8f7ff;color:#172033}html[data-theme="light"] .es-idle-dialog input{background:#fff;color:#172033}html[data-theme="light"] .es-idle-error{color:#b91c1c!important}
+</style>
+<dialog class="es-idle-dialog" id="esIdleDialog" aria-labelledby="esIdleTitle" aria-describedby="esIdleDescription">
+    <h2 id="esIdleTitle">Session verrouillée</h2>
+    <p id="esIdleDescription">Après 15 minutes d’inactivité, saisissez votre mot de passe pour continuer.</p>
+    <form id="esIdleForm" method="post" action="{% url 'events:idle_unlock' %}">
+        {% csrf_token %}
+        <label for="esIdlePassword">Mot de passe de votre compte</label>
+        <input id="esIdlePassword" name="password" type="password" autocomplete="current-password" required>
+        <p class="es-idle-error" id="esIdleError" role="alert">{{ unlock_error }}</p>
+        <button type="submit">Déverrouiller</button>
+    </form>
+    <form method="post" action="{% url 'events:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Se déconnecter</button>
+    </form>
+</dialog>
+<script src="{% static 'js/idle-lock.js' %}?v=1" defer></script>
+{% endif %}

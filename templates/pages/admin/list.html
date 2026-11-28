@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block titre %}Organisateurs | Administration EventSika{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin-organizers.css' %}?v=1">
+<section class="ao-page" aria-labelledby="ao-title">
+    <div class="ao-heading"><div><span class="ao-eyebrow">ADMINISTRATION</span><h1 id="ao-title">Gestion des organisateurs</h1><p>Consultez les comptes, leurs événements et leur statut.</p></div><a class="ao-button ao-secondary" href="{% url 'events:home' %}">Retour au site</a></div>
+    <div class="ao-stats">
+        <div><span>Total</span><strong>{{ stats.total }}</strong></div>
+        <div><span>Actifs</span><strong>{{ stats.active }}</strong></div>
+        <div><span>Inactifs</span><strong>{{ stats.inactive }}</strong></div>
+    </div>
+    <form method="get" class="ao-filters">
+        <div><label for="ao-search">Rechercher un organisateur</label><input id="ao-search" name="q" value="{{ search }}" placeholder="Nom, e-mail ou téléphone"></div>
+        <div><label for="ao-status">Statut</label><select id="ao-status" name="status"><option value="">Tous</option><option value="active" {% if status == 'active' %}selected{% endif %}>Actifs</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactifs</option></select></div>
+        <button class="ao-button" type="submit">Filtrer</button><a class="ao-reset" href="{% url 'events:admin_organizers' %}">Réinitialiser</a>
+    </form>
+    <div class="ao-panel">
+        <p class="ao-count" role="status">{{ page_obj.paginator.count }} résultat{{ page_obj.paginator.count|pluralize }}</p>
+        <div class="ao-table-wrap"><table><caption class="ao-sr-only">Comptes organisateurs</caption><thead><tr><th scope="col">Organisateur</th><th scope="col">Contact</th><th scope="col">Événements</th><th scope="col">Statut</th><th scope="col">Inscription</th><th scope="col">Action</th></tr></thead><tbody>
+        {% for organizer in page_obj %}
+            <tr><td><strong>{{ organizer.get_full_name|default:organizer.username }}</strong><small>@{{ organizer.username }}</small></td><td>{{ organizer.email }}<small>{{ organizer.phone|default:"Non renseigné" }}</small></td><td>{{ organizer.event_count }}</td><td><span class="ao-badge {% if organizer.is_active %}ao-active{% else %}ao-inactive{% endif %}">{% if organizer.is_active %}Actif{% else %}Inactif{% endif %}</span></td><td>{{ organizer.date_joined|date:"d/m/Y" }}</td><td><a class="ao-link" href="{% url 'events:admin_organizer_detail' organizer.pk %}" aria-label="Consulter {{ organizer.username }}">Consulter →</a></td></tr>
+        {% empty %}<tr><td colspan="6" class="ao-empty">Aucun organisateur trouvé.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </div>
+    {% if page_obj.has_other_pages %}<nav class="ao-pagination" aria-label="Pagination des organisateurs">{% if page_obj.has_previous %}<a href="?{{ query_string }}&amp;page={{ page_obj.previous_page_number }}">← Précédent</a>{% endif %}<span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{{ query_string }}&amp;page={{ page_obj.next_page_number }}">Suivant →</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+SECRET_KEY = 'isolated-subscription-tests'
+INSTALLED_APPS = ['django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.sessions', 'django.contrib.messages', 'django.contrib.humanize', 'events']
+DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}}
+AUTH_USER_MODEL = 'events.User'
+MIGRATION_MODULES = {'events': None}
+USE_TZ = True
+TIME_ZONE = 'Indian/Antananarivo'
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+ROOT_URLCONF = 'tests.urls'
+STATIC_URL = '/static/'
+TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [], 'APP_DIRS': True}]
+SUBSCRIPTION_PAYMENT_INSTRUCTIONS = 'Instructions de test'
+MIDDLEWARE = []

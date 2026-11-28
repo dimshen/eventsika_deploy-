@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Session verrouillée | EventSika</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('eventsika-theme')==='light'?'light':'dark';}catch{document.documentElement.dataset.theme='dark';}</script>
+    <style>body{margin:0;min-height:100vh;background:#101528}html[data-theme="light"] body{background:#eaeafa}</style>
+</head>
+<body>
+    {% include 'components/idle_lock.html' %}
+    <noscript>
+        <style>#esIdleDialog{display:block;position:relative;margin:10vh auto}</style>
+    </noscript>
+</body>
+</html>

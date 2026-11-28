@@ -1,0 +1,64 @@
+<section class="es-comments event-detail-section" id="event-comments" aria-labelledby="comments-title">
+    <span class="event-detail-label">AVIS DES PARTICIPANTS</span>
+    <h2 id="comments-title">Commentaires</h2>
+    {% if can_submit_comment %}
+        <form
+            method="post"
+            action="{% url 'events:event_comment_create' event.pk %}"
+            class="es-comment-form"
+        >
+            {% csrf_token %}
+
+            {{ comment_form.non_field_errors }}
+
+            {% for field in comment_form %}
+                <div class="es-comment-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <p>
+                Chaque commentaire sera publié après validation
+                par l’organisateur de cet événement.
+            </p>
+
+            <button type="submit">Envoyer mon commentaire</button>
+        </form>
+
+    {% elif not user.is_authenticated %}
+        <p>
+            <a href="{% url 'events:login' %}">Connectez-vous</a>
+            pour commenter cet événement.
+        </p>
+
+    {% else %}
+        <p>
+            Un compte participant ou organisateur est nécessaire
+            pour commenter.
+        </p>
+    {% endif %}
+
+    {% for review in approved_comments %}
+    <article class="es-comment">
+        <div class="es-comment-heading">
+            <strong>{{ review.user.username }}</strong>
+            <span class="es-comment-rating">{{ review.get_rating_display }}</span>
+        </div>
+        <small>{{ review.created_at|date:"d/m/Y H:i" }}</small>
+        <div class="es-comment-text">{{ review.comment|linebreaksbr }}</div>
+    </article>
+    {% empty %}
+    <p>Aucun commentaire publié pour le moment.</p>
+    {% endfor %}
+    {% if approved_comments.has_other_pages %}
+    <nav class="es-comment-pagination" aria-label="Pages des commentaires">
+        {% if approved_comments.has_previous %}<a
+            href="?comments_page={{ approved_comments.previous_page_number }}#event-comments">Précédent</a>{% endif %}
+        <span>{{ approved_comments.number }} / {{ approved_comments.paginator.num_pages }}</span>
+        {% if approved_comments.has_next %}<a
+            href="?comments_page={{ approved_comments.next_page_number }}#event-comments">Suivant</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>

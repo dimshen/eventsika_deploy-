@@ -1,0 +1,102 @@
+{% extends "layouts/dashboard.html" %}
+{% load static humanize %}
+
+{% block title %}Mes revenus | EventSika{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link
+        rel="stylesheet"
+        href="{% static 'css/organizer-reports.css' %}?v=1"
+    >
+{% endblock %}
+
+{% block dashboard_content %}
+<section class="es-reports" aria-labelledby="revenuesTitle">
+
+    <div class="dashboard-welcome">
+        <div>
+            <span class="dashboard-welcome-label">FINANCES</span>
+            <h2 id="revenuesTitle">Mes revenus</h2>
+            <p>Suivez les paiements reçus pour vos événements.</p>
+        </div>
+    </div>
+
+    <div class="es-report-stats">
+        <article class="dashboard-stat-card">
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Montant confirmé</span>
+                <strong class="dashboard-stat-value">
+                    {{ confirmed_amount|floatformat:0|intcomma }} Ar
+                </strong>
+                <small>{{ confirmed_count }} paiement(s) confirmé(s)</small>
+            </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">En attente de validation</span>
+                <strong class="dashboard-stat-value">
+                    {{ pending_amount|floatformat:0|intcomma }} Ar
+                </strong>
+                <small>{{ pending_count }} paiement(s) en attente</small>
+            </div>
+        </article>
+    </div>
+
+    <div class="dashboard-panel">
+        <h3>Historique des paiements</h3>
+
+        <div class="es-report-table-wrap">
+            <table class="es-report-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Événement</th>
+                        <th scope="col">Participant</th>
+                        <th scope="col">Transaction</th>
+                        <th scope="col">Moyen</th>
+                        <th scope="col">Montant</th>
+                        <th scope="col">Statut</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for payment in page_obj %}
+                        <tr>
+                            <td>{{ payment.created_at|date:"d/m/Y H:i" }}</td>
+                            <td>{{ payment.reservation.ticket.event.name }}</td>
+                            <td>{{ payment.reservation.user.username }}</td>
+                            <td>{{ payment.transaction_id }}</td>
+                            <td>{{ payment.get_payment_method_display }}</td>
+                            <td class="es-report-amount">
+                                {{ payment.amount|floatformat:0|intcomma }} Ar
+                            </td>
+                            <td>
+                                <span class="es-report-status">
+                                    {% if payment.status == "confirmed" %}
+                                        Confirmé
+                                    {% elif payment.status == "pending" %}
+                                        En attente
+                                    {% else %}
+                                        Échoué
+                                    {% endif %}
+                                </span>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7">
+                                Aucun paiement pour vos événements.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% include "components/report_pagination.html" %}
+
+</section>
+{% endblock %}

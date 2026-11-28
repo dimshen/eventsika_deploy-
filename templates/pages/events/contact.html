@@ -1,0 +1,137 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block titre %} Contact | EventSika{% endblock titre %}
+
+{% block content %}
+
+<main class="contact-page">
+    <!-- =====================================================         HERO    ====================================================== -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content"> <span class="hero-badge"> <i class="fa-solid fa-envelope"></i>
+                    Contactez-nous </span>
+                <h1> Parlons de votre <span>prochain événement.</span> </h1>
+                <p> Une question, une suggestion ou besoin d'aide ? Notre équipe est là pour vous accompagner. </p>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================         CONTACT CONTENT    ====================================================== -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- =================================================                     INFORMATIONS                ================================================== -->
+                <div class="contact-info"> <span class="section-badge"> <i class="fa-solid fa-headset"></i> Notre équipe
+                    </span>
+                    <h2> Nous sommes là pour <span>vous aider.</span> </h2>
+                    <p class="contact-description"> Que vous soyez organisateur, participant ou partenaire, n'hésitez
+                        pas à nous contacter. Nous vous répondrons dans les meilleurs délais. </p> <!-- EMAIL -->
+                    <div class="contact-item">
+                        <div class="contact-icon"> <i class="fa-regular fa-envelope"></i> </div>
+                        <div class="contact-item-content">
+                            <h3>Email</h3> <a href="mailto:contact@eventsika.com"> contact@eventsika.com </a>
+                        </div>
+                    </div> <!-- TELEPHONE -->
+                    <div class="contact-item">
+                        <div class="contact-icon"> <i class="fa-solid fa-phone"></i> </div>
+                        <div class="contact-item-content">
+                            <h3>Téléphone</h3> <a href="tel:+261340000000"> +261 34 00 000 00 </a>
+                        </div>
+                    </div> <!-- LOCALISATION -->
+                    <div class="contact-item">
+                        <div class="contact-icon"> <i class="fa-solid fa-location-dot"></i> </div>
+                        <div class="contact-item-content">
+                            <h3>Localisation</h3>
+                            <p> Antananarivo, Madagascar </p>
+                        </div>
+                    </div> <!-- HORAIRES -->
+                    <div class="contact-item">
+                        <div class="contact-icon"> <i class="fa-regular fa-clock"></i> </div>
+                        <div class="contact-item-content">
+                            <h3>Disponibilité</h3>
+                            <p> Lundi – Vendredi<br> 08h00 – 17h00 </p>
+                        </div>
+                    </div> <!-- SOCIAL -->
+                    <div class="contact-social">
+                        <h3> Suivez-nous </h3>
+                        <div class="socials"> <a href="https://www.facebook.com/DimMianaka" target="_blank"
+                                rel="noopener noreferrer" aria-label="Facebook"> <i class="fa-brands fa-facebook-f"></i>
+                            </a> <a href="https://www.instagram.com/dimshen_56/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Instagram"> <i class="fa-brands fa-instagram"></i>
+                            </a> <a href="https://www.linkedin.com/in/dimshen/" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn"> <i
+                                    class="fa-brands fa-linkedin-in"></i> </a> <a href="https://x.com/LaingoFanomezan"
+                                target="_blank" rel="noopener noreferrer" aria-label="X"> <i
+                                    class="fa-brands fa-twitter"></i> </a> <a
+                                href="https://www.youtube.com/@laingolaife" target="_blank" rel="noopener noreferrer"
+                                aria-label="YouTube"> <i class="fa-brands fa-youtube"></i> </a> </div>
+                    </div>
+                </div>
+                <!-- =================================================                     FORMULAIRE                ================================================== -->
+                <div class="contact-form-card">
+                    <div class="form-header"> <span class="form-icon"> <i class="fa-regular fa-paper-plane"></i> </span>
+                        <div>
+                            <h2> Envoyez-nous un message </h2>
+                            <p> Nous vous répondrons rapidement. </p>
+                        </div>
+                    </div> {% if messages %} <div class="messages"> {% for message in messages %} <div
+                            class="message {{ message.tags }}"> <i class="fa-solid fa-circle-check"></i> {{ message }}
+                        </div> {% endfor %} </div> {% endif %} <form method="POST" action="{% url 'events:contact' %}"
+                        class="contact-form"> {% csrf_token %} <!-- NOM -->
+                        <div class="form-group"> <label for="name"> Nom complet </label>
+                            <div class="input-wrapper"> <i class="fa-regular fa-user"></i> <input type="text" id="name"
+                                    name="name" placeholder="Votre nom complet" required> </div>
+                        </div> <!-- EMAIL -->
+                        <div class="form-group"> <label for="email"> Adresse e-mail </label>
+                            <div class="input-wrapper"> <i class="fa-regular fa-envelope"></i> <input type="email"
+                                    id="email" name="email" placeholder="exemple@email.com" required> </div>
+                        </div> <!-- SUJET -->
+                        <div class="form-group"> <label for="subject"> Sujet </label>
+                            <div class="input-wrapper"> <i class="fa-solid fa-tag"></i> <input type="text" id="subject"
+                                    name="subject" placeholder="Objet de votre message" required> </div>
+                        </div> <!-- MESSAGE -->
+                        <div class="form-group"> <label for="message"> Votre message </label>
+                            <div class="textarea-wrapper"> <i class="fa-regular fa-message"></i> <textarea id="message"
+                                    name="message" rows="6" placeholder="Écrivez votre message..." required></textarea>
+                            </div>
+                        </div> <!-- BOUTON --> <button type="submit" class="contact-submit"> <span> Envoyer le message
+                            </span> <i class="fa-solid fa-paper-plane"></i> </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================         FAQ    ====================================================== -->
+    <section class="contact-faq">
+        <div class="container">
+            <div class="section-heading"> <span class="section-badge"> <i class="fa-solid fa-circle-question"></i>
+                    Besoin d'aide ? </span>
+                <h2> Questions fréquentes </h2>
+                <p> Retrouvez rapidement les réponses aux questions les plus courantes. </p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <div class="faq-icon"> <i class="fa-solid fa-calendar-plus"></i> </div>
+                    <h3> Comment créer un événement ? </h3>
+                    <p> Créez votre compte organisateur puis accédez à votre espace pour créer et gérer vos événements.
+                    </p>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-icon"> <i class="fa-solid fa-ticket"></i> </div>
+                    <h3> Comment acheter un billet ? </h3>
+                    <p> Choisissez votre événement, sélectionnez votre billet puis suivez les étapes de réservation.
+                    </p>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-icon"> <i class="fa-solid fa-user-shield"></i> </div>
+                    <h3> Mes données sont-elles sécurisées ? </h3>
+                    <p> EventSika accorde une grande importance à la sécurité et à la protection des données de ses
+                        utilisateurs. </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock content %}

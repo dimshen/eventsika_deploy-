@@ -1,0 +1,232 @@
+{% load static %}
+{% load events_tags %}
+
+<header class="dashboard-header">
+
+    <div class="dashboard-header-left">
+
+        <!-- MENU MOBILE -->
+        <button type="button" class="dashboard-menu-toggle" id="dashboardMenuToggle" aria-label="Ouvrir le menu"
+            aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- TITRE -->
+        <div class="dashboard-page-info">
+            <span class="dashboard-page-label">
+                ESPACE ORGANISATEUR
+            </span>
+
+            <h1>
+                {% if dashboard_page == "dashboard" %}
+                Tableau de bord
+                {% elif dashboard_page == "events" %}
+                Mes événements
+                {% elif dashboard_page == "tickets" %}
+                Billets
+                {% elif dashboard_page == "participants" %}
+                Participants
+                {% elif dashboard_page == "payments" %}
+                Revenus
+                {% elif dashboard_page == "reviews" %}
+                Avis
+                {% elif dashboard_page == "comments" %}
+                Commentaires
+                {% elif dashboard_page == "settings" %}
+                Paramètres
+                {% else %}
+                EventSika
+                {% endif %}
+            </h1>
+        </div>
+
+    </div>
+
+
+    <!-- ACTIONS À DROITE -->
+    <div class="dashboard-header-right">
+
+        <!-- MODE SOMBRE / CLAIR -->
+        <button type="button" id="themeToggle" class="dashboard-header-action theme-toggle"
+            aria-label="Changer le thème">
+            <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <!-- NOTIFICATIONS -->
+
+        <!-- NOTIFICATIONS DYNAMIQUES -->
+
+
+        <div class="dashboard-notifications" id="dashboardNotifications">
+
+            <!-- BOUTON CLOCHE -->
+            <button type="button" id="dashboardNotificationButton" class="dashboard-header-action">
+                <i class="fa-regular fa-bell"></i>
+
+                {% if unread_notifications_count > 0 %}
+                <span class="notification-count">
+                    {{ unread_notifications_count }}
+                </span>
+                {% endif %}
+            </button>
+
+            <!-- MENU NOTIFICATIONS -->
+            <div class="dashboard-notification-menu" id="dashboardNotificationMenu" hidden>
+
+                <!-- EN-TÊTE -->
+                <div class="dashboard-notification-header">
+                    <h3>Notifications</h3>
+                </div>
+
+                <!-- LISTE DÉFILANTE -->
+                <div class="dashboard-notification-list">
+
+                    {% for notification in dashboard_notifications %}
+
+                    <div class="notification-entry {% if not notification.is_read %}unread{% endif %}">
+
+                        <strong>
+                            {{ notification.title }}
+                        </strong>
+
+                        <p>
+                            {{ notification.message }}
+                        </p>
+
+                        <small>
+                            {{ notification.created_at|date:"d/m/Y H:i" }}
+                        </small>
+
+                        {% if not notification.is_read %}
+
+                        <form method="POST" action="{% url 'events:mark_notification_read' notification.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit" class="notification-mark-read">
+                                <i class="fa-solid fa-check"></i>
+                                Marquer comme lu
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                        <span class="notification-read-label">
+                            <i class="fa-solid fa-check-double"></i>
+                            Déjà lu
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% empty %}
+
+                    <p class="notification-empty">
+                        Aucune notification pour le moment.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- PIED FIXE -->
+                <div class="dashboard-notification-footer">
+
+                    <a href="{% url 'events:notifications' %}" class="dashboard-notification-view-all">
+                        <i class="fa-solid fa-list"></i>
+
+                        <span>Voir toutes les notifications</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFIL -->
+
+
+        <!-- PROFIL UTILISATEUR -->
+        <div class="dashboard-profile-dropdown" id="dashboardProfile">
+
+            <button type="button" class="dashboard-user" id="dashboardProfileButton"
+                aria-label="Ouvrir le menu du profil" aria-expanded="false" aria-controls="dashboardProfileMenu"
+                aria-haspopup="true">
+                <span class="dashboard-user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="dashboard-user-info">
+                    <strong class="dashboard-user-name">
+                        {% if request.user.get_full_name %}
+                        {{ request.user.get_full_name }}
+                        {% elif request.user.first_name %}
+                        {{ request.user.first_name }}
+                        {% elif request.user.email %}
+                        {{ request.user.email|email_username }}
+                        {% else %}
+                        {{ request.user.username }}
+                        {% endif %}
+                    </strong>
+
+                    <span class="dashboard-user-role">
+                        Organisateur
+                    </span>
+                </span>
+
+                <i class="fa-solid fa-chevron-down dashboard-user-arrow" aria-hidden="true"></i>
+            </button>
+
+            <!-- MENU DÉROULANT -->
+            <div class="dashboard-profile-menu" id="dashboardProfileMenu" role="group" aria-label="Options du profil"
+                hidden>
+
+                <div class="dashboard-profile-menu-header">
+                    <strong>
+                        {% if request.user.get_full_name %}
+                        {{ request.user.get_full_name }}
+                        {% else %}
+                        {{ request.user.username }}
+                        {% endif %}
+                    </strong>
+                    <small>{{ request.user.email }}</small>
+                </div>
+
+                <div class="dashboard-profile-menu-divider"></div>
+
+                <!-- Paramètres -->
+                <a href="{% url 'events:organizer_settings' %}" class="dashboard-profile-item">
+                    <i class="fa-solid fa-gear"></i>
+                    Paramètres
+                </a>
+
+                <!-- Retour au site -->
+                <a href="{% url 'events:home' %}" class="dashboard-profile-item">
+                    <i class="fa-solid fa-house"></i>
+                    Retour au site
+                </a>
+
+                <div class="dashboard-profile-menu-divider"></div>
+
+                <!-- Déconnexion sécurisée -->
+                <form method="POST" action="{% url 'events:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="dashboard-profile-item dashboard-profile-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Déconnexion
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+
+
+    </div>
+
+</header>

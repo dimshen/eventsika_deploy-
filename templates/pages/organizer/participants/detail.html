@@ -1,0 +1,161 @@
+
+{% extends "layouts/dashboard.html" %}
+{% load humanize %}
+
+{% block dashboard_content %}
+
+<section class="participant-detail-page">
+
+    <!-- EN-TÊTE -->
+    <div class="participant-detail-heading">
+        <div>
+            <a href="{% url 'events:organizer_participants' %}"
+               class="participant-back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux participants
+            </a>
+
+            <span class="dashboard-welcome-label">
+                FICHE PARTICIPANT
+            </span>
+
+            <h2>
+                {{ participant.get_full_name|default:participant.username }}
+            </h2>
+
+            <p>
+                Historique des inscriptions à vos événements.
+            </p>
+        </div>
+    </div>
+
+    <!-- PROFIL -->
+    <div class="dashboard-panel participant-profile">
+
+        <div class="participant-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="participant-profile-info">
+            <h3>
+                {{ participant.get_full_name|default:participant.username }}
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                {{ participant.email|default:"Email non renseigné" }}
+            </p>
+
+            <p>
+                <i class="fa-solid fa-at"></i>
+                {{ participant.username }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- STATISTIQUES -->
+    <div class="participant-detail-stats">
+
+        <div class="organizer-summary-card">
+            <span>Réservations</span>
+            <strong>{{ total_reservations }}</strong>
+        </div>
+
+        <div class="organizer-summary-card">
+            <span>Confirmées</span>
+            <strong>{{ confirmed_reservations }}</strong>
+        </div>
+
+        <div class="organizer-summary-card">
+            <span>En attente</span>
+            <strong>{{ pending_reservations }}</strong>
+        </div>
+
+        <div class="organizer-summary-card">
+            <span>Places réservées</span>
+            <strong>{{ total_places }}</strong>
+        </div>
+
+        <div class="organizer-summary-card">
+            <span>Montant confirmé</span>
+            <strong>
+                {{ confirmed_amount|floatformat:0|intcomma }} Ar
+            </strong>
+        </div>
+
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+            <div>
+                <span class="dashboard-panel-label">
+                    HISTORIQUE
+                </span>
+
+                <h3>Réservations du participant</h3>
+            </div>
+        </div>
+
+        <div class="organizer-events-table-wrapper">
+
+            <table class="organizer-events-table">
+
+                <thead>
+                    <tr>
+                        <th>Événement</th>
+                        <th>Billet</th>
+                        <th>Quantité</th>
+                        <th>Montant</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for reservation in reservations %}
+                    <tr>
+                        <td>
+                            <strong>
+                                {{ reservation.ticket.event.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ reservation.ticket.number }}
+                        </td>
+
+                        <td>
+                            {{ reservation.quantity }}
+                        </td>
+
+                        <td>
+                            {{ reservation.amount|floatformat:0|intcomma }} Ar
+                        </td>
+
+                        <td>
+                            <span class="participant-status {{ reservation.status }}">
+                                {{ reservation.get_status_display }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="participants-empty">
+                            Aucune réservation disponible.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+Supprimer un billet — EventSika
+{% endblock %}
+
+{% block dashboard_content %}
+
+<section class="ticket-delete-page">
+
+    <div class="dashboard-panel ticket-delete-card">
+
+        <div class="ticket-delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+
+        <h2>Supprimer ce billet ?</h2>
+
+        <p>
+            Voulez-vous vraiment supprimer le billet
+            <strong>n° {{ ticket.number }}</strong>
+            de l'événement
+            <strong>{{ ticket.event.name }}</strong> ?
+        </p>
+
+        <p class="ticket-delete-warning">
+            Cette action est irréversible.
+        </p>
+
+        <form method="POST" class="ticket-delete-actions">
+
+            {% csrf_token %}
+
+            <a
+                href="{% url 'events:organizer_tickets' %}"
+                class="ticket-form-cancel"
+            >
+                Annuler
+            </a>
+
+            <button type="submit" class="ticket-delete-button">
+                <i class="fa-solid fa-trash"></i>
+                Confirmer la suppression
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

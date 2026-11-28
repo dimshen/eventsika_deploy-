@@ -1,0 +1,69 @@
+{% if featured_events %}
+<section class="es-panorama" id="esHomePanorama" aria-label="Événements à la une" aria-roledescription="carrousel">
+    <div class="es-panorama-stage">
+        {% for event in featured_events %}
+        <article
+            class="es-panorama-slide{% if forloop.first %} is-active{% endif %}"
+            data-tier="{{ event.carousel_tier }}"
+            data-organizer-id="{{ event.organizer_id }}"
+            data-subscription-end="{{ event.carousel_ends_at|date:'c' }}"
+            aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+            {% if not forloop.first %}inert{% endif %}>
+            
+            {% if event.image %}
+            <img class="es-panorama-image" src="{{ event.image.url }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            {% endif %}
+            <div class="es-panorama-shade"></div>
+            <div class="es-panorama-copy">
+                <span class="es-panorama-label">{% if event.category %}{{ event.category.name }}{% else %}À LA UNE SUR EVENTSIKA{% endif %}</span>
+                <h1>{{ event.name }}</h1>
+                <div class="es-panorama-meta">
+                    <span>
+                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                        {{ event.date|date:"d M Y" }}
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        {{ event.start_time|time:"H:i" }}
+                    </span>
+
+                    {% if event.organizer %}
+                        <span>
+                            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                            Organisé par
+                            {{ event.organizer.get_full_name|default:event.organizer.username }}
+                        </span>
+                    {% endif %}
+
+                    {% if event.location %}
+                        <span>
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            {{ event.location }}
+                        </span>
+                    {% endif %}
+                </div>
+                {% if event.description %}<p>{{ event.description|striptags|truncatewords:30 }}</p>{% endif %}
+            </div>
+            <a class="es-panorama-link" href="{% url 'events:detail' event.pk %}"><span class="es-panorama-sr">Voir les détails de {{ event.name }}</span></a>
+        </article>
+        {% endfor %}
+    </div>
+    {% if featured_events|length > 1 %}
+    <div class="es-panorama-controls">
+        <button class="es-panorama-prev" type="button" aria-label="Événement précédent"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <div class="es-panorama-dots" aria-label="Choisir un événement">
+            {% for event in featured_events %}<button type="button" data-slide="{{ forloop.counter0 }}" aria-label="Afficher {{ event.name }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}
+        </div>
+        <button class="es-panorama-next" type="button" aria-label="Événement suivant"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+    {% endif %}
+</section>
+{% else %}
+<section class="es-panorama-empty">
+    <span>VOTRE PROCHAIN MOMENT COMMENCE ICI</span>
+    <h1>Des événements.<br>Des rencontres. Des émotions.</h1>
+    <p>Découvrez les événements disponibles sur EventSika.</p>
+    <a href="{% url 'events:list_events' %}">Explorer les événements →</a>
+</section>
+{% endif %}

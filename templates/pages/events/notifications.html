@@ -1,0 +1,161 @@
+
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block titre %}
+Notifications — EventSika
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{% static 'css/notifications.css' %}">
+
+<main class="notifications-page">
+
+    <div class="notifications-container">
+
+        <div class="notifications-heading">
+
+            <div>
+                <span class="notifications-eyebrow">
+                    EVENTSIKA
+                </span>
+
+                <h1>
+                    <i class="fa-solid fa-bell"></i>
+                    Mes notifications
+                </h1>
+
+                <p>
+                    Retrouvez toutes les informations
+                    concernant vos réservations et paiements.
+                </p>
+            </div>
+
+            {% if unread_notifications_count %}
+
+            <form
+                method="post"
+                action="{% url 'events:notification_read_all' %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="notifications-read-all"
+                >
+                    <i class="fa-solid fa-check-double"></i>
+                    Tout marquer comme lu
+                </button>
+            </form>
+
+            {% endif %}
+
+        </div>
+
+        <div class="notifications-list">
+
+            {% for notification in notifications %}
+
+            <article class="notification-item
+                {% if not notification.is_read %}
+                    notification-unread
+                {% endif %}">
+
+                <div class="notification-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+
+                <div class="notification-body">
+
+                    <div class="notification-title-row">
+
+                        <h3>
+                            {{ notification.title }}
+                        </h3>
+
+                        {% if not notification.is_read %}
+                            <span class="notification-new">
+                                Nouveau
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <p>
+                        {{ notification.message }}
+                    </p>
+
+                    <span class="notification-date">
+                        <i class="fa-regular fa-clock"></i>
+                        {{ notification.created_at|date:"d/m/Y H:i" }}
+                    </span>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    {% if not notification.is_read %}
+
+                    <form
+                        method="post"
+                        action="{% url 'events:notification_read' notification.id %}"
+                    >
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            title="Marquer comme lu"
+                            aria-label="Marquer comme lu"
+                        >
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </form>
+
+                    {% endif %}
+
+                    <form
+                        method="post"
+                        action="{% url 'events:notification_delete' notification.id %}"
+                    >
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="notification-delete"
+                            title="Supprimer"
+                            aria-label="Supprimer"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="notifications-empty">
+
+                <i class="fa-regular fa-bell-slash"></i>
+
+                <h3>Aucune notification</h3>
+
+                <p>
+                    Vos prochaines notifications
+                    apparaîtront ici.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

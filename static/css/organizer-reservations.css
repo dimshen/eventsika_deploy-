@@ -1,0 +1,596 @@
+/* Réservations organisateur : styles limités à cette page. */
+.es-reservations {
+    --res-bg: #11182c;
+    --res-card: #151e34;
+    --res-soft: #1c2841;
+    --res-text: #edf2fc;
+    --res-muted: #a7b5cf;
+    --res-border: #2c3955;
+    --res-accent: #c4b5fd;
+    --res-hover: #202c47;
+    width: 100%;
+    min-width: 0;
+    color: var(--res-text);
+}
+
+html[data-theme="light"] .es-reservations {
+    --res-bg: #fff;
+    --res-card: #fff;
+    --res-soft: #f5f7fc;
+    --res-text: #172033;
+    --res-muted: #58677e;
+    --res-border: #e1e7f0;
+    --res-accent: #6d28d9;
+    --res-hover: #f5f2ff;
+}
+
+.es-reservations,
+.es-reservations * {
+    box-sizing: border-box;
+}
+
+.es-reservations .organizer-events-heading {
+    margin: 0 0 26px;
+}
+
+.es-reservations .organizer-events-heading h2 {
+    margin: 8px 0 10px;
+    color: var(--res-text);
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    letter-spacing: -.035em;
+}
+
+.es-reservations .organizer-events-heading p {
+    margin: 0;
+    color: var(--res-muted);
+    line-height: 1.65;
+}
+
+.es-reservations .reservation-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 0 32px;
+}
+
+.es-reservations .reservation-stats .reservation-stat-card {
+    min-width: 0;
+    min-height: 116px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 21px 24px;
+    border: 1px solid var(--res-border);
+    border-radius: 16px;
+    background: var(--res-card);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+    position: relative;
+    overflow: hidden;
+}
+
+.es-reservations .reservation-stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: #8b5cf6;
+}
+
+.es-reservations .reservation-stat-card.pending::before {
+    background: #f59e0b;
+}
+
+.es-reservations .reservation-stat-card.confirmed::before {
+    background: #22c55e;
+}
+
+.es-reservations .reservation-stat-card.cancelled::before {
+    background: #f87171;
+}
+
+.es-reservations .reservation-stats .reservation-stat-card span {
+    color: var(--res-muted);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.es-reservations .reservation-stats .reservation-stat-card strong {
+    color: var(--res-text);
+    font-size: 1.9rem;
+    line-height: 1.1;
+}
+
+.es-reservations .reservation-stats .pending strong {
+    color: #fbbf24;
+}
+
+.es-reservations .reservation-stats .confirmed strong {
+    color: #4ade80;
+}
+
+.es-reservations .reservation-stats .cancelled strong {
+    color: #fca5a5;
+}
+
+html[data-theme="light"] .es-reservations .reservation-stats .pending strong {
+    color: #a16207;
+}
+
+html[data-theme="light"] .es-reservations .reservation-stats .confirmed strong {
+    color: #15803d;
+}
+
+html[data-theme="light"] .es-reservations .reservation-stats .cancelled strong {
+    color: #b91c1c;
+}
+
+.es-reservations .es-reservation-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.es-reservations .es-reservation-list-heading h3 {
+    margin: 0 0 6px;
+    color: var(--res-text);
+    font-size: 1.1rem;
+}
+
+.es-reservations .es-reservation-list-heading p {
+    margin: 0;
+    color: var(--res-muted);
+    font-size: .85rem;
+}
+
+.es-reservations .es-reservation-list-heading>span {
+    color: var(--res-muted);
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.es-reservations .reservation-table-panel {
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--res-border);
+    border-radius: 18px;
+    background: var(--res-bg);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .05);
+}
+
+.es-reservations .reservation-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    max-height: 70vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #8172b5 var(--res-soft);
+}
+
+.es-reservations table.organizer-reservation-table {
+    width: 100%;
+    min-width: 1560px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: var(--res-bg);
+}
+
+.es-reservations table.organizer-reservation-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 17px 16px;
+    background: var(--res-soft);
+    color: var(--res-muted);
+    border: 0;
+    border-bottom: 1px solid var(--res-border);
+    text-align: left;
+    font-size: .73rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(1) {
+    width: 82px;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(2) {
+    width: 210px;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(3) {
+    width: 190px;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(4) {
+    width: 125px;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(5) {
+    width: 130px;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(6) {
+    width: 150px;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(7) {
+    width: 125px;
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(8) {
+    width: 300px;
+}
+
+.es-reservations table.organizer-reservation-table tbody tr td {
+    padding: 21px 16px;
+    background: var(--res-bg);
+    color: var(--res-text);
+    border: 0;
+    border-bottom: 1px solid var(--res-border);
+    vertical-align: middle;
+    font-size: .8rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.es-reservations table.organizer-reservation-table tbody tr:nth-child(even) td {
+    background: var(--res-card);
+}
+
+.es-reservations table.organizer-reservation-table tbody tr:hover td {
+    background: var(--res-hover);
+}
+
+.es-reservations table.organizer-reservation-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.es-reservations table.organizer-reservation-table td strong {
+    color: var(--res-text);
+}
+
+.es-reservations table.organizer-reservation-table td:nth-child(5) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.es-reservations .reservation-participant {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.es-reservations .reservation-participant strong {
+    font-size: .83rem;
+}
+
+.es-reservations .reservation-participant small,
+.es-reservations .es-reservation-ticket small {
+    color: var(--res-muted);
+    font-size: .71rem;
+}
+
+.es-reservations .es-reservation-ticket {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.es-reservations .es-reservation-ticket>span {
+    color: var(--res-accent);
+    font-size: .67rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+}
+
+.es-reservations .organizer-reservation-table .payment-status-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.es-reservations .payment-method-name {
+    color: var(--res-muted);
+    font-size: .72rem;
+}
+
+.es-reservations .payment-status-badge,
+.es-reservations .reservation-dashboard-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: .66rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.es-reservations .payment-status-badge.paid,
+.es-reservations .reservation-dashboard-status.confirmed {
+    background: #123b2f;
+    color: #86efac;
+    border-color: #245c45;
+}
+
+.es-reservations .payment-status-badge.pending,
+.es-reservations .payment-status-badge.no-payment,
+.es-reservations .reservation-dashboard-status.pending {
+    background: #40331b;
+    color: #fde68a;
+    border-color: #66502a;
+}
+
+.es-reservations .payment-status-badge.failed,
+.es-reservations .reservation-dashboard-status.cancelled {
+    background: #44252e;
+    color: #fecaca;
+    border-color: #6a3441;
+}
+
+html[data-theme="light"] .es-reservations .payment-status-badge.paid,
+html[data-theme="light"] .es-reservations .reservation-dashboard-status.confirmed {
+    background: #ecfdf5;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+html[data-theme="light"] .es-reservations .payment-status-badge.pending,
+html[data-theme="light"] .es-reservations .payment-status-badge.no-payment,
+html[data-theme="light"] .es-reservations .reservation-dashboard-status.pending {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+html[data-theme="light"] .es-reservations .payment-status-badge.failed,
+html[data-theme="light"] .es-reservations .reservation-dashboard-status.cancelled {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.es-reservations .reservation-table-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.es-reservations .reservation-table-actions form {
+    display: block;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.es-reservations .reservation-table-actions button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    padding: 10px 12px;
+    min-height: 42px;
+    margin: 0;
+    border-radius: 9px;
+    border: 1px solid var(--res-border);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    writing-mode: horizontal-tb;
+    cursor: pointer;
+}
+
+.es-reservations .reservation-table-actions .btn-view-proof {
+    background: #302452;
+    color: #ddd6fe;
+    border-color: #514078;
+}
+
+.es-reservations .reservation-table-actions .confirm {
+    background: #123b2f;
+    color: #86efac;
+    border-color: #245c45;
+}
+
+.es-reservations .reservation-table-actions .cancel {
+    background: transparent;
+    color: #fca5a5;
+    border-color: #6a3441;
+}
+
+html[data-theme="light"] .es-reservations .reservation-table-actions .btn-view-proof {
+    background: #f5f3ff;
+    color: #6d28d9;
+    border-color: #ddd6fe;
+}
+
+html[data-theme="light"] .es-reservations .reservation-table-actions .confirm {
+    background: #ecfdf5;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+html[data-theme="light"] .es-reservations .reservation-table-actions .cancel {
+    background: #fff;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.es-reservations .reservation-table-actions button:hover {
+    filter: brightness(1.12);
+}
+
+.es-reservations .no-proof {
+    color: var(--res-muted);
+    font-size: .7rem;
+    text-align: center;
+}
+
+.es-reservations table.organizer-reservation-table .reservation-empty-row {
+    padding: 55px 24px;
+    text-align: center;
+    color: var(--res-muted);
+}
+
+.es-reservations .es-reservation-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.es-reservations :is(button, .reservation-table-scroll):focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: -3px;
+}
+
+@media(max-width:900px) {
+    .es-reservations .reservation-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:540px) {
+    .es-reservations .reservation-stats {
+        gap: 10px;
+    }
+
+    .es-reservations .reservation-stats .reservation-stat-card {
+        padding: 17px;
+        min-height: 105px;
+    }
+
+    .es-reservations .es-reservation-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .es-reservations .reservation-table-scroll {
+        max-height: 65vh;
+    }
+}
+
+.es-reservations table.organizer-reservation-table th:nth-child(9) {
+    width: 248px;
+}
+
+/* Suivi du remboursement */
+.es-reservations .es-refund-box {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.08);
+    color: #f5f3ff;
+    overflow-wrap: anywhere;
+}
+
+.es-reservations .es-refund-box strong,
+.es-reservations .es-refund-box small,
+.es-reservations .es-refund-box label {
+    display: block;
+    color: inherit;
+}
+
+.es-reservations .es-refund-box small {
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+.es-reservations .es-refund-box label {
+    margin: 12px 0 6px;
+    font-size: 12px;
+}
+
+.es-reservations .es-refund-box input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #8b7ca5;
+    border-radius: 8px;
+    background: #101528;
+    color: #f5f3ff;
+    font: inherit;
+}
+
+.es-reservations .es-refund-box button {
+    margin-top: 10px;
+    white-space: normal;
+}
+
+.es-reservations .es-refund-box :focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+html[data-theme="light"] .es-reservations .es-refund-box {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #172033;
+}
+
+html[data-theme="light"] .es-reservations .es-refund-box input {
+    background: #fff;
+    color: #172033;
+}
+
+.es-reservations .es-refund-box .reservation-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #245c45;
+    border-radius: 9px;
+    background: #123b2f;
+    color: #86efac;
+    font: inherit;
+    cursor: pointer;
+}
+
+html[data-theme="light"] .es-reservations .es-refund-box .reservation-action {
+    background: #ecfdf5;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.es-reservations .reservation-table-actions button i {
+    flex: 0 0 auto;
+}
+
+.es-reservations table.organizer-reservation-table td.es-actions-cell {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+

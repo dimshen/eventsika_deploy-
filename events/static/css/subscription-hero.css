@@ -1,0 +1,14 @@
+/* Complément au hero-coverflow.css existant, sans modifier le fond de scène. */
+#heroCarousel[hidden] { display: none !important; }
+#heroCarousel .hero-autoplay {
+    position: absolute; bottom: 20px; left: calc(50% + 78px); z-index: 10;
+    min-height: 42px; padding: 0 12px; border: 1px solid #ffffff55;
+    border-radius: 12px; background: #1b2038; color: #fff; cursor: pointer;
+}
+#heroCarousel .hero-content, #heroCarousel .hero-content * { text-shadow: none !important; }
+#heroCarousel { --hero-readable-text: #f8fafc; --hero-readable-muted: #d5def0; --hero-readable-icon: #c4b5fd; }
+html[data-theme="light"] #heroCarousel { --hero-readable-text: #172033; --hero-readable-muted: #475569; --hero-readable-icon: #6d28d9; }
+#heroCarousel .hero-featured-title { color: var(--hero-readable-text) !important; font-size: clamp(24px,2.5vw,30px) !important; line-height: 1.2; }
+#heroCarousel .hero-event-info, #heroCarousel .hero-event-info > span { color: var(--hero-readable-muted) !important; font-size: 13px !important; opacity: 1 !important; }
+#heroCarousel .hero-event-info i { color: var(--hero-readable-icon) !important; }
+#heroCarousel .hero-description { color: var(--hero-readable-muted) !important; font-size: 14px !important; line-height: 1.7; opacity: 1 !important; }

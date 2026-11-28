@@ -1,0 +1,22 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block titre %}{{ organizer.username }} | Administration EventSika{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin-organizers.css' %}?v=1">
+<section class="ao-page" aria-labelledby="ao-title">
+    <div class="ao-heading"><div><span class="ao-eyebrow">FICHE ORGANISATEUR</span><h1 id="ao-title">{{ organizer.get_full_name|default:organizer.username }}</h1><p>@{{ organizer.username }}</p></div><a class="ao-button ao-secondary" href="{% url 'events:admin_organizers' %}">← Organisateurs</a></div>
+    <div class="ao-profile">
+        <div class="ao-panel ao-padding"><h2>Coordonnées du compte</h2><dl><dt>E-mail</dt><dd>{{ organizer.email }}</dd><dt>Téléphone</dt><dd>{{ organizer.phone|default:"Non renseigné" }}</dd><dt>Inscrit le</dt><dd>{{ organizer.date_joined|date:"d/m/Y à H:i" }}</dd><dt>Dernière connexion</dt><dd>{{ organizer.last_login|date:"d/m/Y à H:i"|default:"Jamais" }}</dd></dl></div>
+        <div class="ao-panel ao-padding"><h2>Accès au compte</h2><p><span class="ao-badge {% if organizer.is_active %}ao-active{% else %}ao-inactive{% endif %}">{% if organizer.is_active %}Actif{% else %}Inactif{% endif %}</span></p>
+        {% if organizer.is_staff or organizer.is_superuser %}<p>Compte privilégié : modification du statut indisponible ici.</p>{% else %}
+            <p>La désactivation bloque l’authentification avec le backend Django standard. Les événements et réservations sont conservés.</p>
+            <form method="post" action="{% url 'events:admin_organizer_set_status' organizer.pk %}">{% csrf_token %}
+                {% if organizer.is_active %}<input type="hidden" name="action" value="deactivate"><label class="ao-confirm"><input type="checkbox" required> Je confirme la désactivation de ce compte.</label><button type="submit" class="ao-button ao-danger">Désactiver le compte</button>{% else %}<input type="hidden" name="action" value="activate"><button type="submit" class="ao-button">Activer le compte</button>{% endif %}
+            </form>
+        {% endif %}</div>
+    </div>
+    <h2>Événements <span class="ao-muted">({{ page_obj.paginator.count }})</span></h2>
+    <div class="ao-panel ao-table-wrap"><table><caption class="ao-sr-only">Événements de {{ organizer.username }}</caption><thead><tr><th scope="col">Événement</th><th scope="col">Date</th><th scope="col">Lieu</th><th scope="col">Statut</th></tr></thead><tbody>{% for event in page_obj %}<tr><td>{{ event.name }}</td><td>{{ event.date|date:"d/m/Y" }}</td><td>{{ event.location|default:"Non renseigné" }}</td><td>{{ event.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4" class="ao-empty">Cet organisateur n’a aucun événement.</td></tr>{% endfor %}</tbody></table></div>
+    {% if page_obj.has_other_pages %}<nav class="ao-pagination" aria-label="Pagination des événements">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Précédent</a>{% endif %}<span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Suivant →</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}

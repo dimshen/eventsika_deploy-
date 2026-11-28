@@ -1,0 +1,359 @@
+{% extends "layouts/dashboard.html" %}
+
+
+{% block title %}
+Créer un événement — EventSika
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<section class="organizer-event-form-page">
+
+
+    <!-- HEADER -->
+
+    <div class="event-form-heading">
+
+        <div>
+
+            <a
+                href="{% url 'events:organizer_events' %}"
+                class="event-form-back"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+                Mes événements
+            </a>
+
+            <span class="dashboard-welcome-label">
+                NOUVEL ÉVÉNEMENT
+            </span>
+
+            <h2>
+                Créer un événement
+            </h2>
+
+            <p>
+                Ajoutez les informations nécessaires
+                pour créer votre événement.
+            </p>
+
+        </div>
+
+    </div>
+    {% include "pages/subscriptions/event_notice.html" %}
+
+    <!-- FORMULAIRE -->
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+        class="event-create-form"
+    >
+
+        {% csrf_token %}
+
+
+        <!-- ERREURS GÉNÉRALES -->
+
+        {% if form.non_field_errors %}
+
+            <div class="event-form-errors">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- INFORMATIONS PRINCIPALES -->
+
+        <div class="dashboard-panel event-form-panel">
+
+            <div class="dashboard-panel-header">
+
+                <div>
+
+                    <span class="dashboard-panel-label">
+                        INFORMATIONS
+                    </span>
+
+                    <h3>
+                        Informations principales
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="event-form-grid">
+
+
+                <!-- NOM -->
+
+                <div class="event-form-group event-form-full">
+
+                    <label for="{{ form.name.id_for_label }}">
+                        Nom de l'événement
+                    </label>
+
+                    {{ form.name }}
+
+                    {% for error in form.name.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- CATÉGORIE -->
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.category.id_for_label }}">
+                        Catégorie
+                    </label>
+
+                    {{ form.category }}
+
+                    {% for error in form.category.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- STATUT -->
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.status.id_for_label }}">
+                        Statut
+                    </label>
+
+                    {{ form.status }}
+
+                    {% for error in form.status.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="event-form-group event-form-full">
+
+                    <label for="{{ form.description.id_for_label }}">
+                        Description
+                    </label>
+
+                    {{ form.description }}
+
+                    {% for error in form.description.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DATE / LIEU -->
+
+        <div class="dashboard-panel event-form-panel">
+
+            <div class="dashboard-panel-header">
+
+                <div>
+
+                    <span class="dashboard-panel-label">
+                        PLANIFICATION
+                    </span>
+
+                    <h3>
+                        Date et lieu
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="event-form-grid">
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.date.id_for_label }}">
+                        Date
+                    </label>
+
+                    {{ form.date }}
+
+                    {% for error in form.date.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.location.id_for_label }}">
+                        Lieu
+                    </label>
+
+                    {{ form.location }}
+
+                    {% for error in form.location.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.start_time.id_for_label }}">
+                        Heure de début
+                    </label>
+
+                    {{ form.start_time }}
+
+                    {% for error in form.start_time.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.end_time.id_for_label }}">
+                        Heure de fin
+                    </label>
+
+                    {{ form.end_time }}
+
+                    {% for error in form.end_time.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MÉDIAS -->
+
+        <div class="dashboard-panel event-form-panel">
+
+            <div class="dashboard-panel-header">
+
+                <div>
+
+                    <span class="dashboard-panel-label">
+                        MÉDIAS
+                    </span>
+
+                    <h3>
+                        Image et vidéo
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="event-form-grid">
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.image.id_for_label }}">
+                        Image
+                    </label>
+
+                    {{ form.image }}
+
+                    {% for error in form.image.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="event-form-group">
+
+                    <label for="{{ form.video.id_for_label }}">
+                        Vidéo
+                    </label>
+
+                    {{ form.video }}
+
+                    {% for error in form.video.errors %}
+                        <span class="event-field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="event-form-actions">
+
+            <a
+                href="{% url 'events:organizer_events' %}"
+                class="event-form-cancel"
+            >
+                Annuler
+            </a>
+
+
+            <button
+                type="submit"
+                class="dashboard-create-event"
+            >
+
+                <i class="fa-solid fa-check"></i>
+
+                Créer l'événement
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,356 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block titre %}
+À propos | EventSika
+{% endblock titre %}
+
+
+{% block content %}
+<main class="about-page">
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content"> <span class="hero-badge">
+                    <i class="fa-solid fa-circle-info"></i>
+                    À propos d'EventSika
+                </span>
+                <h1>
+                    Une nouvelle façon de
+                    <span>vivre vos événements.</span>
+                </h1>
+                <p>
+                    EventSika est une plateforme moderne qui permet
+                    de créer, gérer, promouvoir et découvrir des
+                    événements en toute simplicité.
+                </p>
+                <div class="hero-actions"> <a href="{% url 'events:list_events' %}" class="about-btn primary">
+                        Découvrir les événements
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a> <a href="{% url 'events:contact' %}" class="about-btn secondary">
+                        Nous contacter
+                    </a> </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         NOTRE MISSION
+    ====================================================== -->
+    <section class="about-mission">
+        <div class="container">
+            <div class="mission-grid">
+                <div class="mission-content"> <span class="section-badge">
+                        <i class="fa-solid fa-bullseye"></i>
+                        Notre mission
+                    </span>
+                    <h2>
+                        Simplifier
+                        <span>l'organisation événementielle.</span>
+                    </h2>
+                    <p>
+                        Organiser un événement peut rapidement devenir
+                        complexe lorsqu'il faut gérer les participants,
+                        les billets, la communication et le suivi.
+                    </p>
+                    <p>
+                        EventSika a pour objectif de réunir ces
+                        différentes étapes dans une seule plateforme
+                        simple, moderne et accessible.
+                    </p>
+                    <div class="mission-points">
+                        <div class="mission-point">
+                            <div class="point-icon">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h3>Simple</h3>
+                                <p>
+                                    Une interface pensée pour être
+                                    facile à utiliser.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mission-point">
+                            <div class="point-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3>Rapide</h3>
+                                <p>
+                                    Gérez vos événements efficacement
+                                    depuis un seul espace.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mission-point">
+                            <div class="point-icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h3>Performant</h3>
+                                <p>
+                                    Suivez vos événements et développez
+                                    votre audience.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- VISUAL -->
+                <div class="mission-visual">
+                    <div class="visual-card">
+                        <div class="visual-header">
+                            <div class="visual-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div> <span>
+                                EventSika
+                            </span>
+                        </div>
+                        <div class="visual-content">
+                            <div class="visual-calendar"> <i class="fa-solid fa-calendar-days"></i> </div>
+                            <h3>
+                                Votre événement
+                            </h3>
+                            <p>
+                                Tout au même endroit.
+                            </p>
+                            <div class="visual-bars"> <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         POUR QUI ?
+    ====================================================== -->
+    <section class="about-users">
+        <div class="container">
+            <div class="section-heading"> <span class="section-badge">
+                    <i class="fa-solid fa-users"></i>
+                    Une plateforme pour tous
+                </span>
+                <h2>
+                    EventSika s'adapte à
+                    <span>vos besoins.</span>
+                </h2>
+                <p>
+                    Que vous organisiez un événement ou que vous
+                    souhaitiez simplement y participer, EventSika
+                    vous accompagne.
+                </p>
+            </div>
+            <div class="users-grid"> <!-- PARTICIPANT -->
+                <div class="user-card">
+                    <div class="user-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h3>
+                        Participants
+                    </h3>
+                    <p>
+                        Découvrez facilement les événements qui vous
+                        intéressent et réservez vos billets.
+                    </p> <a href="{% url 'events:list_events' %}">
+                        Découvrir
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <!-- ORGANISATEUR -->
+                <div class="user-card featured">
+                    <div class="featured-label">
+                        Pour les professionnels
+                    </div>
+                    <div class="user-icon">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                    </div>
+                    <h3>
+                        Organisateurs
+                    </h3>
+                    <p>
+                        Créez, gérez et développez vos événements
+                        depuis un espace centralisé.
+                    </p> <a href="{% url 'events:organizer' %}">
+                        Devenir organisateur
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <!-- PARTENAIRES -->
+                <div class="user-card">
+                    <div class="user-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3>
+                        Partenaires
+                    </h3>
+                    <p>
+                        Développez votre visibilité et construisez
+                        de nouvelles opportunités avec EventSika.
+                    </p> <a href="{% url 'events:contact' %}">
+                        Nous contacter
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         NOS VALEURS
+    ====================================================== -->
+    <section class="about-values">
+        <div class="container">
+            <div class="section-heading"> <span class="section-badge">
+                    <i class="fa-solid fa-gem"></i>
+                    Nos valeurs
+                </span>
+                <h2>
+                    Ce qui nous
+                    <span>guide.</span>
+                </h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-number">
+                        01
+                    </div>
+                    <div class="value-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3>
+                        Innovation
+                    </h3>
+                    <p>
+                        Nous cherchons constamment à améliorer
+                        l'expérience événementielle grâce à la technologie.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">
+                        02
+                    </div>
+                    <div class="value-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3>
+                        Expérience
+                    </h3>
+                    <p>
+                        Nous plaçons les utilisateurs au centre
+                        de la conception de la plateforme.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">
+                        03
+                    </div>
+                    <div class="value-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>
+                        Confiance
+                    </h3>
+                    <p>
+                        Nous souhaitons construire une plateforme
+                        fiable pour les organisateurs et les participants.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">
+                        04
+                    </div>
+                    <div class="value-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3>
+                        Communauté
+                    </h3>
+                    <p>
+                        Nous voulons rapprocher les organisateurs,
+                        les participants et les partenaires.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         CHIFFRES
+    ====================================================== -->
+    <section class="about-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div> <strong>
+                        100%
+                    </strong> <span>
+                        Gestion événementielle
+                    </span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div> <strong>
+                        Simple
+                    </strong> <span>
+                        Réservation de billets
+                    </span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div> <strong>
+                        Centralisé
+                    </strong> <span>
+                        Gestion des participants
+                    </span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div> <strong>
+                        Moderne
+                    </strong> <span>
+                        Suivi des performances
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         CTA
+    ====================================================== -->
+    <section class="about-cta">
+        <div class="container">
+            <div class="cta-content"> <span class="cta-icon">
+                    <i class="fa-solid fa-rocket"></i>
+                </span>
+                <h2>
+                    Prêt à créer votre prochain événement ?
+                </h2>
+                <p>
+                    Rejoignez EventSika et découvrez une nouvelle
+                    façon de gérer vos événements.
+                </p>
+                <div class="cta-actions"> <a href="{% url 'events:register' %}" class="about-btn primary">
+                        Créer un compte
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a> <a href="{% url 'events:list_events' %}" class="about-btn secondary">
+                        Explorer les événements
+                    </a> </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{% endblock content %}

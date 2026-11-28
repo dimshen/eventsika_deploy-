@@ -1,0 +1,87 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+Modifier un billet — EventSika
+{% endblock %}
+
+{% block dashboard_content %}
+
+<section class="organizer-ticket-edit">
+
+    <a
+        href="{% url 'events:organizer_tickets' %}"
+        class="event-form-back"
+    >
+        <i class="fa-solid fa-arrow-left"></i>
+        Retour aux billets
+    </a>
+
+    <div class="organizer-events-heading">
+        <div>
+            <span class="dashboard-welcome-label">
+                GESTION DES BILLETS
+            </span>
+
+            <h2>Modifier le billet</h2>
+
+            <p>
+                Modifiez les informations du billet
+                n° {{ ticket.number }}.
+            </p>
+        </div>
+    </div>
+
+    <div class="dashboard-panel ticket-form-panel">
+
+        <form method="POST" class="ticket-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+            <div class="ticket-form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                <div class="ticket-field-error">
+                    {{ field.errors }}
+                </div>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            <div class="ticket-form-actions">
+
+                <a
+                    href="{% url 'events:organizer_tickets' %}"
+                    class="ticket-form-cancel"
+                >
+                    Annuler
+                </a>
+
+                <button
+                    type="submit"
+                    class="dashboard-create-event"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Enregistrer les modifications
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

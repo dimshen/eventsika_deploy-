@@ -1,0 +1,103 @@
+
+{% extends "layouts/base.html" %}
+{% load humanize %}
+
+{% block titre %}
+Paiement | EventSika
+{% endblock %}
+
+{% block content %}
+
+<main class="payment-page">
+    <section class="payment-container">
+
+        <h1>Paiement de votre réservation</h1>
+
+        <div class="payment-summary">
+            <h2>{{ reservation.ticket.event.name }}</h2>
+
+            <p>
+                Billet : {{ reservation.ticket.number }}
+            </p>
+
+            <p>
+                Quantité : {{ reservation.quantity }}
+            </p>
+
+            <p>
+                OrangeMoney : 03200000000 Nom : RAKOTO
+            </p>
+            <p>
+                Mvola : 03200000000 Nom : RAKOTO
+            </p>
+            <p>
+                AirtelMoney : 03200000000 Nom : RAKOTO
+            </p>
+
+            <h3>
+                Total : {{ reservation.amount|floatformat:0|intcomma }} Ar
+            </h3>
+        </div>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label for="payment_method">
+                Moyen de paiement
+            </label>
+
+            <select name="payment_method"
+                    id="payment_method"
+                    required>
+                <option value="">
+                    Sélectionner
+                </option>
+
+                {% for value, label in payment_methods %}
+                    <option value="{{ value }}">
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="transaction_id">
+                Référence de transaction
+            </label>
+
+            <input
+                type="text"
+                id="transaction_id"
+                name="transaction_id"
+                maxlength="100"
+                required
+            >
+
+            <label for="screenshot">
+                Justificatif de paiement
+            </label>
+
+            <input
+                type="file"
+                id="screenshot"
+                name="screenshot"
+                accept="image/png,image/jpeg"
+                required
+            >
+
+            <p>
+                Votre réservation sera confirmée
+                après vérification du paiement.
+            </p>
+
+            <button type="submit">
+                Envoyer le justificatif
+            </button>
+
+        </form>
+
+    </section>
+</main>
+
+{% endblock %}

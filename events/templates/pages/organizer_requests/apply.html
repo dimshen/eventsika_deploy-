@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}{% load static %}
+{% block titre %}Devenir organisateur | EventSika{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/organizer-requests.css' %}?v=3">{% endblock %}
+{% block content %}
+<section class="or-page">
+    <div class="or-heading"><span class="or-eyebrow">DEVENIR ORGANISATEUR</span><h1>Présentez votre activité.</h1><p>Votre dossier sera examiné par l’administration avant l’activation de votre compte organisateur.</p></div>
+    {% if pending_request and pending_request.documents_version == 1 %}
+        <div class="or-card"><h2>Dossier en cours de vérification</h2><p>Vous recevrez une notification après la décision.</p></div>
+    {% else %}
+        {% if pending_request %}<p class="or-error">Votre ancienne demande doit être complétée avec les coordonnées et justificatifs ci-dessous.</p>{% endif %}
+        <form class="or-card or-application-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}<h2>Coordonnées et justificatifs</h2>
+            <p>Photo du participant, téléphone, STAT et NIF obligatoires. RCS facultatif ; si vous renseignez son numéro, joignez sa photo. Chaque photo : JPEG ou PNG, 5 Mo maximum.</p>
+            {{ form.non_field_errors }}
+            {% for field in form %}<div class="or-field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}
+            <p>Ces pièces sont consultables uniquement par vous et les administrateurs autorisés. Après une erreur, sélectionnez à nouveau les fichiers.</p>
+            <button class="or-button" type="submit">Envoyer mon dossier →</button>
+        </form>
+    {% endif %}
+    <h2 class="or-section-title">Mes demandes</h2>
+    {% for application in page_obj %}<article class="or-card"><div class="or-row"><strong>{{ application.created_at|date:"d/m/Y à H:i" }}</strong><span class="or-status or-{{ application.status }}">{{ application.get_status_display }}</span></div><p>{{ application.motivation }}</p><p>{{ application.phone }}</p>
+        {% if application.documents_version == 1 %}<div class="or-actions">
+            <a href="{% url 'events:organizer_request_document' application.pk 'photo' %}" target="_blank" rel="noopener">Ma photo</a>
+            <a href="{% url 'events:organizer_request_document' application.pk 'stat' %}" target="_blank" rel="noopener">STAT</a>
+            <a href="{% url 'events:organizer_request_document' application.pk 'nif' %}" target="_blank" rel="noopener">NIF</a>
+            {% if application.rcs_number %}<a href="{% url 'events:organizer_request_document' application.pk 'rcs' %}" target="_blank" rel="noopener">RCS</a>{% endif %}
+        </div>{% endif %}
+        {% if application.admin_comment %}<p class="or-comment">{{ application.admin_comment }}</p>{% endif %}
+    </article>{% empty %}<p>Aucune demande.</p>{% endfor %}
+    {% if page_obj.has_other_pages %}<nav class="or-pagination">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Précédent</a>{% endif %}<span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Suivant →</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}

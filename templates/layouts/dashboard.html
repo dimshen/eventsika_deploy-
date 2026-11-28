@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}EventSika — Dashboard Organisateur{% endblock %}</title>
+    <script src="{% static 'js/theme-init.js' %}?v=1"></script>
+    <link rel="icon" type="image/png" href="{% static 'images/jpg/Calendar.png' %}">
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/organizer-reservations.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/comments.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/subscriptions.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/organizer-requests.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/admin-organizers.css' %}?v=10">
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/theme-relief.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/theme-organic.css' %}?v=1">
+</head>
+<body class="dashboard-body es-relief es-organic">
+    <div class="dashboard-layout">
+        {% include "components/dashboard_sidebar.html" %}
+        <div class="dashboard-main">
+            {% include "components/dashboard_header.html" %}
+            <main class="dashboard-content">
+                {% block dashboard_content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% if messages %}
+        <!-- Messages visibles même si la bibliothèque distante est indisponible. -->
+        <div id="dashboardMessages" role="status">
+            {% for message in messages %}
+                <p class="alert alert-{{ message.tags }}" data-message-tags="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', async () => {
+                if (typeof Swal === 'undefined') return;
+                const container = document.getElementById('dashboardMessages');
+                const items = [...container.querySelectorAll('[data-message-tags]')];
+                container.hidden = true;
+                for (const item of items) {
+                    const tags = item.dataset.messageTags.split(/\s+/);
+                    const icon = tags.includes('error') ? 'error'
+                        : tags.includes('success') ? 'success'
+                        : tags.includes('warning') ? 'warning' : 'info';
+                    const dark = document.documentElement.dataset.theme !== 'light';
+                    await Swal.fire({
+                        icon,
+                        title: icon === 'error' ? 'Erreur' : icon === 'success' ? 'Succès' : 'Information',
+                        text: item.textContent,
+                        confirmButtonText: 'OK',
+                        confirmButtonColor: '#7c3aed',
+                        background: dark ? '#151b30' : '#ffffff',
+                        color: dark ? '#f8fafc' : '#172033'
+                    });
+                }
+            });
+        </script>
+    {% endif %}
+    {% include "components/idle_lock.html" %}
+</body>
+</html>

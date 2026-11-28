@@ -1,0 +1,62 @@
+
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+Paramètres — EventSika
+{% endblock %}
+
+{% block dashboard_content %}
+
+<section class="organizer-settings">
+
+    <div class="organizer-events-heading">
+        <div>
+            <span class="dashboard-welcome-label">
+                MON COMPTE
+            </span>
+
+            <h2>Paramètres du compte</h2>
+
+            <p>
+                Gérez les informations de votre compte
+                organisateur.
+            </p>
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+            <div>
+                <span class="dashboard-panel-label">
+                    INFORMATIONS PERSONNELLES
+                </span>
+
+                <h3>Mon profil</h3>
+            </div>
+        </div>
+
+        <div class="settings-profile-info">
+
+            <p>
+                <strong>Nom d'utilisateur :</strong>
+                {{ request.user.username }}
+            </p>
+
+            <p>
+                <strong>Nom complet :</strong>
+                {{ request.user.get_full_name|default:"Non renseigné" }}
+            </p>
+
+            <p>
+                <strong>Adresse e-mail :</strong>
+                {{ request.user.email }}
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

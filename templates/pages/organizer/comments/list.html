@@ -1,0 +1,36 @@
+{% extends "layouts/dashboard.html" %}
+{% block titre %}Commentaires | EventSika{% endblock %}
+{% block dashboard_content %}
+<section class="es-comments es-comments-admin">
+    <h2>Commentaires des participants</h2>
+    <p>{{ pending_count }} commentaire(s) en attente de validation.</p>
+    <nav class="es-comment-filters" aria-label="Filtrer les commentaires">
+        <a href="?status=draft" {% if selected_status == 'draft' %}aria-current="page"{% endif %}>En attente</a>
+        <a href="?status=published" {% if selected_status == 'published' %}aria-current="page"{% endif %}>Approuvés</a>
+        <a href="?status=rejected" {% if selected_status == 'rejected' %}aria-current="page"{% endif %}>Refusés</a>
+        <a href="?status=all" {% if selected_status == 'all' %}aria-current="page"{% endif %}>Tous</a>
+    </nav>
+    {% for review in comments_page %}
+        <article class="es-comment">
+            <h3>{{ review.event.name }}</h3>
+            <div class="es-comment-heading"><strong>{{ review.user.username }}</strong><span class="es-comment-rating">{{ review.get_rating_display }}</span></div>
+            <small>{{ review.created_at|date:"d/m/Y H:i" }} · {{ review.get_status_display }}</small>
+            <div class="es-comment-text">{{ review.comment|linebreaksbr }}</div>
+            {% if review.status == 'draft' %}
+                <form method="post" action="{% url 'events:organizer_comment_moderate' review.id %}" class="es-comment-actions">
+                    {% csrf_token %}
+                    <button name="action" value="approve" type="submit">Approuver</button>
+                    <button name="action" value="reject" class="es-comment-reject" type="submit">Refuser</button>
+                </form>
+            {% endif %}
+        </article>
+    {% empty %}<p>Aucun commentaire dans cette catégorie.</p>{% endfor %}
+    {% if comments_page.has_other_pages %}
+        <nav class="es-comment-pagination" aria-label="Pagination">
+            {% if comments_page.has_previous %}<a href="?status={{ selected_status }}&amp;page={{ comments_page.previous_page_number }}">Précédent</a>{% endif %}
+            <span>{{ comments_page.number }} / {{ comments_page.paginator.num_pages }}</span>
+            {% if comments_page.has_next %}<a href="?status={{ selected_status }}&amp;page={{ comments_page.next_page_number }}">Suivant</a>{% endif %}
+        </nav>
+    {% endif %}
+</section>
+{% endblock %}

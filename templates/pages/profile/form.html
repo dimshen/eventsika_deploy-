@@ -1,0 +1,80 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block titre %}
+    {% if changing_password %}
+        Changer mon mot de passe
+    {% else %}
+        Modifier mon profil
+    {% endif %}
+    | EventSika
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}?v=1">
+
+<main class="es-profile-page">
+    <section class="es-profile-card" aria-labelledby="profileFormTitle">
+
+        <span class="es-profile-eyebrow">MON COMPTE</span>
+
+        <h1 id="profileFormTitle">
+            {% if changing_password %}
+                Changer mon mot de passe
+            {% else %}
+                Modifier mon profil
+            {% endif %}
+        </h1>
+
+        <form
+            method="post"
+            {% if not changing_password %}
+                enctype="multipart/form-data"
+            {% endif %}
+            class="es-profile-form"
+        >
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="es-profile-errors" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="es-profile-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="es-profile-help">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="es-profile-errors" role="alert">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="es-profile-actions">
+                <button type="submit" class="es-profile-button">
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    Enregistrer
+                </button>
+
+                <a
+                    href="{% url 'events:profile' %}"
+                    class="es-profile-button es-profile-secondary"
+                >
+                    Annuler
+                </a>
+            </div>
+        </form>
+
+    </section>
+</main>
+{% endblock %}

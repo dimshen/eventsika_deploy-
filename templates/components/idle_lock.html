@@ -1,0 +1,388 @@
+{% load static %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'fontawesome/css/all.min.css' %}"
+>
+{% if user.is_authenticated %}
+
+<div
+    id="esIdleConfig"
+    data-status="{% url 'events:idle_status' %}"
+    data-activity="{% url 'events:idle_activity' %}"
+    data-lock="{% url 'events:idle_lock' %}"
+    data-unlock="{% url 'events:idle_unlock' %}"
+    data-login="{% url 'events:login' %}"
+    hidden
+></div>
+
+<style>
+    dialog#esIdleDialog.es-idle-dialog {
+        --idle-bg: #171d33;
+        --idle-input: #101528;
+        --idle-text: #f5f3ff;
+        --idle-muted: #c4c9df;
+        --idle-border: #625779;
+        --idle-accent: #c4b5fd;
+        --idle-error: #fda4af;
+
+        position: fixed;
+        inset: 0;
+        transform: none;
+
+        box-sizing: border-box;
+        width: min(420px, calc(100% - 32px));
+        height: fit-content;
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px);
+        margin: auto;
+        padding: 30px;
+
+        overflow-y: auto;
+        border: 1px solid var(--idle-border);
+        border-radius: 24px;
+
+        background: var(--idle-bg);
+        color: var(--idle-text);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+
+        font: 15px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+
+    dialog#esIdleDialog:not([open]) {
+        display: none;
+    }
+
+    dialog#esIdleDialog[open] {
+        display: block;
+    }
+
+    #esIdleDialog::backdrop {
+        background: rgba(8, 13, 32, 0.8);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+
+    html[data-theme="light"] dialog#esIdleDialog {
+        --idle-bg: #f8f7ff;
+        --idle-input: #ffffff;
+        --idle-text: #172033;
+        --idle-muted: #475569;
+        --idle-border: #c4b5fd;
+        --idle-accent: #6d28d9;
+        --idle-error: #b91c1c;
+
+        box-shadow: 0 24px 80px rgba(48, 32, 90, 0.2);
+    }
+
+    #esIdleDialog .es-idle-symbol {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 18px;
+
+        border: 1px solid var(--idle-border);
+        border-radius: 18px;
+        background: rgba(139, 92, 246, 0.12);
+        color: var(--idle-accent);
+    }
+
+    #esIdleDialog .es-idle-lock-icon {
+        display: inline-block;
+        font-size: 28px;
+        line-height: 1;
+        transform-origin: center;
+    }
+
+    #esIdleDialog[open] .es-idle-lock-icon {
+        animation: es-idle-lock-vibrate 3s ease-in-out infinite;
+    }
+
+    @keyframes es-idle-lock-vibrate {
+        0%, 24%, 100% {
+            transform: rotate(0);
+        }
+
+        4%, 12%, 20% {
+            transform: rotate(-10deg);
+        }
+
+        8%, 16% {
+            transform: rotate(10deg);
+        }
+    }
+
+    #esIdleDialog h2 {
+        margin: 0 0 10px;
+        color: var(--idle-text);
+        font-size: 25px;
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    #esIdleDialog .es-idle-description {
+        margin: 0 0 24px;
+        color: var(--idle-muted);
+        text-align: center;
+    }
+
+    #esIdleDialog .es-idle-account {
+        display: block;
+        margin-top: 8px;
+        color: var(--idle-text);
+        overflow-wrap: anywhere;
+    }
+
+    #esIdleDialog form {
+        margin: 0;
+    }
+
+    #esIdleDialog label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--idle-text);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    #esIdleDialog input {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 14px 16px;
+
+        border: 1px solid var(--idle-border);
+        border-radius: 12px;
+        background: var(--idle-input);
+        color: var(--idle-text);
+        caret-color: var(--idle-text);
+
+        font: inherit;
+    }
+
+    #esIdleDialog input::placeholder {
+        color: var(--idle-muted);
+        opacity: 1;
+    }
+
+    #esIdleDialog .es-idle-error {
+        min-height: 24px;
+        margin: 10px 0;
+        color: var(--idle-error);
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    #esIdleDialog button {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 16px;
+
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: linear-gradient(110deg, #343c96, #7c3aed);
+        color: #ffffff;
+
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    #esIdleDialog button:hover:not(:disabled) {
+        filter: brightness(1.1);
+    }
+
+    #esIdleDialog button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+    #esIdleDialog .es-idle-logout-form {
+        margin-top: 12px;
+    }
+
+    #esIdleDialog .es-idle-logout {
+        border-color: var(--idle-border);
+        background: transparent;
+        color: var(--idle-text);
+    }
+
+    #esIdleDialog :is(input, button):focus-visible {
+        outline: 3px solid var(--idle-accent);
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 480px) {
+        dialog#esIdleDialog.es-idle-dialog {
+            padding: 24px;
+            border-radius: 20px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #esIdleDialog[open] .es-idle-lock-icon {
+            animation: none;
+        }
+    }
+    /* Centrage prioritaire de la fenêtre de verrouillage */
+    dialog#esIdleDialog.es-idle-dialog[open] {
+        position: fixed !important;
+
+        inset: 0 !important;
+        margin: auto !important;
+        transform: none !important;
+
+        width: min(420px, calc(100vw - 32px)) !important;
+        max-width: calc(100vw - 32px) !important;
+
+        height: fit-content !important;
+        max-height: calc(100vh - 40px) !important;
+        max-height: calc(100dvh - 40px) !important;
+
+        box-sizing: border-box;
+        overflow-y: auto;
+        display: block !important;
+    }
+
+    dialog#esIdleDialog:not([open]) {
+        display: none !important;
+    }
+
+/* Centrage de la fenêtre de verrouillage */
+dialog#esIdleDialog.es-idle-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(420px, calc(100% - 32px));
+    height: fit-content;
+    max-height: calc(100dvh - 40px);
+
+    margin: auto;
+    transform: none;
+    overflow-y: auto;
+}
+
+/* Garder la fenêtre masquée avant le verrouillage */
+dialog#esIdleDialog:not([open]) {
+    display: none;
+}
+
+/* Cadenas : vibration légère toutes les 3 secondes */
+.es-idle-lock-icon {
+    display: inline-block;
+    font-size: 28px;
+    color: #c4b5fd;
+    transform-origin: center;
+}
+
+#esIdleDialog[open] .es-idle-lock-icon {
+    animation: es-lock-vibrate 3s ease-in-out infinite;
+}
+
+@keyframes es-lock-vibrate {
+    0%, 24%, 100% {
+        transform: rotate(0);
+    }
+
+    4%, 12%, 20% {
+        transform: rotate(-10deg);
+    }
+
+    8%, 16% {
+        transform: rotate(10deg);
+    }
+}
+
+html[data-theme="light"] .es-idle-lock-icon {
+    color: #6d28d9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #esIdleDialog[open] .es-idle-lock-icon {
+        animation: none;
+    }
+}
+
+    dialog#esIdleDialog.es-idle-dialog[open] {
+        position: fixed !important;
+        inset: 0 !important;
+        margin: auto !important;
+        transform: none !important;
+        width: min(420px, calc(100vw - 32px)) !important;
+        height: fit-content !important;
+        max-height: calc(100dvh - 40px) !important;
+        overflow-y: auto;
+    }
+</style>
+
+<dialog
+    id="esIdleDialog"
+    class="es-idle-dialog"
+    aria-labelledby="esIdleTitle"
+    aria-describedby="esIdleDescription"
+>
+    <div class="es-idle-symbol" aria-hidden="true">
+        <i class="fa-solid fa-lock es-idle-lock-icon"></i>
+    </div>
+
+    <h2 id="esIdleTitle">Session verrouillée</h2>
+
+    <p id="esIdleDescription" class="es-idle-description">
+        Pour votre sécurité, saisissez votre mot de passe
+        pour reprendre votre session.
+
+        <strong class="es-idle-account">
+            {{ user.username }}
+        </strong>
+    </p>
+
+    <form
+        id="esIdleForm"
+        method="post"
+        action="{% url 'events:idle_unlock' %}"
+    >
+        {% csrf_token %}
+
+        <label for="esIdlePassword">Votre mot de passe</label>
+
+        <input
+            id="esIdlePassword"
+            name="password"
+            type="password"
+            placeholder="Saisissez votre mot de passe"
+            autocomplete="current-password"
+            required
+        >
+
+        <p
+            id="esIdleError"
+            class="es-idle-error"
+            role="alert"
+        >{{ unlock_error }}</p>
+
+        <button type="submit">Déverrouiller</button>
+    </form>
+
+    <form
+        method="post"
+        action="{% url 'events:logout' %}"
+        class="es-idle-logout-form"
+    >
+        {% csrf_token %}
+
+        <button type="submit" class="es-idle-logout">
+            Se déconnecter
+        </button>
+    </form>
+</dialog>
+
+<script
+    src="{% static 'js/idle-lock.js' %}?v=2"
+    defer
+></script>
+
+{% endif %}

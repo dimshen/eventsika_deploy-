@@ -1,0 +1,223 @@
+{% extends "layouts/dashboard.html" %}
+{% load humanize %}
+
+{% block title %}Tableau de bord | EventSika{% endblock %}
+
+{% block dashboard_content %}
+<section class="organizer-dashboard" aria-labelledby="dashboard-overview-title">
+
+    <!-- Bienvenue -->
+    <div class="dashboard-welcome">
+        <div>
+            <span class="dashboard-welcome-label">ESPACE ORGANISATEUR</span>
+            <h2 id="dashboard-overview-title">
+                Bonjour {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %} 👋
+            </h2>
+            <p>Voici un aperçu de l'activité de vos événements.</p>
+        </div>
+
+        <a href="{% url 'events:organizer_event_create' %}" class="dashboard-create-event">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Créer un événement</span>
+        </a>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="dashboard-statistics">
+
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+            </div>
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Réservations reçues</span>
+                <strong class="dashboard-stat-value">{{ total_reservations }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+            </div>
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">En attente</span>
+                <strong class="dashboard-stat-value">{{ pending_reservations }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            </div>
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Confirmées</span>
+                <strong class="dashboard-stat-value">{{ confirmed_reservations }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+            </div>
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Places réservées</span>
+                <strong class="dashboard-stat-value">{{ total_tickets_reserved }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+            </div>
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Places occupées</span>
+                <strong class="dashboard-stat-value">{{ total_tickets_sold }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+            </div>
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Participants</span>
+                <strong class="dashboard-stat-value">{{ total_participants }}</strong>
+                <span class="dashboard-stat-description">Participants inscrits</span>
+            </div>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+            </div>
+            <div class="dashboard-stat-content">
+                <span class="dashboard-stat-label">Revenus</span>
+                <strong class="dashboard-stat-value">{{ total_revenue|floatformat:0|intcomma }} Ar</strong>
+                <span class="dashboard-stat-description">Revenus générés</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="dashboard-grid">
+
+        <!-- Événements récents -->
+        <section class="dashboard-panel dashboard-events-panel" aria-labelledby="recent-events-title">
+            <div class="dashboard-panel-header">
+                <div>
+                    <span class="dashboard-panel-label">ACTIVITÉ</span>
+                    <h3 id="recent-events-title">Mes événements récents</h3>
+                </div>
+                <a href="{% url 'events:organizer_events' %}">
+                    Voir tout
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            {% if recent_events %}
+                <div class="dashboard-events-list">
+                    {% for event in recent_events %}
+                        <div class="dashboard-event-item">
+                            <div class="dashboard-event-image">
+                                {% if event.image %}
+                                    <img src="{{ event.image.url }}" alt="{{ event.name }}" loading="lazy">
+                                {% else %}
+                                    <div class="dashboard-event-no-image">
+                                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="dashboard-event-info">
+                                <div class="dashboard-event-title-row">
+                                    <h4>{{ event.name }}</h4>
+                                    <span class="dashboard-event-status {{ event.status }}">
+                                        {{ event.get_status_display }}
+                                    </span>
+                                </div>
+                                <div class="dashboard-event-meta">
+                                    <span>
+                                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                                        {{ event.date|date:"d/m/Y" }}
+                                    </span>
+                                    {% if event.start_time %}
+                                        <span>
+                                            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                            {{ event.start_time|time:"H:i" }}
+                                        </span>
+                                    {% endif %}
+                                    {% if event.location %}
+                                        <span>
+                                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                            {{ event.location }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="dashboard-event-action">
+                                <a href="{% url 'events:organizer_event_detail' event.id %}"
+                                   title="Gérer cet événement"
+                                   aria-label="Gérer l'événement {{ event.name }}">
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="dashboard-empty-state">
+                    <div class="dashboard-empty-icon">
+                        <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+                    </div>
+                    <h4>Aucun événement pour le moment</h4>
+                    <p>Commencez par créer votre premier événement.</p>
+                    <a href="{% url 'events:organizer_event_create' %}" class="dashboard-empty-button">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        <span>Créer mon premier événement</span>
+                    </a>
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- Activité récente -->
+        <section class="dashboard-panel dashboard-activity-panel" aria-labelledby="recent-activity-title">
+            <div class="dashboard-panel-header">
+                <div>
+                    <span class="dashboard-panel-label">ACTIVITÉ RÉCENTE</span>
+                    <h3 id="recent-activity-title">Dernières activités</h3>
+                </div>
+            </div>
+
+            {% if dashboard_notifications %}
+                <div class="dashboard-activity-list">
+                    {% for activity in dashboard_notifications %}
+                        <div class="dashboard-activity-item">
+                            <div class="dashboard-activity-icon">
+                                <i class="fa-solid fa-bell" aria-hidden="true"></i>
+                            </div>
+                            <div class="dashboard-activity-content">
+                                <h4>{{ activity.title }}</h4>
+                                <p>{{ activity.message }}</p>
+                                <span class="dashboard-activity-date">
+                                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                    Il y a {{ activity.created_at|timesince }}
+                                </span>
+                            </div>
+                            {% if not activity.is_read %}
+                                <span class="dashboard-activity-unread" role="img" aria-label="Non lu"></span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="dashboard-activity-empty">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                    <p>Aucune activité récente pour le moment.</p>
+                </div>
+            {% endif %}
+        </section>
+
+    </div>
+</section>
+{% endblock %}

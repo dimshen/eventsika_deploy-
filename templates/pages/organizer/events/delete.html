@@ -1,0 +1,77 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+Supprimer {{ event.name }} — EventSika
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<section class="event-delete-page">
+
+    <div class="event-delete-card">
+
+        <div class="event-delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+
+
+        <span class="dashboard-welcome-label">
+            SUPPRESSION
+        </span>
+
+
+        <h2>
+            Supprimer cet événement ?
+        </h2>
+
+
+        <p>
+            Vous êtes sur le point de supprimer
+            <strong>{{ event.name }}</strong>.
+        </p>
+
+
+        <div class="event-delete-warning">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <span>
+                Cette action est définitive.
+            </span>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="event-delete-actions">
+
+                <a
+                    href="{% url 'events:organizer_events' %}"
+                    class="event-form-cancel"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Annuler
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="event-delete-button"
+                >
+                    <i class="fa-solid fa-trash-can"></i>
+                    Supprimer définitivement
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

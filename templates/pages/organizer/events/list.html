@@ -1,0 +1,293 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+Mes événements — EventSika
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<section class="organizer-events-page">
+
+    <!-- ==========================================
+         EN-TÊTE
+    =========================================== -->
+
+    <div class="organizer-events-heading">
+
+        <div>
+
+            <span class="dashboard-welcome-label">
+                GESTION DES ÉVÉNEMENTS
+            </span>
+
+            <h2>
+                Mes événements
+            </h2>
+
+            <p>
+                Créez et gérez tous vos événements depuis votre espace
+                organisateur.
+            </p>
+
+        </div>
+
+
+        <a href="{% url 'events:organizer_event_create'%}" class="dashboard-create-event">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Créer un événement
+
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+         INFORMATIONS
+    =========================================== -->
+
+    <div class="organizer-events-summary">
+
+        <div class="organizer-summary-card">
+
+            <span>
+                Total des événements
+            </span>
+
+            <strong>
+                {{ events|length }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         LISTE
+    =========================================== -->
+
+    <div class="dashboard-panel organizer-events-panel">
+
+        <div class="dashboard-panel-header">
+
+            <div>
+
+                <span class="dashboard-panel-label">
+                    ÉVÉNEMENTS
+                </span>
+
+                <h3>
+                    Liste de mes événements
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        {% if events %}
+
+        <div class="organizer-events-table-wrapper">
+
+            <table class="organizer-events-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Événement</th>
+
+                        <th>Catégorie</th>
+
+                        <th>Date</th>
+
+                        <th>Lieu</th>
+
+                        <th>Statut</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for event in events %}
+
+                    <tr>
+
+                        <!-- ÉVÉNEMENT -->
+
+                        <td>
+
+                            <div class="organizer-event-name">
+
+                                <div class="organizer-event-thumbnail">
+
+                                    {% if event.image %}
+
+                                    <img src="{{ event.image.url }}" alt="{{ event.name }}">
+
+                                    {% else %}
+
+                                    <i class="fa-solid fa-calendar-days"></i>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        {{ event.name }}
+                                    </strong>
+
+                                    <span>
+                                        {{ event.start_time|time:"H:i" }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- CATÉGORIE -->
+
+                        <td>
+
+                            {{ event.category.name }}
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            {{ event.date|date:"d/m/Y" }}
+
+                        </td>
+
+
+                        <!-- LIEU -->
+
+                        <td>
+
+                            <span class="organizer-event-location">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                {{ event.location }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- STATUT -->
+
+                        <td>
+
+                            <span class="dashboard-event-status {{ event.status }}">
+
+                                {{ event.get_status_display }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="organizer-event-actions">
+
+                                <!-- VOIR -->
+
+                                <a href="{% url 'events:organizer_event_detail' event.id %}" class="event-action-button"
+                                    title="Afficher">
+                                    <i class="fa-regular fa-eye"></i>
+                                </a>
+
+
+                                <!-- MODIFIER -->
+
+                                <a href="{% url 'events:organizer_event_edit' event.id %}" class="event-action-button"
+                                    title="Modifier">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </a>
+
+
+                                <!-- SUPPRIMER -->
+
+                                <a href="{% url 'events:organizer_event_delete' event.id %}"
+                                    class="event-action-button delete" title="Supprimer">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <!-- ==================================
+                 AUCUN ÉVÉNEMENT
+            =================================== -->
+
+        <div class="dashboard-empty-state">
+
+            <div class="dashboard-empty-icon">
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+            </div>
+
+
+            <h4>
+                Aucun événement
+            </h4>
+
+
+            <p>
+                Vous n'avez encore créé aucun événement.
+            </p>
+
+
+            <a href="{% url 'events:organizer_event_create' %}" class="dashboard-empty-button">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Créer mon premier événement
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

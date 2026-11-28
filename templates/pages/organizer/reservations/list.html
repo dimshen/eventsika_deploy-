@@ -1,0 +1,381 @@
+{% extends "layouts/dashboard.html" %}
+{% load humanize static %}
+
+{% block title %}Réservations reçues | EventSika{% endblock %}
+
+{% block dashboard_content %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/organizer-reservations.css' %}?v=5"
+>
+
+
+
+<section class="organizer-reservations es-reservations">
+
+    <div class="organizer-events-heading">
+        <div>
+            <span class="dashboard-welcome-label">
+                GESTION DES RÉSERVATIONS
+            </span>
+            <h2>Réservations reçues</h2>
+            <p>
+                Gérez les réservations, les paiements
+                et les remboursements de vos événements.
+            </p>
+        </div>
+    </div>
+
+    <div class="reservation-stats">
+        <div class="reservation-stat-card">
+            <span>Total</span>
+            <strong>{{ total_reservations }}</strong>
+        </div>
+
+        <div class="reservation-stat-card pending">
+            <span>En attente</span>
+            <strong>{{ pending_count }}</strong>
+        </div>
+
+        <div class="reservation-stat-card confirmed">
+            <span>Confirmées</span>
+            <strong>{{ confirmed_count }}</strong>
+        </div>
+
+        <div class="reservation-stat-card cancelled">
+            <span>Annulées</span>
+            <strong>{{ cancelled_count }}</strong>
+        </div>
+    </div>
+
+    <div class="es-reservation-list-heading">
+        <div>
+            <h3>Liste des réservations</h3>
+            <p>Consultez les paiements et gérez chaque réservation.</p>
+        </div>
+        <span>
+            <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
+            Tableau défilant
+        </span>
+    </div>
+
+    <div class="dashboard-panel reservation-table-panel">
+        <div
+            class="reservation-table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Réservations : tableau défilant horizontalement"
+        >
+            <table class="organizer-reservation-table">
+                <caption class="es-reservation-sr-only">
+                    Réservations, paiements, remboursements et actions
+                </caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Référence</th>
+                        <th scope="col">Participant</th>
+                        <th scope="col">Événement</th>
+                        <th scope="col">Billets</th>
+                        <th scope="col">Montant</th>
+                        <th scope="col">Paiement</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Remboursement</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for reservation in reservations %}
+                        {% with payment=reservation.latest_payment %}
+                        <tr>
+                            <td>
+                                <strong>#{{ reservation.pk }}</strong>
+                            </td>
+
+                            <td>
+                                <div class="reservation-participant">
+                                    <strong>
+                                        {{ reservation.user.get_full_name|default:reservation.user.username }}
+                                    </strong>
+                                    <small>{{ reservation.user.email }}</small>
+                                </div>
+                            </td>
+
+                            <td>{{ reservation.ticket.event.name }}</td>
+
+                            <td>
+                                <div class="es-reservation-ticket">
+                                    <strong>
+                                        {{ reservation.quantity }}
+                                        billet{{ reservation.quantity|pluralize }}
+                                    </strong>
+                                    <span>
+                                        {{ reservation.ticket.get_category_display }}
+                                    </span>
+                                    <small>
+                                        Billet N° {{ reservation.ticket.number }}
+                                    </small>
+                                </div>
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ reservation.amount|floatformat:0|intcomma }} Ar
+                                </strong>
+                            </td>
+
+                            <td>
+                                <div class="payment-status-cell">
+                                    {% if payment %}
+                                        {% if payment.status == "confirmed" %}
+                                            <span class="payment-status-badge paid">
+                                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                                Payé
+                                            </span>
+                                        {% elif payment.status == "failed" %}
+                                            <span class="payment-status-badge failed">
+                                                <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                                                Échoué
+                                            </span>
+                                        {% else %}
+                                            <span class="payment-status-badge pending">
+                                                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                                                En vérification
+                                            </span>
+                                        {% endif %}
+
+                                        <span class="payment-method-name">
+                                            {{ payment.get_payment_method_display }}
+                                        </span>
+
+                                    {% elif reservation.amount == 0 %}
+                                        <span class="payment-status-badge no-payment">
+                                            Gratuit
+                                        </span>
+
+                                    {% else %}
+                                        <span class="payment-status-badge no-payment">
+                                            Aucun paiement
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </td>
+
+                            <td>
+                                {% if reservation.status == "confirmed" %}
+                                    <span class="reservation-dashboard-status confirmed">
+                                        Confirmée
+                                    </span>
+                                {% elif reservation.status == "cancelled" %}
+                                    <span class="reservation-dashboard-status cancelled">
+                                        Annulée
+                                    </span>
+                                {% else %}
+                                    <span class="reservation-dashboard-status pending">
+                                        En attente
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if reservation.status == "cancelled" and reservation.refund_status == "pending" %}
+                                    <div class="es-refund-box">
+                                        <strong>
+                                            {{ reservation.refund_amount|floatformat:2|intcomma }} Ar
+                                            à rembourser
+                                        </strong>
+
+                                        <small>
+                                            Montant calculé lors de l’annulation.
+                                            Effectuez le remboursement avant
+                                            de le confirmer ici.
+                                        </small>
+
+                                        <form
+                                            method="post"
+                                            action="{% url 'events:organizer_refund_complete' reservation.pk %}"
+                                            onsubmit="return confirm('Confirmez-vous avoir réellement effectué ce remboursement ?')"
+                                        >
+                                            {% csrf_token %}
+
+                                            <label for="refundReference{{ reservation.pk }}">
+                                                Référence du remboursement
+                                            </label>
+
+                                            <input
+                                                id="refundReference{{ reservation.pk }}"
+                                                name="refund_reference"
+                                                type="text"
+                                                maxlength="100"
+                                                placeholder="Référence de transaction ou de reçu"
+                                                required
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="reservation-action confirm"
+                                            >
+                                                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                                Déclarer remboursé
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                {% elif reservation.refund_status == "completed" %}
+                                    <div class="es-refund-box">
+                                        <strong>
+                                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                            Remboursement déclaré effectué
+                                        </strong>
+
+                                        <small>
+                                            {{ reservation.refund_amount|floatformat:2|intcomma }} Ar
+                                        </small>
+
+                                        {% if reservation.refunded_at %}
+                                            <small>
+                                                {{ reservation.refunded_at|date:"d/m/Y à H:i" }}
+                                            </small>
+                                        {% endif %}
+
+                                        {% if reservation.refund_reference %}
+                                            <small>
+                                                Référence :
+                                                {{ reservation.refund_reference }}
+                                            </small>
+                                        {% endif %}
+                                    </div>
+
+                                {% else %}
+                                    <span>Aucun remboursement enregistré</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="es-actions-cell">
+                                <div class="reservation-table-actions">
+
+                                    {% if payment and payment.status == "pending" and reservation.status == "pending" %}
+                                        <form
+                                            method="post"
+                                            action="{% url 'events:organizer_payment_confirm' payment.pk %}"
+                                            onsubmit="return confirm('Avez-vous vérifié la réception réelle de ce paiement ?')"
+                                        >
+                                            {% csrf_token %}
+                                            <button
+                                                type="submit"
+                                                class="reservation-action confirm"
+                                            >
+                                                <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+                                                Valider paiement
+                                            </button>
+                                        </form>
+                                    {% endif %}
+
+                                    {% if payment and payment.screenshot %}
+                                        <button
+                                            type="button"
+                                            class="btn-view-proof"
+                                            data-proof-url="{% url 'events:payment_proof' payment.pk %}"
+                                            onclick="openPaymentProof(this.dataset.proofUrl)"
+                                        >
+                                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                            Voir justificatif
+                                        </button>
+                                    {% else %}
+                                        <span class="no-proof">
+                                            Aucun justificatif
+                                        </span>
+                                    {% endif %}
+
+                                    {% if reservation.status == "pending" %}
+                                        <form
+                                            method="post"
+                                            action="{% url 'events:organizer_reservation_confirm' reservation.pk %}"
+                                        >
+                                            {% csrf_token %}
+                                            <button
+                                                type="submit"
+                                                class="reservation-action confirm"
+                                            >
+                                                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                                Confirmer
+                                            </button>
+                                        </form>
+                                    {% endif %}
+
+                                    {% if reservation.status != "cancelled" %}
+                                        <form
+                                            method="post"
+                                            action="{% url 'events:organizer_reservation_cancel' reservation.pk %}"
+                                            onsubmit="return confirm('Annuler cette réservation et libérer les places ? Cette action ne déclenche pas automatiquement un remboursement.')"
+                                        >
+                                            {% csrf_token %}
+                                            <button
+                                                type="submit"
+                                                class="reservation-action cancel"
+                                            >
+                                                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                                Annuler
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endwith %}
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="9" class="reservation-empty-row">
+                                Aucune réservation reçue pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div
+        id="paymentProofModal"
+        class="payment-proof-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Justificatif de paiement"
+        aria-hidden="true"
+    >
+        <div class="payment-proof-box">
+            <div class="payment-proof-header">
+                <h3>
+                    <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                    Justificatif de paiement
+                </h3>
+
+                <button
+                    type="button"
+                    class="payment-proof-close"
+                    onclick="closePaymentProof()"
+                    aria-label="Fermer"
+                >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="payment-proof-content">
+                <img
+                    id="paymentProofImage"
+                    alt="Capture du paiement envoyée par le participant"
+                >
+            </div>
+
+            <div class="payment-proof-footer">
+                <button type="button" onclick="closePaymentProof()">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

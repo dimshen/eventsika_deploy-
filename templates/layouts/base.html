@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titre %}EventSika{% endblock %}</title>
+    <script src="{% static 'js/theme-init.js' %}?v=10"></script>
+    <link rel="icon" type="image/png" href="{% static 'images/jpg/Calendar.png' %}">
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/features.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/organizer.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/events.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/event-detail.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/reservations.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/notifications.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/scan_ticket.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/admin-organizers.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/organizer-requests.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/subscriptions.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/comments.css' %}?v=10">
+    {% block extra_css %}{% endblock %}
+    <!-- Composants spécialisés puis relief, pour un ordre de priorité stable. -->
+    <link rel="stylesheet" href="{% static 'css/header-compact.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/hero-coverflow.css' %}?v=11">
+    <link rel="stylesheet" href="{% static 'css/theme-relief.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'css/theme-organic.css' %}?v=1">
+</head>
+<body class="es-relief es-organic">
+    {% include "components/header.html" %}
+    {% if messages %}
+        <div class="site-messages" role="status">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+    {% include "components/footer.html" %}
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}" defer></script>
+    <script src="{% static 'js/notifications.js' %}" defer></script>
+
+    {% block extra_js %}
+        {{ block.super }}
+        <script
+            src="{% static 'js/cards-motion.js' %}?v=1"
+            defer
+        ></script>
+        <script src="{% static 'js/hero-carousel.js' %}" defer></script>
+    {% endblock %}
+    <script src="{% static 'js/header-compact.js' %}?v=10" defer></script>
+    {% include "components/idle_lock.html" %}
+</body>
+</html>

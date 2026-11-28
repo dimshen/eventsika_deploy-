@@ -1,0 +1,328 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Session verrouillée | EventSika</title>
+
+    <script>
+        (() => {
+            let theme = "dark";
+
+            try {
+                theme = localStorage.getItem("eventsika-theme") === "light"
+                    ? "light"
+                    : "dark";
+            } catch {
+                // Conserver le thème sombre sans stockage.
+            }
+
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+        })();
+    </script>
+
+    <link
+        rel="icon"
+        href="{% static 'images/jpg/Calendar.png' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'fontawesome/css/all.min.css' %}"
+    >
+
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --unlock-bg: #101528;
+            --unlock-card: #171d33;
+            --unlock-input: #101528;
+            --unlock-text: #f5f3ff;
+            --unlock-muted: #c4c9df;
+            --unlock-border: #625779;
+            --unlock-accent: #c4b5fd;
+            --unlock-error: #fda4af;
+        }
+
+        html[data-theme="light"] {
+            color-scheme: light;
+
+            --unlock-bg: #eaeafa;
+            --unlock-card: #f8f7ff;
+            --unlock-input: #ffffff;
+            --unlock-text: #172033;
+            --unlock-muted: #475569;
+            --unlock-border: #c4b5fd;
+            --unlock-accent: #6d28d9;
+            --unlock-error: #b91c1c;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 24px;
+
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(139, 92, 246, 0.12),
+                    transparent 45%
+                ),
+                var(--unlock-bg);
+
+            color: var(--unlock-text);
+            font: 15px/1.6 "Segoe UI", Arial, sans-serif;
+        }
+
+        .unlock-card {
+            width: min(100%, 420px);
+            padding: 32px;
+
+            border: 1px solid var(--unlock-border);
+            border-radius: 24px;
+            background: var(--unlock-card);
+
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+        }
+
+        .unlock-symbol {
+            display: grid;
+            place-items: center;
+
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+
+            border: 1px solid var(--unlock-border);
+            border-radius: 20px;
+            background: rgba(139, 92, 246, 0.12);
+            color: var(--unlock-accent);
+        }
+
+        .unlock-symbol i {
+            display: inline-block;
+            font-size: 30px;
+            transform-origin: center;
+            animation: unlock-lock-vibrate 3s ease-in-out infinite;
+        }
+
+        @keyframes unlock-lock-vibrate {
+            0%, 24%, 100% {
+                transform: rotate(0);
+            }
+
+            4%, 12%, 20% {
+                transform: rotate(-10deg);
+            }
+
+            8%, 16% {
+                transform: rotate(10deg);
+            }
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 26px;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .unlock-description {
+            margin: 0 0 24px;
+            color: var(--unlock-muted);
+            text-align: center;
+        }
+
+        .unlock-account {
+            display: block;
+            margin-top: 8px;
+            color: var(--unlock-text);
+            overflow-wrap: anywhere;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 14px 16px;
+
+            border: 1px solid var(--unlock-border);
+            border-radius: 12px;
+            background: var(--unlock-input);
+            color: var(--unlock-text);
+            caret-color: var(--unlock-text);
+
+            font: inherit;
+        }
+
+        input::placeholder {
+            color: var(--unlock-muted);
+            opacity: 1;
+        }
+
+        .unlock-error {
+            margin: 0 0 18px;
+            padding: 12px;
+
+            border: 1px solid var(--unlock-error);
+            border-radius: 10px;
+            color: var(--unlock-error);
+
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 18px;
+            padding: 12px 16px;
+
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #343c96, #7c3aed);
+            color: #ffffff;
+
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+        }
+
+        .unlock-logout {
+            margin-top: 12px;
+        }
+
+        .unlock-logout button {
+            margin-top: 0;
+            border-color: var(--unlock-border);
+            background: transparent;
+            color: var(--unlock-text);
+        }
+
+        :is(input, button):focus-visible {
+            outline: 3px solid var(--unlock-accent);
+            outline-offset: 3px;
+        }
+
+        .unlock-footer {
+            margin: 24px 0 0;
+            color: var(--unlock-muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+
+            .unlock-card {
+                padding: 24px;
+                border-radius: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .unlock-symbol i {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="unlock-card" aria-labelledby="unlockTitle">
+
+        <div class="unlock-symbol" aria-hidden="true">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h1 id="unlockTitle">Session verrouillée</h1>
+
+        <p class="unlock-description">
+            Pour votre sécurité, saisissez votre mot de passe
+            pour reprendre votre session.
+
+            <strong class="unlock-account">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </strong>
+        </p>
+
+        {% if unlock_error %}
+            <p id="unlockError" class="unlock-error" role="alert">
+                {{ unlock_error }}
+            </p>
+        {% endif %}
+
+        <form
+            method="post"
+            action="{% url 'events:idle_unlock' %}"
+        >
+            {% csrf_token %}
+
+            <label for="unlockPassword">Votre mot de passe</label>
+
+            <input
+                id="unlockPassword"
+                name="password"
+                type="password"
+                placeholder="Saisissez votre mot de passe"
+                autocomplete="current-password"
+                {% if unlock_error %}
+                    aria-invalid="true"
+                    aria-describedby="unlockError"
+                {% endif %}
+                required
+                autofocus
+            >
+
+            <button type="submit">Déverrouiller</button>
+        </form>
+
+        <form
+            method="post"
+            action="{% url 'events:logout' %}"
+            class="unlock-logout"
+        >
+            {% csrf_token %}
+
+            <button type="submit">Se déconnecter</button>
+        </form>
+
+        <p class="unlock-footer">
+            © {% now "Y" %} EventSika
+        </p>
+
+    </main>
+</body>
+</html>

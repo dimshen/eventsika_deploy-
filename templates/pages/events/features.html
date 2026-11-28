@@ -1,0 +1,748 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block titre %}
+    Fonctionnalités | EventSika
+{% endblock titre %}
+
+
+{% block content %}
+
+<main class="features-page">
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="features-hero">
+
+        <div class="container">
+
+            <div class="features-hero-content">
+
+                <span class="hero-badge">
+                    <i class="fa-solid fa-sparkles"></i>
+                    Les fonctionnalités EventSika
+                </span>
+
+                <h1>
+                    Tout ce dont vous avez besoin
+                    pour <span>vos événements.</span>
+                </h1>
+
+                <p>
+                    EventSika réunit dans une seule plateforme les outils
+                    nécessaires pour créer, promouvoir, gérer et analyser
+                    vos événements.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a
+                        href="{% url 'events:register' %}"
+                        class="features-btn primary"
+                    >
+                        Commencer maintenant
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a
+                        href="{% url 'events:list_events' %}"
+                        class="features-btn secondary"
+                    >
+                        Découvrir les événements
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FEATURES PRINCIPALES
+    ====================================================== -->
+
+    <section class="main-features">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-badge">
+                    <i class="fa-solid fa-grid-2"></i>
+                    Une plateforme complète
+                </span>
+
+                <h2>
+                    Tout est réuni
+                    <span>au même endroit.</span>
+                </h2>
+
+                <p>
+                    De la création de votre événement jusqu'au suivi
+                    des performances, EventSika vous accompagne à chaque étape.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+
+                <!-- =================================================
+                     CREATION
+                ================================================== -->
+
+                <article class="feature-card featured">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            01
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Création d'événements
+                    </h3>
+
+                    <p>
+                        Créez rapidement vos événements avec toutes
+                        les informations nécessaires : titre, description,
+                        date, horaires, lieu, catégorie, image et vidéo.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Informations détaillées
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Images et vidéos
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Catégorisation
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- =================================================
+                     BILLETS
+                ================================================== -->
+
+                <article class="feature-card">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            02
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Gestion des billets
+                    </h3>
+
+                    <p>
+                        Définissez vos différents types de billets,
+                        leurs prix et leurs quantités disponibles.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Plusieurs types de billets
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Gestion des quantités
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Suivi des ventes
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- =================================================
+                     RESERVATIONS
+                ================================================== -->
+
+                <article class="feature-card">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            03
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Réservations
+                    </h3>
+
+                    <p>
+                        Permettez aux participants de réserver facilement
+                        leurs billets et suivez toutes les réservations.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Réservation en ligne
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Quantité de billets
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Statut de réservation
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- =================================================
+                     PAIEMENTS
+                ================================================== -->
+
+                <article class="feature-card">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            04
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Gestion des paiements
+                    </h3>
+
+                    <p>
+                        Centralisez les informations liées aux paiements
+                        et suivez les transactions de vos participants.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Orange Money
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            MVola
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Airtel Money
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- =================================================
+                     PARTICIPANTS
+                ================================================== -->
+
+                <article class="feature-card">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            05
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Gestion des participants
+                    </h3>
+
+                    <p>
+                        Gardez une vue claire sur les participants,
+                        leurs réservations et leurs interactions avec
+                        vos événements.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Liste des participants
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Réservations associées
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Suivi des utilisateurs
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- =================================================
+                     STATISTIQUES
+                ================================================== -->
+
+                <article class="feature-card">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            06
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Statistiques
+                    </h3>
+
+                    <p>
+                        Analysez les performances de vos événements
+                        et obtenez une meilleure visibilité sur votre activité.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Ventes de billets
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Nombre de participants
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Performances
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- =================================================
+                     AVIS
+                ================================================== -->
+
+                <article class="feature-card">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            07
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Avis et évaluations
+                    </h3>
+
+                    <p>
+                        Donnez la possibilité aux participants de partager
+                        leur expérience après un événement.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Évaluation
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Commentaires
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Modération des avis
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- =================================================
+                     COMMUNICATION
+                ================================================== -->
+
+                <article class="feature-card">
+
+                    <div class="feature-top">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+
+                        <span class="feature-number">
+                            08
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Promotion des événements
+                    </h3>
+
+                    <p>
+                        Présentez vos événements à une audience plus large
+                        grâce à une plateforme pensée pour leur visibilité.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Pages événementielles
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Partage
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Mise en avant
+                        </li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ORGANISATEUR
+    ====================================================== -->
+
+    <section class="organizer-feature">
+
+        <div class="container">
+
+            <div class="organizer-grid">
+
+                <div class="organizer-visual">
+
+                    <div class="dashboard-card">
+
+                        <div class="dashboard-header">
+
+                            <div>
+                                <span>
+                                    Tableau de bord
+                                </span>
+
+                                <h3>
+                                    Mes événements
+                                </h3>
+                            </div>
+
+                            <div class="dashboard-icon">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="dashboard-stats">
+
+                            <div class="dashboard-stat">
+
+                                <span>
+                                    Événements
+                                </span>
+
+                                <strong>
+                                    24
+                                </strong>
+
+                            </div>
+
+                            <div class="dashboard-stat">
+
+                                <span>
+                                    Billets vendus
+                                </span>
+
+                                <strong>
+                                    1 248
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dashboard-chart">
+
+                            <div class="chart-bar bar-1"></div>
+                            <div class="chart-bar bar-2"></div>
+                            <div class="chart-bar bar-3"></div>
+                            <div class="chart-bar bar-4"></div>
+                            <div class="chart-bar bar-5"></div>
+                            <div class="chart-bar bar-6"></div>
+                            <div class="chart-bar bar-7"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="organizer-content">
+
+                    <span class="section-badge">
+                        <i class="fa-solid fa-user-tie"></i>
+                        Pour les organisateurs
+                    </span>
+
+                    <h2>
+                        Un espace de gestion
+                        <span>pensé pour vous.</span>
+                    </h2>
+
+                    <p>
+                        Avec EventSika, vous disposez d'un espace centralisé
+                        pour gérer vos événements, vos billets, vos réservations
+                        et vos participants.
+                    </p>
+
+                    <div class="organizer-points">
+
+                        <div class="organizer-point">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <span>
+                                Gérez plusieurs événements depuis un seul compte.
+                            </span>
+
+                        </div>
+
+                        <div class="organizer-point">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <span>
+                                Suivez vos réservations et vos ventes.
+                            </span>
+
+                        </div>
+
+                        <div class="organizer-point">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <span>
+                                Consultez les performances de vos événements.
+                            </span>
+
+                        </div>
+
+                        <div class="organizer-point">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <span>
+                                Construisez une relation durable avec vos participants.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="{% url 'events:organizer' %}"
+                        class="features-btn primary"
+                    >
+                        Découvrir l'espace organisateur
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SECURITE
+    ====================================================== -->
+
+    <section class="security-section">
+
+        <div class="container">
+
+            <div class="security-content">
+
+                <div class="security-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+
+                    <span class="section-badge">
+                        <i class="fa-solid fa-lock"></i>
+                        Sécurité
+                    </span>
+
+                    <h2>
+                        Vos données au cœur
+                        de notre attention.
+                    </h2>
+
+                    <p>
+                        EventSika est conçu avec une attention particulière
+                        portée à la sécurité des comptes, des réservations
+                        et des informations liées aux événements.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CTA
+    ====================================================== -->
+
+    <section class="features-cta">
+
+        <div class="container">
+
+            <div class="cta-content">
+
+                <span class="cta-icon">
+                    <i class="fa-solid fa-rocket"></i>
+                </span>
+
+                <h2>
+                    Prêt à organiser votre événement ?
+                </h2>
+
+                <p>
+                    Créez votre compte EventSika et commencez à gérer
+                    vos événements depuis une seule plateforme.
+                </p>
+
+                <div class="cta-actions">
+
+                    <a
+                        href="{% url 'events:register' %}"
+                        class="features-btn primary"
+                    >
+                        Créer mon compte
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a
+                        href="{% url 'events:contact' %}"
+                        class="features-btn secondary"
+                    >
+                        Nous contacter
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+{% endblock content %}

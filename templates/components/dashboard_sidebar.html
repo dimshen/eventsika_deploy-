@@ -1,0 +1,154 @@
+{% load static %}
+
+<aside class="dashboard-sidebar" id="dashboardSidebar">
+
+    <!-- LOGO -->
+    <div class="dashboard-sidebar-logo">
+
+        <a href="{% url 'events:home' %}" class="dashboard-logo">
+
+            <span class="dashboard-logo-icon">
+                <img src="{% static 'images/jpg/Calendar.png' %}" alt="EventSika">
+            </span>
+
+            <span class="dashboard-logo-text">
+                Event<span>Sika</span>
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- MENU -->
+    <nav class="dashboard-nav">
+
+        <div class="dashboard-nav-section">
+            <span class="dashboard-nav-title">
+                PRINCIPAL
+            </span>
+
+            <a href="{% url 'events:organizer_dashboard' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Tableau de bord</span>
+            </a>
+
+            <a href="{% url 'events:organizer_events' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'events' %}active{% endif %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Mes événements</span>
+            </a>
+
+            <a href="{% url 'events:organizer_tickets' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'tickets' %}active{% endif %}">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Billets</span>
+            </a>
+
+
+            <a href="{% url 'events:organizer_reservations' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'reservations' %}active{% endif %}">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Réservations</span>
+            </a>
+
+            <a href="{% url 'events:organizer_participants' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'participants' %}active{% endif %}">
+
+                <i class="fa-solid fa-users"></i>
+                <span>Participants</span>
+
+            </a>
+
+        </div>
+
+
+        <div class="dashboard-nav-section">
+
+            <span class="dashboard-nav-title">
+                GESTION
+            </span>
+
+            <a
+                href="{% url 'events:organizer_revenues' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'payments' %}active{% endif %}"
+            >
+                <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                <span>Revenus</span>
+            </a>
+
+            <a
+                href="{% url 'events:organizer_reviews' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'reviews' %}active{% endif %}"
+            >
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span>Avis</span>
+            </a>
+            
+            <a href="{% url 'events:organizer_comments' %}"
+            class="dashboard-nav-link {% if dashboard_page == 'comments' %}active{% endif %}">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <span>Commentaires</span>
+            </a>
+
+        </div>
+
+
+        <div class="dashboard-nav-section">
+            <span class="dashboard-nav-title">COMPTE</span>
+
+            <a
+                href="{% url 'events:profile' %}"
+                class="dashboard-nav-link {% if page == 'profile' %}active{% endif %}"
+            >
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                <span>Mon profil</span>
+            </a>
+
+            <a
+                href="{% url 'events:profile_password_change' %}"
+                class="dashboard-nav-link"
+            >
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <span>Mot de passe</span>
+            </a>
+
+            <a
+                href="{% url 'events:organizer_settings' %}"
+                class="dashboard-nav-link {% if dashboard_page == 'settings' %}active{% endif %}"
+            >
+                <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                <span>Paramètres</span>
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- BAS DU MENU -->
+    <div class="dashboard-sidebar-bottom">
+
+        <a href="{% url 'events:home' %}" class="dashboard-nav-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Retour au site</span>
+        </a>
+
+
+        {% if user.is_authenticated %}
+
+        <form method="POST" action="{% url 'events:logout' %}" class="dashboard-logout-form">
+            {% csrf_token %}
+
+            <button type="submit" class="dashboard-nav-link dashboard-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Déconnexion</span>
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+</aside>

@@ -1,0 +1,13 @@
+{
+  "$comment": "Configuration Fandray Server — à versionner avec le projet",
+  "name": "EventSika",
+  "type": "django",
+  "port": 8001,
+  "php": null,
+  "node": null,
+  "command": "python manage.py runserver 0.0.0.0:{port}",
+  "workers": [],
+  "domain": "eventsika.test",
+  "database": "",
+  "xdebug": false
+}
