@@ -1,0 +1,1791 @@
+/* EventSika — thème commun. Charger après les CSS de pages. */
+:root {
+    color-scheme: dark;
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Base et accueil */
+html[data-theme="light"] body {
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="light"] .section,
+html[data-theme="light"] .how-section,
+html[data-theme="light"] .home-info-section,
+html[data-theme="light"] .organizer-section,
+html[data-theme="light"] .popular-events {
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="light"] .event-card,
+html[data-theme="light"] .featured-event,
+html[data-theme="light"] .category-card,
+html[data-theme="light"] .home-info-card,
+html[data-theme="light"] .popular-event-card {
+    background: #fff;
+    color: #172033;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .section-header h2,
+html[data-theme="light"] .center-header h2,
+html[data-theme="light"] .home-info-heading h2,
+html[data-theme="light"] .home-info-card h3,
+html[data-theme="light"] .popular-header h2,
+html[data-theme="light"] .popular-event-content h3 a,
+html[data-theme="light"] .card-content h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .section-header p,
+html[data-theme="light"] .center-header p,
+html[data-theme="light"] .home-info-heading p,
+html[data-theme="light"] .home-info-card p,
+html[data-theme="light"] .popular-header p,
+html[data-theme="light"] .popular-event-location,
+html[data-theme="light"] .card-content p {
+    color: #64748b;
+}
+
+html[data-theme="light"] .category-filter {
+    background: #fff;
+    color: #475569;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .category-filter.active {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    color: #fff;
+}
+
+html[data-theme="light"] .step-icon {
+    background: #ede9fe;
+    box-shadow: 0 0 0 10px #f5f3ff;
+}
+
+/* Pages Fonctionnalités */
+html[data-theme="light"] .features-page {
+    --features-bg: #f7f8fc;
+    --features-dark: #172033;
+    --features-text: #172033;
+    --features-muted: #667085;
+    --features-border: #e5e7eb;
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="light"] .features-page .main-features,
+html[data-theme="light"] .features-page .security-section {
+    background: #f7f8fc;
+}
+
+html[data-theme="light"] .features-page .organizer-feature,
+html[data-theme="light"] .features-page .features-cta {
+    background: #fff;
+}
+
+html[data-theme="light"] .features-page .feature-card,
+html[data-theme="light"] .features-page .security-content {
+    background: #fff;
+    border-color: #e5e7eb;
+    color: #172033;
+}
+
+html[data-theme="light"] .features-page .feature-card h3,
+html[data-theme="light"] .features-page .section-heading h2,
+html[data-theme="light"] .features-page .organizer-content h2,
+html[data-theme="light"] .features-page .security-content h2 {
+    color: #172033;
+}
+
+html[data-theme="light"] .features-page .feature-card p,
+html[data-theme="light"] .features-page .feature-card li,
+html[data-theme="light"] .features-page .section-heading p,
+html[data-theme="light"] .features-page .organizer-content>p,
+html[data-theme="light"] .features-page .security-content p {
+    color: #667085;
+}
+
+html[data-theme="light"] .features-page .feature-card.featured {
+    background: linear-gradient(145deg, #080d24, #171047);
+    color: #fff;
+}
+
+html[data-theme="light"] .features-page .feature-card.featured h3 {
+    color: #fff;
+}
+
+html[data-theme="light"] .features-page .feature-card.featured p,
+html[data-theme="light"] .features-page .feature-card.featured li {
+    color: #cbd5e1;
+}
+
+/* Page À propos */
+html[data-theme="light"] .about-page {
+    --about-bg: #f7f8fc;
+    --about-dark: #172033;
+    --about-muted: #667085;
+    --about-border: #e5e7eb;
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="light"] .about-page .about-mission,
+html[data-theme="light"] .about-page .about-values {
+    background: #f7f8fc;
+}
+
+html[data-theme="light"] .about-page .about-users,
+html[data-theme="light"] .about-page .about-cta {
+    background: #fff;
+}
+
+html[data-theme="light"] .about-page .user-card,
+html[data-theme="light"] .about-page .value-card {
+    background: #fff;
+    border-color: #e5e7eb;
+    color: #172033;
+}
+
+html[data-theme="light"] .about-page .mission-content h2,
+html[data-theme="light"] .about-page .mission-point h3,
+html[data-theme="light"] .about-page .section-heading h2,
+html[data-theme="light"] .about-page .user-card h3,
+html[data-theme="light"] .about-page .value-card h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .about-page .mission-content>p,
+html[data-theme="light"] .about-page .mission-point p,
+html[data-theme="light"] .about-page .section-heading p,
+html[data-theme="light"] .about-page .user-card p,
+html[data-theme="light"] .about-page .value-card p {
+    color: #667085;
+}
+
+html[data-theme="light"] .about-page .user-card.featured {
+    background: linear-gradient(145deg, #0b1026, #171047);
+    color: #fff;
+}
+
+html[data-theme="light"] .about-page .user-card.featured h3 {
+    color: #fff;
+}
+
+html[data-theme="light"] .about-page .user-card.featured p {
+    color: #cbd5e1;
+}
+
+/* Mes réservations */
+html[data-theme="light"] .my-reservations-page {
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="light"] .my-reservations-page .reservations-header {
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    border-color: #ddd6fe;
+}
+
+html[data-theme="light"] .my-reservations-page .reservations-header h1,
+html[data-theme="light"] .my-reservations-page .reservations-toolbar h2,
+html[data-theme="light"] .my-reservations-page .reservation-details h3,
+html[data-theme="light"] .my-reservations-page .reservations-empty h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .my-reservations-page .reservations-header p,
+html[data-theme="light"] .my-reservations-page .reservations-toolbar p,
+html[data-theme="light"] .my-reservations-page .reservation-meta,
+html[data-theme="light"] .my-reservations-page .reservation-meta span,
+html[data-theme="light"] .my-reservations-page .reservation-ticket-info,
+html[data-theme="light"] .my-reservations-page .reservation-ticket-info span,
+html[data-theme="light"] .my-reservations-page .reservations-empty p {
+    color: #64748b;
+}
+
+html[data-theme="light"] .my-reservations-page .reservation-card,
+html[data-theme="light"] .my-reservations-page .reservations-empty {
+    background: #fff;
+    border-color: #e2e8f0;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, .06);
+}
+
+html[data-theme="light"] .my-reservations-page .reservation-details {
+    color: #334155;
+}
+
+html[data-theme="light"] .my-reservations-page .reservation-bottom {
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .my-reservations-page .reservation-image-placeholder {
+    background: #ede9fe;
+}
+
+html[data-theme="light"] .my-reservations-page .reservation-price strong {
+    color: #6d28d9;
+}
+
+html[data-theme="light"] .my-reservations-page .reservation-view-event {
+    color: #6d28d9;
+}
+
+/* Contrôles de thème et champs communs */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(167, 139, 250, .35);
+    background: rgba(124, 58, 237, .12);
+    color: #c4b5fd;
+    cursor: pointer;
+}
+
+html[data-theme="light"] .theme-toggle {
+    background: #ede9fe;
+    color: #6d28d9;
+    border-color: #ddd6fe;
+}
+
+html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+    color: #172033;
+    background-color: #fff;
+    border-color: #cbd5e1;
+}
+
+/* Les sections hero, CTA, statistiques et navbar restent volontairement foncées. */
+
+
+/* ==========================================
+   EVENTSİKA - CATÉGORIES POPULAIRES
+   MODE CLAIR ET MODE SOMBRE
+========================================== */
+
+/* MODE CLAIR */
+html[data-theme="light"] .popular-categories {
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="light"] .categories-header h2 {
+    color: #172033;
+}
+
+html[data-theme="light"] .popular-categories .section-label,
+html[data-theme="light"] .all-categories-link {
+    color: #7c3aed;
+}
+
+html[data-theme="light"] .categories-grid .category-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #172033;
+}
+
+html[data-theme="light"] .categories-grid .category-card h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .categories-grid .category-card p {
+    color: #64748b;
+}
+
+html[data-theme="light"] .categories-empty {
+    color: #64748b;
+}
+
+/* MODE SOMBRE */
+html[data-theme="dark"] .popular-categories {
+    background: #0b1026;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .categories-header h2 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .popular-categories .section-label,
+html[data-theme="dark"] .all-categories-link {
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"] .categories-grid .category-card {
+    background: #151c35;
+    border: 1px solid #303956;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .categories-grid .category-card h3 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .categories-grid .category-card p {
+    color: #a8b3cf;
+}
+
+html[data-theme="dark"] .categories-empty {
+    color: #a8b3cf;
+}
+
+/* INTERACTIONS */
+.popular-categories .category-card {
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.popular-categories .category-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.15);
+}
+
+
+/* ==========================================
+   EVENTSİKA - SECTION SIMPLE ET RAPIDE
+   MODE CLAIR / MODE SOMBRE
+========================================== */
+
+/* MODE CLAIR */
+
+html[data-theme="light"] .how-section {
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="light"] .how-section .center-header h2,
+html[data-theme="light"] .how-section .step h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .how-section .center-header p,
+html[data-theme="light"] .how-section .step p {
+    color: #64748b;
+}
+
+html[data-theme="light"] .how-section .section-label,
+html[data-theme="light"] .how-section .step-number {
+    color: #6d28d9;
+}
+
+html[data-theme="light"] .how-section .step-icon {
+    background: #ede9fe;
+    color: #6d28d9;
+    box-shadow: 0 0 0 10px #f5f3ff;
+}
+
+html[data-theme="light"] .how-section .step-line {
+    border-color: #a78bfa;
+}
+
+/* MODE SOMBRE */
+
+html[data-theme="dark"] .how-section {
+    background: #0b1026;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .how-section .center-header h2,
+html[data-theme="dark"] .how-section .step h3 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .how-section .center-header p,
+html[data-theme="dark"] .how-section .step p {
+    color: #a8b3cf;
+}
+
+html[data-theme="dark"] .how-section .section-label,
+html[data-theme="dark"] .how-section .step-number {
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"] .how-section .step-icon {
+    background: #30234f;
+    color: #c4b5fd;
+    box-shadow: 0 0 0 10px #1a1735;
+}
+
+html[data-theme="dark"] .how-section .step-line {
+    border-color: #7c3aed;
+}
+
+/* ANIMATIONS */
+
+.how-section .step-icon {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.how-section .step:hover .step-icon {
+    transform: translateY(-5px);
+}
+
+
+/* ==========================================
+   EVENTSİKA - HEADER & FOOTER
+   MODE CLAIR ET SOMBRE
+========================================== */
+
+/* ===== MODE CLAIR : HEADER ===== */
+
+html[data-theme="light"] .navbar {
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .navbar .logo,
+html[data-theme="light"] .navbar .logo-text {
+    color: #0b1026;
+}
+
+html[data-theme="light"] .nav-menu a {
+    color: #334155;
+}
+
+html[data-theme="light"] .nav-menu a:hover,
+html[data-theme="light"] .nav-menu a.active {
+    color: #7c3aed;
+}
+
+html[data-theme="light"] .navbar .login {
+    color: #172033;
+}
+
+html[data-theme="light"] .navbar .login:hover {
+    color: #7c3aed;
+}
+
+html[data-theme="light"] .navbar .user-welcome {
+    background: #f5f3ff;
+    color: #334155;
+    border-color: #ddd6fe;
+}
+
+html[data-theme="light"] .navbar .logout {
+    background: #f8fafc;
+    color: #334155;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .navbar .mobile-menu {
+    background: #f5f3ff;
+    color: #6d28d9;
+    border-color: #ddd6fe;
+}
+
+/* Bouton secondaire */
+html[data-theme="light"] .navbar .btn-outline {
+    background: transparent;
+    color: #6d28d9;
+    border-color: #a78bfa;
+}
+
+/* ===== MODE CLAIR : FOOTER ===== */
+
+html[data-theme="light"] .footer {
+    background: #ffffff;
+    color: #172033;
+    border-top: 1px solid #e2e8f0;
+}
+
+html[data-theme="light"] .footer .logo,
+html[data-theme="light"] .footer .logo-text,
+html[data-theme="light"] .footer-column h3,
+html[data-theme="light"] .newsletter h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .footer-brand p,
+html[data-theme="light"] .footer-column a,
+html[data-theme="light"] .newsletter p,
+html[data-theme="light"] .footer-bottom {
+    color: #64748b;
+}
+
+html[data-theme="light"] .footer-column a:hover {
+    color: #7c3aed;
+}
+
+html[data-theme="light"] .footer-main {
+    border-bottom-color: #e2e8f0;
+}
+
+html[data-theme="light"] .footer .socials a {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+html[data-theme="light"] .footer .socials a:hover {
+    background: #7c3aed;
+    color: #ffffff;
+}
+
+html[data-theme="light"] .footer .newsletter {
+    background: #f7f8fc;
+    border: 1px solid #e2e8f0;
+}
+
+html[data-theme="light"] .footer .newsletter input {
+    background: #ffffff;
+    color: #172033;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .footer .newsletter input::placeholder {
+    color: #64748b;
+}
+
+/* ===== MODE SOMBRE ===== */
+
+html[data-theme="dark"] .navbar {
+    background: rgba(2, 6, 23, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="dark"] .navbar .logo,
+html[data-theme="dark"] .navbar .logo-text {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .nav-menu a {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme="dark"] .nav-menu a:hover,
+html[data-theme="dark"] .nav-menu a.active {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .footer {
+    background: #020617;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .footer-column h3,
+html[data-theme="dark"] .newsletter h3 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .footer-column a,
+html[data-theme="dark"] .footer-brand p,
+html[data-theme="dark"] .newsletter p {
+    color: #94a3b8;
+}
+
+/* ===== BOUTON DE CHANGEMENT DE THÈME ===== */
+
+.navbar .theme-toggle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #151c35;
+    color: #fbbf24;
+    font-size: 18px;
+    cursor: pointer;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+html[data-theme="light"] .navbar .theme-toggle {
+    background: #f5f3ff;
+    color: #7c3aed;
+    border-color: #ddd6fe;
+}
+
+.navbar .theme-toggle:hover {
+    transform: rotate(15deg);
+}
+
+
+/* ==========================================
+   EVENTSİKA - HERO FEATURED
+   MODE CLAIR / MODE SOMBRE
+========================================== */
+
+/* MODE CLAIR */
+
+html[data-theme="light"] .hero-featured {
+    background-color: #eef2ff;
+}
+
+/* Voile clair sur l'image */
+html[data-theme="light"] .hero-featured .hero-overlay {
+    background:
+        linear-gradient(90deg,
+            rgba(248, 250, 255, 0.96) 0%,
+            rgba(248, 250, 255, 0.88) 40%,
+            rgba(248, 250, 255, 0.55) 75%,
+            rgba(248, 250, 255, 0.35) 100%);
+}
+
+/* Titres et textes */
+html[data-theme="light"] .hero-featured-title {
+    color: #0b1026;
+    text-shadow: none;
+}
+
+html[data-theme="light"] .hero-featured .hero-description,
+html[data-theme="light"] .hero-featured .hero-event-info span {
+    color: #334155;
+    text-shadow: none;
+}
+
+html[data-theme="light"] .hero-event-category {
+    color: #6d28d9;
+}
+
+/* Boutons */
+html[data-theme="light"] .hero-featured .btn-outline {
+    background: #ffffff;
+    color: #4c1d95;
+    border-color: #c4b5fd;
+}
+
+html[data-theme="light"] .hero-featured .btn-outline:hover {
+    background: #ede9fe;
+}
+
+/* Badge */
+html[data-theme="light"] .hero-featured .hero-badge {
+    background: rgba(124, 58, 237, 0.10);
+    border-color: rgba(124, 58, 237, 0.25);
+    color: #5b21b6;
+}
+
+/* MODE SOMBRE */
+
+html[data-theme="dark"] .hero-featured {
+    background-color: #080d24;
+}
+
+html[data-theme="dark"] .hero-featured .hero-overlay {
+    background:
+        linear-gradient(90deg,
+            rgba(7, 11, 26, 0.96) 0%,
+            rgba(7, 11, 26, 0.82) 40%,
+            rgba(7, 11, 26, 0.35) 75%,
+            rgba(7, 11, 26, 0.20) 100%);
+}
+
+html[data-theme="dark"] .hero-featured-title {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .hero-featured .hero-description,
+html[data-theme="dark"] .hero-featured .hero-event-info span {
+    color: #cbd5e1;
+}
+
+/* TRANSITIONS */
+
+.hero-featured,
+.hero-featured .hero-overlay,
+.hero-featured-title,
+.hero-featured .hero-description {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    html[data-theme="light"] .hero-featured .hero-overlay {
+        background:
+            linear-gradient(0deg,
+                rgba(248, 250, 255, 0.98),
+                rgba(248, 250, 255, 0.70));
+    }
+}
+
+/* EventSika — overrides des pages publiques.
+   Charger APRES style.css, organizer.css, list.css, contact.css. */
+
+/* ================== LISTE DES ÉVÉNEMENTS ================== */
+html[data-theme="light"] .events-page {
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="dark"] .events-page {
+    background: linear-gradient(135deg, #080d1d, #0d1429 55%, #17102c);
+    color: #f8fafc;
+}
+
+html[data-theme="light"] .events-page .results-header h2 {
+    color: #172033;
+}
+
+html[data-theme="dark"] .events-page .results-header h2 {
+    color: #f8fafc;
+}
+
+html[data-theme="light"] .events-page .results-header span {
+    color: #64748b;
+}
+
+html[data-theme="dark"] .events-page .results-header span {
+    color: #a8b3cf;
+}
+
+html[data-theme="dark"] .events-page .filter-box,
+html[data-theme="dark"] .events-page .event-card,
+html[data-theme="dark"] .events-page .category,
+html[data-theme="dark"] .events-page .filter-button,
+html[data-theme="dark"] .events-page .sort-select,
+html[data-theme="dark"] .events-page .view-buttons {
+    background: #151d36;
+    border-color: #303a56;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .events-page .search-input {
+    background: #0c142b;
+    border-color: #35405b;
+}
+
+html[data-theme="dark"] .events-page .search-input input {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .events-page .search-input input::placeholder {
+    color: #a8b3cf;
+}
+
+html[data-theme="dark"] .events-page .category:hover,
+html[data-theme="dark"] .events-page .category.active {
+    background: #7c3aed;
+    color: white;
+    border-color: #7c3aed;
+}
+
+html[data-theme="dark"] .events-page .event-title-row h3,
+html[data-theme="dark"] .events-page .price strong {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .events-page .event-info,
+html[data-theme="dark"] .events-page .event-location,
+html[data-theme="dark"] .events-page .participants,
+html[data-theme="dark"] .events-page .price small {
+    color: #b8c2d9;
+}
+
+html[data-theme="dark"] .events-page .event-footer {
+    border-top-color: #303a56;
+}
+
+html[data-theme="dark"] .events-page .details-button {
+    background: #30204f;
+    color: #ddd6fe;
+}
+
+html[data-theme="dark"] .events-page .details-button:hover {
+    background: #7c3aed;
+    color: #fff;
+}
+
+html[data-theme="dark"] .events-page .page-number,
+html[data-theme="dark"] .events-page .page-arrow {
+    background: #151d36;
+    color: #e2e8f0;
+    border-color: #303a56;
+}
+
+html[data-theme="dark"] .events-page .page-number.active {
+    background: #7c3aed;
+    color: #fff;
+}
+
+html[data-theme="dark"] .events-page .empty-events {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .events-page .empty-events h3 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .events-page .empty-events p {
+    color: #b8c2d9;
+}
+
+/* Les badges posés sur une image conservent volontairement un contraste indépendant du thème. */
+
+/* ================== PAGE CONTACT ================== */
+html[data-theme="light"] .contact-page {
+    --contact-bg: #f7f8fc;
+    --contact-white: #fff;
+    --contact-dark: #172033;
+    --contact-text: #172033;
+    --contact-text-light: #64748b;
+    --contact-border: #e2e8f0;
+}
+
+html[data-theme="dark"] .contact-page {
+    --contact-bg: #0b1026;
+    --contact-white: #151d36;
+    --contact-dark: #f8fafc;
+    --contact-text: #e2e8f0;
+    --contact-text-light: #b8c2d9;
+    --contact-border: #303a56;
+}
+
+.contact-page {
+    background: var(--contact-bg);
+    color: var(--contact-text);
+}
+
+html[data-theme="light"] .contact-hero {
+    background-image: linear-gradient(90deg, rgba(248, 250, 255, .96), rgba(248, 250, 255, .82) 55%, rgba(248, 250, 255, .52)), url('../images/jpg/BG.jpg');
+    color: #172033;
+}
+
+html[data-theme="light"] .contact-hero p {
+    color: #475569;
+}
+
+html[data-theme="light"] .contact-hero h1 span {
+    background: linear-gradient(90deg, #5b21b6, #7c3aed);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+html[data-theme="light"] .contact-hero .hero-badge {
+    color: #6d28d9;
+}
+
+html[data-theme="dark"] .contact-hero {
+    background-image: linear-gradient(90deg, rgba(2, 6, 23, .88), rgba(2, 6, 23, .70) 45%, rgba(15, 23, 42, .58)), url('../images/jpg/BG.jpg');
+    color: #fff;
+}
+
+html[data-theme="dark"] .contact-hero p {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .contact-form-card,
+html[data-theme="dark"] .contact-faq .faq-card,
+html[data-theme="dark"] .contact-social .socials a {
+    background: #151d36;
+    border-color: #303a56;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .contact-page .input-wrapper input,
+html[data-theme="dark"] .contact-page .textarea-wrapper textarea {
+    background: #0c142b;
+    border-color: #35405b;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .contact-page .input-wrapper input:focus,
+html[data-theme="dark"] .contact-page .textarea-wrapper textarea:focus {
+    background: #111b34;
+    border-color: #8b5cf6;
+}
+
+html[data-theme="dark"] .contact-page input::placeholder,
+html[data-theme="dark"] .contact-page textarea::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .contact-page .contact-faq {
+    background: #10182e;
+}
+
+html[data-theme="dark"] .contact-page .faq-card h3,
+html[data-theme="dark"] .contact-page .section-heading h2 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .contact-page .faq-card p,
+html[data-theme="dark"] .contact-page .section-heading p {
+    color: #b8c2d9;
+}
+
+html[data-theme="dark"] .contact-page .contact-social .socials a:hover {
+    background: #7c3aed;
+    color: white;
+}
+
+/* ================== PAGE ORGANISATEURS ================== */
+html[data-theme="light"] .organizer-page {
+    --org-bg: #f7f8fc;
+    --org-white: #fff;
+    --org-dark: #172033;
+    --org-text: #172033;
+    --org-muted: #64748b;
+    --org-border: #e2e8f0;
+}
+
+html[data-theme="dark"] .organizer-page {
+    --org-bg: #0b1026;
+    --org-white: #151d36;
+    --org-dark: #f8fafc;
+    --org-text: #e2e8f0;
+    --org-muted: #b8c2d9;
+    --org-border: #303a56;
+}
+
+.organizer-page {
+    background: var(--org-bg);
+    color: var(--org-text);
+}
+
+html[data-theme="light"] .organizer-hero {
+    background-image: linear-gradient(90deg, rgba(248, 250, 255, .96), rgba(248, 250, 255, .83) 55%, rgba(248, 250, 255, .55)), url('../images/jpg/BG.jpg');
+    color: #172033;
+}
+
+html[data-theme="light"] .organizer-hero p,
+html[data-theme="light"] .organizer-hero .trust-item {
+    color: #475569;
+}
+
+html[data-theme="light"] .organizer-hero h1 span {
+    background: linear-gradient(90deg, #5b21b6, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+html[data-theme="light"] .organizer-hero .organizer-badge {
+    color: #6d28d9;
+}
+
+html[data-theme="light"] .organizer-hero .organizer-btn.secondary {
+    background: #fff;
+    border-color: #c4b5fd;
+    color: #5b21b6;
+}
+
+html[data-theme="dark"] .organizer-hero {
+    background-image: linear-gradient(90deg, rgba(2, 6, 23, .90), rgba(2, 6, 23, .72) 45%, rgba(15, 23, 42, .60)), url('../images/jpg/BG.jpg');
+    color: #fff;
+}
+
+html[data-theme="dark"] .organizer-hero p {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .organizer-hero .trust-item {
+    color: #aebbd0;
+}
+
+html[data-theme="dark"] .organizer-intro,
+html[data-theme="dark"] .organizer-dashboard {
+    background: #0b1026;
+}
+
+html[data-theme="dark"] .organizer-process,
+html[data-theme="dark"] .organizer-types {
+    background: #10182e;
+}
+
+html[data-theme="dark"] .organizer-benefit-card:not(.featured),
+html[data-theme="dark"] .organizer-types .type-card {
+    background: #151d36;
+    border-color: #303a56;
+}
+
+html[data-theme="dark"] .organizer-benefit-card:not(.featured) h3,
+html[data-theme="dark"] .organizer-types .type-card h3,
+html[data-theme="dark"] .organizer-process .process-item h3,
+html[data-theme="dark"] .organizer-dashboard .dashboard-feature h3 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .organizer-benefit-card:not(.featured) p,
+html[data-theme="dark"] .organizer-types .type-card p,
+html[data-theme="dark"] .organizer-process .process-item p,
+html[data-theme="dark"] .organizer-dashboard .dashboard-feature p {
+    color: #b8c2d9;
+}
+
+html[data-theme="dark"] .organizer-process .process-number {
+    border-color: #10182e;
+}
+
+html[data-theme="dark"] .organizer-page .dashboard-window,
+html[data-theme="dark"] .organizer-page .mini-stat,
+html[data-theme="dark"] .organizer-page .dashboard-event {
+    background: #151d36;
+    border-color: #303a56;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .organizer-page .window-body,
+html[data-theme="dark"] .organizer-page .window-top {
+    background: #10182e;
+    border-color: #303a56;
+}
+
+html[data-theme="dark"] .organizer-page .dashboard-welcome strong,
+html[data-theme="dark"] .organizer-page .mini-stat strong {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .organizer-page .dashboard-welcome span,
+html[data-theme="dark"] .organizer-page .mini-stat span,
+html[data-theme="dark"] .organizer-page .mini-stat small {
+    color: #b8c2d9;
+}
+
+/* Carte featured et CTA gardent volontairement leur identité violette/sombre. */
+
+/* Transition légère sans toucher à la disposition */
+.events-page,
+.events-page .event-card,
+.contact-page,
+.contact-form-card,
+.organizer-page,
+.organizer-benefit-card {
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+/* EventSika - corrections des sections après le Hero.
+   Charger après tous les CSS des pages et theme_pages_eventsika.css. */
+
+/* CONTACT : palette héritée dans toutes les sections */
+html[data-theme="light"] .contact-page {
+    --contact-bg: #f7f8fc;
+    --contact-white: #fff;
+    --contact-dark: #172033;
+    --contact-text: #172033;
+    --contact-text-light: #64748b;
+    --contact-border: #e2e8f0;
+}
+
+html[data-theme="dark"] .contact-page {
+    --contact-bg: #0b1026;
+    --contact-white: #151d36;
+    --contact-dark: #f8fafc;
+    --contact-text: #e2e8f0;
+    --contact-text-light: #b8c2d9;
+    --contact-border: #303a56;
+}
+
+.contact-page .contact-section {
+    background: var(--contact-bg);
+    color: var(--contact-text);
+}
+
+.contact-page .contact-info h2,
+.contact-page .contact-item-content h3,
+.contact-page .contact-social h3,
+.contact-page .form-header h2,
+.contact-page .form-group label,
+.contact-page .section-heading h2,
+.contact-page .faq-card h3 {
+    color: var(--contact-dark);
+}
+
+.contact-page .contact-description,
+.contact-page .contact-item-content p,
+.contact-page .contact-item-content a,
+.contact-page .form-header p,
+.contact-page .section-heading p,
+.contact-page .faq-card p {
+    color: var(--contact-text-light);
+}
+
+.contact-page .contact-form-card,
+.contact-page .faq-card,
+.contact-page .contact-social .socials a {
+    background: var(--contact-white);
+    border-color: var(--contact-border);
+}
+
+.contact-page .contact-social {
+    border-top-color: var(--contact-border);
+}
+
+.contact-page .input-wrapper input,
+.contact-page .textarea-wrapper textarea {
+    background: var(--contact-white);
+    border-color: var(--contact-border);
+    color: var(--contact-text);
+}
+
+html[data-theme="light"] .contact-page .contact-faq {
+    background: #eef2ff;
+}
+
+html[data-theme="dark"] .contact-page .contact-faq {
+    background: #10182e;
+}
+
+html[data-theme="dark"] .contact-page .contact-info .section-badge,
+html[data-theme="dark"] .contact-page .contact-faq .section-badge {
+    background: #30204f;
+    color: #c4b5fd;
+    border-color: #514078;
+}
+
+/* ORGANISATEURS : sections, textes, cartes et aperçu du dashboard */
+html[data-theme="light"] .organizer-page {
+    --org-bg: #f7f8fc;
+    --org-white: #fff;
+    --org-dark: #172033;
+    --org-text: #172033;
+    --org-muted: #64748b;
+    --org-border: #e2e8f0;
+}
+
+html[data-theme="dark"] .organizer-page {
+    --org-bg: #0b1026;
+    --org-white: #151d36;
+    --org-dark: #f8fafc;
+    --org-text: #e2e8f0;
+    --org-muted: #b8c2d9;
+    --org-border: #303a56;
+}
+
+.organizer-page .organizer-intro,
+.organizer-page .organizer-dashboard {
+    background: var(--org-bg);
+}
+
+html[data-theme="light"] .organizer-page .organizer-process,
+html[data-theme="light"] .organizer-page .organizer-types {
+    background: #fff;
+}
+
+html[data-theme="dark"] .organizer-page .organizer-process,
+html[data-theme="dark"] .organizer-page .organizer-types {
+    background: #10182e;
+}
+
+.organizer-page .organizer-section-heading h2,
+.organizer-page .dashboard-content h2,
+.organizer-page .process-item h3,
+.organizer-page .dashboard-feature h3,
+.organizer-page .organizer-benefit-card:not(.featured) h3,
+.organizer-page .type-card h3 {
+    color: var(--org-dark);
+}
+
+.organizer-page .organizer-section-heading p,
+.organizer-page .dashboard-content>p,
+.organizer-page .process-item p,
+.organizer-page .dashboard-feature p,
+.organizer-page .organizer-benefit-card:not(.featured) p,
+.organizer-page .type-card p {
+    color: var(--org-muted);
+}
+
+.organizer-page .organizer-benefit-card:not(.featured),
+.organizer-page .type-card {
+    background: var(--org-white);
+    border-color: var(--org-border);
+}
+
+html[data-theme="light"] .organizer-page .process-number {
+    border-color: #fff;
+}
+
+html[data-theme="dark"] .organizer-page .process-number {
+    border-color: #10182e;
+}
+
+.organizer-page .dashboard-window,
+.organizer-page .mini-stat,
+.organizer-page .dashboard-event {
+    background: var(--org-white);
+    border-color: var(--org-border);
+    color: var(--org-text);
+}
+
+html[data-theme="light"] .organizer-page .window-body,
+html[data-theme="light"] .organizer-page .window-top {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="dark"] .organizer-page .window-body,
+html[data-theme="dark"] .organizer-page .window-top {
+    background: #10182e;
+    border-color: #303a56;
+}
+
+.organizer-page .dashboard-welcome strong,
+.organizer-page .mini-stat strong {
+    color: var(--org-dark);
+}
+
+.organizer-page .dashboard-welcome span,
+.organizer-page .mini-stat span,
+.organizer-page .mini-stat small {
+    color: var(--org-muted);
+}
+
+/* LISTE : la section principale n'a pas de Hero séparé */
+html[data-theme="light"] .events-page {
+    background: #f7f8fc;
+    color: #172033;
+}
+
+html[data-theme="dark"] .events-page {
+    background: linear-gradient(135deg, #080d1d, #0d1429 55%, #17102c);
+    color: #f8fafc;
+}
+
+html[data-theme="light"] .events-page .filter-box,
+html[data-theme="light"] .events-page .event-card,
+html[data-theme="light"] .events-page .category {
+    background: #fff;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="dark"] .events-page .filter-box,
+html[data-theme="dark"] .events-page .event-card,
+html[data-theme="dark"] .events-page .category {
+    background: #151d36;
+    border-color: #303a56;
+}
+
+html[data-theme="light"] .events-page .results-header h2,
+html[data-theme="light"] .events-page .event-title-row h3,
+html[data-theme="light"] .events-page .price strong {
+    color: #172033;
+}
+
+html[data-theme="dark"] .events-page .results-header h2,
+html[data-theme="dark"] .events-page .event-title-row h3,
+html[data-theme="dark"] .events-page .price strong {
+    color: #f8fafc;
+}
+
+html[data-theme="light"] .events-page .event-info,
+html[data-theme="light"] .events-page .event-location,
+html[data-theme="light"] .events-page .participants {
+    color: #64748b;
+}
+
+html[data-theme="dark"] .events-page .event-info,
+html[data-theme="dark"] .events-page .event-location,
+html[data-theme="dark"] .events-page .participants {
+    color: #b8c2d9;
+}
+
+html[data-theme="dark"] .events-page .category.active,
+html[data-theme="light"] .events-page .category.active {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: white;
+}
+
+/* EventSika : charger ce fichier en DERNIER, après tous les CSS de pages. */
+/* Liste des événements : couleurs des éléments, pas seulement du fond. */
+html[data-theme="light"] .events-page .event-card {
+    background: #fff;
+    color: #172033;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .events-page .event-content {
+    background: #fff;
+    color: #172033;
+}
+
+html[data-theme="light"] .events-page .event-title-row h3,
+html[data-theme="light"] .events-page .price strong {
+    color: #172033;
+}
+
+html[data-theme="light"] .events-page .event-info,
+html[data-theme="light"] .events-page .event-location,
+html[data-theme="light"] .events-page .participants,
+html[data-theme="light"] .events-page .price small {
+    color: #475569;
+}
+
+html[data-theme="light"] .events-page .event-footer {
+    border-top-color: #e2e8f0;
+}
+
+html[data-theme="light"] .events-page .filter-box {
+    background: #fff;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .events-page .search-input {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #172033;
+}
+
+html[data-theme="light"] .events-page .search-input input {
+    background: transparent;
+    color: #172033;
+}
+
+html[data-theme="light"] .events-page .search-input input::placeholder {
+    color: #64748b;
+}
+
+html[data-theme="light"] .events-page .category:not(.active) {
+    background: #fff;
+    border-color: #e2e8f0;
+    color: #475569;
+}
+
+html[data-theme="light"] .events-page .category.active,
+html[data-theme="light"] .events-page .category:hover {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #fff;
+}
+
+html[data-theme="light"] .events-page .date-badge {
+    background: #fff;
+}
+
+html[data-theme="light"] .events-page .date-badge strong {
+    color: #172033;
+}
+
+html[data-theme="light"] .events-page .favorite {
+    background: #fff;
+    color: #475569;
+}
+
+html[data-theme="light"] .events-page .page-number:not(.active),
+html[data-theme="light"] .events-page .page-arrow {
+    background: #fff;
+    color: #334155;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .events-page .empty-events,
+html[data-theme="light"] .events-page .empty-events h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .events-page .details-button {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+html[data-theme="light"] .events-page .details-button:hover {
+    background: #7c3aed;
+    color: #fff;
+}
+
+/* Sombre : champs et titres lisibles. */
+html[data-theme="dark"] .events-page .event-content {
+    background: #151d36;
+}
+
+html[data-theme="dark"] .events-page .event-title-row h3,
+html[data-theme="dark"] .events-page .price strong {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .events-page .search-input {
+    background: #0c142b;
+    border-color: #35405b;
+}
+
+html[data-theme="dark"] .events-page .search-input input {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .events-page .category:not(.active) {
+    background: #151d36;
+    color: #cbd5e1;
+    border-color: #303a56;
+}
+
+/* Les héros about/features utilisent background-image avec un dégradé sombre intégré.
+   Changer seulement background-color ne suffit pas : il faut remplacer le dégradé. */
+html[data-theme="light"] .about-page .about-hero,
+html[data-theme="light"] .about-hero {
+    background-image: linear-gradient(90deg, rgba(248, 250, 255, .97) 0%, rgba(248, 250, 255, .90) 48%, rgba(248, 250, 255, .64) 100%), url("../images/jpg/BG.jpg");
+    background-color: #eef2ff;
+    color: #172033;
+}
+
+html[data-theme="light"] .features-page .features-hero,
+html[data-theme="light"] .features-hero {
+    background-image: linear-gradient(90deg, rgba(248, 250, 255, .97) 0%, rgba(248, 250, 255, .90) 48%, rgba(248, 250, 255, .64) 100%), url("../images/jpg/BG.jpg");
+    background-color: #eef2ff;
+    color: #172033;
+}
+
+html[data-theme="light"] .about-hero h1,
+html[data-theme="light"] .features-hero h1 {
+    color: #172033;
+}
+
+html[data-theme="light"] .about-hero p,
+html[data-theme="light"] .features-hero p {
+    color: #334155;
+}
+
+html[data-theme="light"] .about-hero h1 span,
+html[data-theme="light"] .features-hero h1 span {
+    background-image: linear-gradient(90deg, #5b21b6, #7c3aed, #a21caf);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+html[data-theme="light"] .about-hero .hero-badge,
+html[data-theme="light"] .features-hero .hero-badge {
+    background: rgba(124, 58, 237, .10);
+    color: #5b21b6;
+    border-color: #c4b5fd;
+}
+
+/* Retour explicite au dégradé sombre d'origine. */
+html[data-theme="dark"] .about-hero {
+    background-image: linear-gradient(90deg, rgba(2, 6, 23, .88), rgba(2, 6, 23, .68) 45%, rgba(15, 23, 42, .58)), radial-gradient(circle at 80% 30%, rgba(124, 58, 237, .45), transparent 45%), url("../images/jpg/BG.jpg");
+    color: #fff;
+}
+
+html[data-theme="dark"] .features-hero {
+    background-image: linear-gradient(90deg, rgba(2, 6, 23, .90), rgba(2, 6, 23, .72) 45%, rgba(15, 23, 42, .60)), url("../images/jpg/BG.jpg");
+    color: #fff;
+}
+
+html[data-theme="dark"] .about-hero h1,
+html[data-theme="dark"] .features-hero h1 {
+    color: #fff;
+}
+
+html[data-theme="dark"] .about-hero p,
+html[data-theme="dark"] .features-hero p {
+    color: #cbd5e1;
+}
+
+
+/* =========================================
+   EVENTSIKA - ORGANISATEUR / PARTICIPANT
+   PETITES ZONES DE TEXTE
+========================================= */
+
+/* MODE CLAIR */
+html[data-theme="light"] .organizer-page .organizer-badge,
+html[data-theme="light"] .organizer-page .organizer-section-badge,
+html[data-theme="light"] .organizer-page .trust-item {
+    background: #ede9fe;
+    color: #5b21b6;
+    border-color: #ddd6fe;
+}
+
+html[data-theme="light"] .organizer-page .organizer-section-heading p,
+html[data-theme="light"] .organizer-page .organizer-benefit-card p,
+html[data-theme="light"] .organizer-page .process-item p,
+html[data-theme="light"] .organizer-page .dashboard-feature p {
+    color: #475569;
+}
+
+/* MODE SOMBRE */
+html[data-theme="dark"] .organizer-page .organizer-badge,
+html[data-theme="dark"] .organizer-page .organizer-section-badge,
+html[data-theme="dark"] .organizer-page .trust-item {
+    background: rgba(139, 92, 246, 0.15);
+    color: #ddd6fe;
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+html[data-theme="dark"] .organizer-page .organizer-section-heading p,
+html[data-theme="dark"] .organizer-page .organizer-benefit-card p,
+html[data-theme="dark"] .organizer-page .process-item p,
+html[data-theme="dark"] .organizer-page .dashboard-feature p {
+    color: #a8b3cf;
+}
+
+
+/* ==========================================
+   EVENTSIKA - CONTACT FORMULAIRE
+   MODE CLAIR ET SOMBRE
+========================================== */
+
+/* MODE CLAIR */
+
+html[data-theme="light"] .contact-page .contact-form-card {
+    background: #ffffff;
+    color: #172033;
+}
+
+html[data-theme="light"] .contact-page .form-group label {
+    color: #334155;
+}
+
+html[data-theme="light"] .contact-page .input-wrapper,
+html[data-theme="light"] .contact-page .textarea-wrapper {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .contact-page .input-wrapper input,
+html[data-theme="light"] .contact-page .textarea-wrapper textarea {
+    background: #ffffff;
+    color: #172033;
+    border-color: #cbd5e1;
+    -webkit-text-fill-color: #172033;
+}
+
+html[data-theme="light"] .contact-page input::placeholder,
+html[data-theme="light"] .contact-page textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+html[data-theme="light"] .contact-page .input-wrapper>i,
+html[data-theme="light"] .contact-page .textarea-wrapper>i {
+    color: #7c3aed;
+}
+
+html[data-theme="light"] .contact-page .contact-social .socials a {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+/* MODE SOMBRE */
+
+html[data-theme="dark"] .contact-page .form-group label {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .contact-page .input-wrapper,
+html[data-theme="dark"] .contact-page .textarea-wrapper {
+    background: #151c35;
+    border-color: #374151;
+}
+
+html[data-theme="dark"] .contact-page .input-wrapper input,
+html[data-theme="dark"] .contact-page .textarea-wrapper textarea {
+    background: #151c35;
+    color: #f8fafc;
+    border-color: #374151;
+    -webkit-text-fill-color: #f8fafc;
+}
+
+html[data-theme="dark"] .contact-page input::placeholder,
+html[data-theme="dark"] .contact-page textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+/* FOCUS */
+
+.contact-page .contact-form input:focus,
+.contact-page .contact-form textarea:focus {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 1px;
+}
+
+
+/* ==========================================
+   EVENTSIKA - CONTACT
+   CORRECTION FOCUS CLAIR / SOMBRE
+========================================== */
+
+/* MODE CLAIR : NORMAL + FOCUS */
+
+html[data-theme="light"] .contact-page .contact-form input,
+html[data-theme="light"] .contact-page .contact-form textarea,
+html[data-theme="light"] .contact-page .contact-form input:focus,
+html[data-theme="light"] .contact-page .contact-form textarea:focus {
+    background-color: #ffffff;
+    color: #172033;
+    -webkit-text-fill-color: #172033;
+    border-color: #cbd5e1;
+}
+
+/* Conteneurs des champs */
+
+html[data-theme="light"] .contact-page .input-wrapper,
+html[data-theme="light"] .contact-page .textarea-wrapper,
+html[data-theme="light"] .contact-page .input-wrapper:focus-within,
+html[data-theme="light"] .contact-page .textarea-wrapper:focus-within {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+}
+
+/* Bordure violette au focus */
+
+html[data-theme="light"] .contact-page .contact-form input:focus,
+html[data-theme="light"] .contact-page .contact-form textarea:focus {
+    border-color: #8b5cf6;
+    outline: none;
+}
+
+html[data-theme="light"] .contact-page .input-wrapper:focus-within,
+html[data-theme="light"] .contact-page .textarea-wrapper:focus-within {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* PLACEHOLDERS */
+
+html[data-theme="light"] .contact-page .contact-form input::placeholder,
+html[data-theme="light"] .contact-page .contact-form textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+/* AUTOFILL CHROME */
+
+html[data-theme="light"] .contact-page .contact-form input:-webkit-autofill,
+html[data-theme="light"] .contact-page .contact-form input:-webkit-autofill:hover,
+html[data-theme="light"] .contact-page .contact-form input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    -webkit-text-fill-color: #172033;
+    caret-color: #172033;
+}
+
+/* MODE SOMBRE */
+
+html[data-theme="dark"] .contact-page .contact-form input,
+html[data-theme="dark"] .contact-page .contact-form textarea,
+html[data-theme="dark"] .contact-page .contact-form input:focus,
+html[data-theme="dark"] .contact-page .contact-form textarea:focus {
+    background-color: #151c35;
+    color: #f8fafc;
+    -webkit-text-fill-color: #f8fafc;
+}
+
+html[data-theme="dark"] .contact-page .input-wrapper,
+html[data-theme="dark"] .contact-page .textarea-wrapper,
+html[data-theme="dark"] .contact-page .input-wrapper:focus-within,
+html[data-theme="dark"] .contact-page .textarea-wrapper:focus-within {
+    background-color: #151c35;
+}
+
+html[data-theme="dark"] .contact-page .contact-form input:-webkit-autofill,
+html[data-theme="dark"] .contact-page .contact-form input:-webkit-autofill:hover,
+html[data-theme="dark"] .contact-page .contact-form input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #151c35 inset;
+    -webkit-text-fill-color: #f8fafc;
+    caret-color: #f8fafc;
+}
+
+
+/* ==========================================
+   EVENTSIKA - ABOUT PAGE
+   BLOCS VIOLETS CLAIR / SOMBRE
+========================================== */
+
+/* MODE CLAIR */
+
+/* Carte Organisateurs */
+html[data-theme="light"] .about-page .audience-card,
+html[data-theme="light"] .about-page .role-card {
+    background: #ffffff;
+    color: #172033;
+}
+
+/* Cartes mises en avant */
+html[data-theme="light"] .about-page .audience-card.featured,
+html[data-theme="light"] .about-page .audience-card.highlight,
+html[data-theme="light"] .about-page .role-card.featured,
+html[data-theme="light"] .about-page .role-card.highlight {
+    background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+    border: 1px solid #c4b5fd;
+    color: #172033;
+}
+
+/* Présentation visuelle */
+html[data-theme="light"] .about-page .about-visual,
+html[data-theme="light"] .about-page .about-preview {
+    background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+    color: #172033;
+}
+
+/* Statistiques */
+html[data-theme="light"] .about-page .about-stats,
+html[data-theme="light"] .about-page .stats-section {
+    background: #ede9fe;
+    color: #172033;
+}
+
+/* Appel à l'action */
+html[data-theme="light"] .about-page .about-cta,
+html[data-theme="light"] .about-page .cta-card {
+    background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+    color: #172033;
+}
+
+/* Titres et textes */
+html[data-theme="light"] .about-page .about-cta h2,
+html[data-theme="light"] .about-page .cta-card h2,
+html[data-theme="light"] .about-page .about-stats h3,
+html[data-theme="light"] .about-page .stats-section h3,
+html[data-theme="light"] .about-page .audience-card h3,
+html[data-theme="light"] .about-page .role-card h3 {
+    color: #172033;
+}
+
+html[data-theme="light"] .about-page .about-cta p,
+html[data-theme="light"] .about-page .cta-card p,
+html[data-theme="light"] .about-page .audience-card p,
+html[data-theme="light"] .about-page .role-card p {
+    color: #475569;
+}
+
+/* MODE SOMBRE */
+
+html[data-theme="dark"] .about-page .about-cta,
+html[data-theme="dark"] .about-page .cta-card,
+html[data-theme="dark"] .about-page .about-stats,
+html[data-theme="dark"] .about-page .stats-section {
+    background: linear-gradient(135deg, #0b1026, #21164f);
+    color: #f8fafc;
+}
+
+
+
+/* ABOUT - STATISTIQUES EN MODE CLAIR */
+
+html[data-theme="light"] .about-page .about-stats,
+html[data-theme="light"] .about-page .stats-section {
+    background: #ede9fe;
+}
+
+/* Titres et chiffres */
+html[data-theme="light"] .about-page .about-stats h2,
+html[data-theme="light"] .about-page .about-stats h3,
+html[data-theme="light"] .about-page .stats-section h2,
+html[data-theme="light"] .about-page .stats-section h3 {
+    color: #172033;
+}
+
+/* Descriptions */
+html[data-theme="light"] .about-page .about-stats p,
+html[data-theme="light"] .about-page .stats-section p {
+    color: #475569;
+}

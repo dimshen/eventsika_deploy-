@@ -1,0 +1,21 @@
+html body .electronic-ticket-page{min-height:70vh;padding:120px 20px 50px;background:#101528;color:#f5f3ff}
+html body .electronic-ticket{width:min(520px,100%);margin:auto;border:1px solid #625779;border-radius:24px;background:#171d33;color:#f5f3ff;overflow:hidden;box-sizing:border-box}
+html body .electronic-ticket-header{padding:24px;background:linear-gradient(110deg,#343c96,#7c3aed);color:#fff;text-align:center}
+html body .electronic-ticket-body{padding:28px;background:transparent;color:inherit}
+html body .electronic-ticket :is(h1,h2,p,strong){color:inherit}
+html body .electronic-ticket-qr{width:fit-content;margin:24px auto;padding:16px;background:#fff;border-radius:12px}
+html body .electronic-ticket-qr img{display:block;width:200px;max-width:100%;height:auto;filter:none}
+html body .ticket-code{overflow-wrap:anywhere;text-align:center}
+html[data-theme="light"] body .electronic-ticket-page{background:#eaeafa;color:#172033}
+html[data-theme="light"] body .electronic-ticket{background:#fff;color:#172033;border-color:#c4b5fd}
+html[data-theme="light"] body .electronic-ticket-header{color:#fff}
+@media print{
+ @page{size:A4;margin:15mm}
+ html,body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important}
+ body>*:not(.electronic-ticket-page){display:none!important}
+ html body .electronic-ticket-page{display:block!important;min-height:0;padding:0;background:#fff;color:#000}
+ html body .electronic-ticket{width:100%;max-width:140mm;background:#fff;color:#000;border:1px solid #777;box-shadow:none;break-inside:avoid}
+ html body .electronic-ticket-header{background:#fff!important;color:#000!important;border-bottom:1px solid #777}
+ html body .electronic-ticket .ticket-print-btn{display:none!important}
+ html body .electronic-ticket *{text-shadow:none!important;box-shadow:none!important}
+}
